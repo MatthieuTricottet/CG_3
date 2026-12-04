@@ -1,6 +1,0 @@
-# macOS / Python caches
-.DS_Store
-__pycache__/
-*.py[cod]
-# Third-party and manuscript PDFs are kept locally, not versioned
-/*.pdf
