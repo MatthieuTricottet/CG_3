@@ -29,7 +29,15 @@ l'objet d'une nouvelle entrée qui renvoie à l'ancienne et en donne la raison.
 
 ## Entrées
 
-*Aucune entrée datée pour l'instant.*
+### R-2026-04 — Gel descriptif du parent SDSS (papier III, semaine 1)
+
+- **Inscrite le 4 décembre 2026 par Codex.** Le commit d'inscription précède la construction des tables. Un seul recensement descriptif, sans test de contraste.
+- **Question.** Quels cœurs du parent et quels satellites alimentent chaque mesure du papier III ?
+- **Construction.** Dans PC, exclure Lim 3688. Par hôte, retenir la BGG et les trois premiers satellites par distance projetée parmi les membres à trois magnitudes au plus de la BGG. Conserver les quatre identifiants sous forme de chaînes. Seulement ensuite, comparer leur ensemble aux quartets historiques CG4, split et Control4C. Conserver explicitement les cœurs sans identité exacte. Documenter Lim 2050 et 3073 par leurs membres, leur taille et leur recouvrement historique.
+- **Domaines.** Tous les hôtes et fenêtre inclusive 94–219 kpc sur la médiane des six séparations projetées à la distance angulaire du redshift moyen (convention WP0). Pour l'isolement seulement, médiane ≤ 450 kpc et au moins cinq membres éligibles. Compter dans les quatre cases tous les cœurs puis ceux avec au moins une étiquette E/S selon le pilote d'isolement. Utiliser les voisins Lim dans trois rayons du cercle englobant, à trois magnitudes au plus et à 1 000 km/s au plus.
+- **Disponibilité.** Décompter par statut exact les satellites, les redshifts spectroscopiques (provenance Lim), les masses stellaires exploitables, le score GZ DESI et la forme Tractor libre (SER/DEV/EXP). Donner les intersections pour le score primaire. Pour H I, séparer ALFALFA α.100 et FASHI DR1 et distinguer membres ciblés, cœurs ciblés en entier et sources candidates (90″, 300 km/s par rapport à cz_obs, identifiant radio distinct par cœur). Une cible absente de l'extrait et une contrepartie absente ont des statuts distincts. Aucune inférence sur les masses H I.
+- **Vérifications et décision.** Une seule BGG et trois satellites par cœur, identité unique des objets, comparaison à la géométrie des quartets connus. Les hôtes de CG4 dont les quatre membres diffèrent du quartet historique restent identifiés séparément. Pas de bootstrap ni de contrôle positif pour ces dénombrements.
+- **Producteurs.** `codex_freeze_parent` (tables) et `codex_parent_census` (clés `census_`). Les entrées R-2026-01 à 03 ci-dessous restent des brouillons.
 
 ### Brouillons à valider et dater (Matthieu)
 
