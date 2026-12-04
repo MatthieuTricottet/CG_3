@@ -1,0 +1,94 @@
+/Users/matt/Library/Python/3.9/lib/python/site-packages/pandas/core/arraylike.py:399: RuntimeWarning: invalid value encountered in sqrt
+  result = getattr(ufunc, method)(*inputs, **kwargs)
+/Users/matt/Library/Python/3.9/lib/python/site-packages/pandas/core/arraylike.py:399: RuntimeWarning: invalid value encountered in log10
+  result = getattr(ufunc, method)(*inputs, **kwargs)
+/Users/matt/Library/Python/3.9/lib/python/site-packages/pandas/core/arraylike.py:399: RuntimeWarning: invalid value encountered in log10
+  result = getattr(ufunc, method)(*inputs, **kwargs)
+=== PARTIE 1 [CONFIRMATOIRE] : TEST DISCRIMINANT LEGACY SURVEYS DR9 TRACTOR ===
+Couverture Tractor (satellites 94–219 kpc) : CG4 = 97.9%, Control4C = 97.7%, Splits = 95.8%
+Calibration : corr(e_Tractor, e_SDSS_deV) = 0.980 (n=739) ; médiane(unWISE - AllWISE W2-W3) = +0.033 mag (n=658)
+Médiane fracflux_r (lumière de voisin contaminante) : CG4=0.0021, 4C=0.0024, Splits=0.0021
+
+-- 1A. Modèle saturé d'interaction (Codex) sur e_Tractor vs e_SDSS_deV (94–219 kpc) --
+   Colonnes : Δ(Q=1) [IC 95 %] | Δ(Q=0) [IC 95 %] | Interaction Δ_Q − Δ_SF [IC 95 %]
+  e_Tractor (DR9)     | sSFR < -11     (Q:73,339; SF:56,217) : Q=-0.069 [-0.129;-0.011] | SF=+0.041 [-0.040;+0.129] | Int=-0.111 [-0.223;-0.002]
+  e_Tractor (DR9)     | D_n4000 >= 1.6 (Q:80,335; SF:52,228) : Q=-0.044 [-0.101;+0.009] | SF=+0.018 [-0.060;+0.096] | Int=-0.062 [-0.154;+0.031]
+  e_Tractor (DR9)     | EW(Hα) >= -3 Å (Q:78,316; SF:54,247) : Q=-0.049 [-0.107;+0.009] | SF=+0.022 [-0.067;+0.101] | Int=-0.070 [-0.171;+0.043]
+  e_Tractor (DR9)     | GZ1 E vs S     (Q:60,239; SF:56,257) : Q=-0.063 [-0.110;-0.016] | SF=-0.014 [-0.093;+0.062] | Int=-0.049 [-0.144;+0.047]
+  e_SDSS_deV (rappel) | sSFR < -11     (Q:76,347; SF:56,219) : Q=-0.067 [-0.122;-0.010] | SF=+0.042 [-0.041;+0.120] | Int=-0.109 [-0.207;-0.005]
+  e_SDSS_deV (rappel) | D_n4000 >= 1.6 (Q:83,344; SF:52,230) : Q=-0.045 [-0.101;+0.006] | SF=+0.019 [-0.051;+0.089] | Int=-0.064 [-0.147;+0.020]
+  e_SDSS_deV (rappel) | EW(Hα) >= -3 Å (Q:81,325; SF:54,249) : Q=-0.051 [-0.106;+0.003] | SF=+0.025 [-0.054;+0.105] | Int=-0.076 [-0.174;+0.025]
+  e_SDSS_deV (rappel) | GZ1 E vs S     (Q:63,242; SF:56,259) : Q=-0.061 [-0.108;-0.013] | SF=-0.005 [-0.080;+0.064] | Int=-0.055 [-0.146;+0.041]
+  Sérsic Tractor      | sSFR < -11     (Q:76,347; SF:56,218) : Q=+0.296 [-0.039;+0.634] | SF=-0.338 [-0.614;-0.062] | Int=+0.634 [+0.212;+1.057]
+
+-- 1B. Test direct de l'hypothèse (b) (lumière diffuse des voisins) sur satellites éteints (sSFR < -11) --
+  e_Tractor, 7 covariables base                              (n=73,339) med=0.281/0.404 | Δ=-0.069 [-0.128;-0.012]
+  e_Tractor, + fracflux_r + log(L_nn/θ_nn²)                  (n=73,339) med=0.281/0.404 | Δ=-0.072 [-0.133;-0.014]
+  e_Tractor, galaxies ISOLÉES optiquement (fracflux_r < 0,05) (n=66,316) med=0.306/0.428 | Δ=-0.080 [-0.145;-0.016]
+  e_Tractor, galaxies ENCOMBRÉES (fracflux_r >= 0,05)        (n= 7, 23) med=0.218/0.200 | Δ=+0.025 [-0.209;+0.252]
+  e_SDSS_deV, galaxies ISOLÉES (fracflux_r < 0,05)           (n=69,320) med=0.292/0.409 | Δ=-0.079 [-0.138;-0.016]
+  (B/T)_r Simard T1, galaxies ISOLÉES (fracflux_r < 0,05)    (n=68,295) med=0.505/0.530 | Δ=-0.031 [-0.086;+0.029]
+  (B/T)_r Simard T1, + fracflux_r + log(L_nn/θ_nn²)          (n=75,316) med=0.490/0.525 | Δ=-0.047 [-0.101;+0.011]
+
+  Médiane e_Tractor (satellites éteints sSFR<-11) : CG4=0.281 | Control4C=0.404 | 16 Splits=0.324 (n=32)
+
+-- 1C. Photométrie forcée déblendée unWISE (Tractor DR9) dans 94–219 kpc --
+  Fraction passive unWISE (W2-W3<1,5 ou S/N<2) [pts]   (n=135,571) moy= 46.1/ 45.8 | Δ= +2.74 [ -6.72;+11.95]
+  Fraction canyon unWISE (1,5<=W2-W3<3,0) [pts]        (n=135,571) moy= 20.6/ 23.0 | Δ= -3.92 [-11.25; +3.41]
+  Couleur unWISE W2-W3 (détections S/N>=2) [mag]       (n=119,504) moy=  2.2/  2.2 | Δ= -0.16 [ -0.43; +0.11]
+
+=== PARTIE 2 [CONFIRMATOIRE] : CONTRÔLES POSITIFS DES AUTRES NULS WP0 & AUDIT FASHI DR1 ===
+-- 2A. Réponse des traceurs WP0 aux paires physiques serrées (P30 < 30 kpc, P60 30–60 kpc, J60 projetées) --
+   Ligne 1 : à (M*, z, BGG) fixés (modèle Claude) ; entre parenthèses : + (log M_180, log R_BGG)
+  Traceur                           P30 (<30 kpc) [IC 95 %]     P30 (+env) [IC 95 %]       J60 proj. (+env)
+  AllWISE W2-W3 (dét., mag)           -0.09 [ -0.34; +0.14]    +0.15 [ -0.11; +0.42]  -0.06 [ -0.22; +0.10]  (n=2568)
+  AllWISE canyon 1,5-3 (pts)          -4.16 [-12.88; +5.31]    -0.82 [-10.84; +8.98]  -6.48 [-12.29; -0.02]  (n=2835)
+  AllWISE actif >=3 (pts)             -4.87 [-13.13; +3.74]    +3.78 [ -5.41;+12.95]  -1.58 [ -7.78; +4.87]  (n=2835)
+  log sSFR (dex)                      -0.23 [ -0.40; -0.07]    -0.06 [ -0.26; +0.12]  -0.08 [ -0.17; +0.03]  (n=2851)
+  Hδ_A (Å)                            -0.48 [ -0.93; -0.06]    -0.09 [ -0.55; +0.39]  -0.34 [ -0.63; -0.06]  (n=2882)
+  D_n4000                             +0.05 [ -0.00; +0.10]    +0.01 [ -0.05; +0.06]  +0.01 [ -0.02; +0.05]  (n=2882)
+  Post-starburst Hδ_A>3 (pts)         -0.66 [ -1.11; -0.25]    -0.64 [ -1.16; -0.21]  -0.67 [ -1.12; -0.27]  (n=2882)
+  Ellipticité SDSS 1-deVAB_r          -0.05 [ -0.09; -0.01]    -0.03 [ -0.07; +0.01]  -0.02 [ -0.05; +0.01]  (n=2882)
+
+-- 2B. H I propre ANCRÉ PAR GALAXIE (<=90" d'un des 4 membres, |Δv|<=300 km/s, sans troncature à 240") --
+  ALFALFA α.100 ancré/galaxie (empreinte, tous R_ij) (n=500, taux=41.6%) :
+    pente / +1 dex M_180     :   -3.4 [ -14.9 ;   +8.6] pts
+    pente / +1 dex R_ij      :  +29.4 [ +13.7 ;  +43.9] pts
+    pente / +0,01 z          :   -9.3 [ -15.9 ;   -3.3] pts
+    Taux brut par tercile de log M_180 : {'basse M': '44.0% (n=168)', 'moy. M': '44.0% (n=166)', 'haute M': '36.7% (n=166)'}
+  FASHI DR1 ancré/galaxie (δ >= 30°, tous R_ij) (n=298, taux=47.7%) :
+    pente / +1 dex M_180     :  -13.8 [ -30.8 ;   +2.8] pts
+    pente / +1 dex R_ij      :  +28.2 [  +7.2 ;  +47.9] pts
+    pente / +0,01 z          :  -12.4 [ -19.6 ;   -4.6] pts
+    Taux brut par tercile de log M_180 : {'basse M': '60.0% (n=100)', 'moy. M': '43.4% (n=99)', 'haute M': '39.4% (n=99)'}
+
+-- 2C. Contraste H I CORRIGÉ (ancré par galaxie <=90", |Δv|<=300 km/s, 94–219 kpc) --
+  ALFALFA α.100 (empreinte)        : CG4= 5/24 (20.8%) vs 4C=51/141 (36.2%) | Δdet=-18.0 [-36.6; +0.3] pts | Δlog(M_HI/M*)=+0.133 [-0.089;+0.364] (n=5,51)
+  FASHI DR1 (δ>=30° & N_ring>=5)   : CG4=15/26 (57.7%) vs 4C=30/ 73 (41.1%) | Δdet=+16.2 [ -4.8;+36.0] pts | Δlog(M_HI/M*)=-0.003 [-0.261;+0.291] (n=15,30)
+  Union ALFALFA + FASHI (zone δ)   : CG4=19/47 (40.4%) vs 4C=78/204 (38.2%) | Δdet= +0.1 [-15.3;+14.9] pts | Δlog(M_HI/M*)=-0.033 [-0.217;+0.185] (n=19,78)
+  Satellite individuel <=60" ALFALFA         : CG4= 5.6% vs 4C= 9.9% | Δ= -6.0 [-13.8; +2.3] pts (n=69,391)
+  Satellite individuel <=60" FASHI (δ>=30°)  : CG4=15.4% vs 4C=11.7% | Δ= +6.5 [ -3.0;+15.0] pts (n=74,210)
+
+=== PARTIE 3 [CONFIRMATOIRE — CODEX §2 & CLAUDE §4] : NATURE DU HALO EXTERNE DES 22 CŒURS ===
+Tableau à 4 cases reconstruit dans le parent (R_ij <= 450 kpc, N_elig >= 5) :
+                     N  N_cl  fE_mean  ...  med_ext_nmem  med_ext_dv  med_rp_r200
+internal external                      ...                                       
+0        0          77    76     46.1  ...           0.0         NaN          NaN
+         1          22    21     57.9  ...           2.0      640.17         1.18
+1        0         216   206     47.8  ...           0.0         NaN          NaN
+         1         174   168     46.8  ...           2.0      474.98         1.70
+
+[4 rows x 8 columns]
+
+Détail des 22 cœurs « voisin externe seul » (Non/Oui) vs 174 « interne + externe » (Oui/Oui) :
+  Non/Oui (externe seul)       : ext_nmem==1 (isolé): 40.9% | logM_ext>=13,5: 18.2% | logM_ext>=14,0 (amas):  4.5% | |Δv|<=500: 31.8% | R/r200<=3: 90.9%
+    Corrélation interne (prédiction Claude §4) : Spearman(fE, logM_ext) = +0.209 ; Spearman(fE, R_ext/r200_ext) = -0.300
+  Oui/Oui (interne + externe)  : ext_nmem==1 (isolé): 41.4% | logM_ext>=13,5: 13.8% | logM_ext>=14,0 (amas):  6.9% | |Δv|<=500: 53.4% | R/r200<=3: 82.8%
+    Corrélation interne (prédiction Claude §4) : Spearman(fE, logM_ext) = +0.082 ; Spearman(fE, R_ext/r200_ext) = -0.202
+  Parmi les cœurs Non/Oui, fE selon la nature du halo externe :
+    Halo externe = galaxie isolée (N_ext == 1)     : n= 9 (classés= 9), fE moyenne =  50.0%
+    Halo externe = groupe/amas (N_ext >= 2)        : n=13 (classés=12), fE moyenne =  63.9%
+    Halo externe massif (log M_ext >= 13,5)        : n= 4 (classés= 4), fE moyenne =  75.0%
+    Halo externe < 13,5                            : n=18 (classés=17), fE moyenne =  53.9%
+    Voisin proche en vitesse (|Δv| <= 500 km/s)    : n= 7 (classés= 6), fE moyenne =  50.0%
+    Voisin loin en vitesse (|Δv| > 500 km/s)       : n=15 (classés=15), fE moyenne =  61.1%
