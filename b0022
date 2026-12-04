@@ -1,0 +1,43 @@
+================================================================================================
+1. Satellites assez lumineux pour GZ DESI (r < 19) jusqu'à z_max — SDSS poolé, sans étiquette
+================================================================================================
+M_r limite (r = 19 à z = 0.0969, sans K) = -19.31 ; part des satellites de la fenêtre 94–219 kpc plus lumineux : 92% (n = 789)
+Quartets de la fenêtre gardant ≥ 1 satellite : 100% ; satellites gardés par quartet, moyenne 2.77 sur 3
+
+================================================================================================
+2. Frontières du plan séquentiel (fractions d'information prévues t = 0,17 / 0,45 / 1)
+================================================================================================
+α = 0,025 (un seul test)               : z > 5.31 / 3.14 / 1.96   (p nominal 5.4e-08 / 8.3e-04 / 2.5e-02)
+α = 0,025/3 par test (Holm, départ)    : z > 6.29 / 3.76 / 2.40   (p nominal 1.6e-10 / 8.4e-05 / 8.3e-03)
+Facteur d'inflation de l'information pour 80 % de puissance à α/3 : 1.001
+
+================================================================================================
+3. Information cible par test à l'effet minimal d'intérêt (EMI), α/3 unilatéral, 80 %
+================================================================================================
+(i) classe lisse GZ DESI, +5 pts           : SE cible = 1.545 ; N fixe =   485, N séquentiel =   486 CG4 fenêtre
+(ii) externe seul − interne seul, +8 pts   : SE cible = 2.472 ; N fixe =   224, N séquentiel =   224 cœurs case externe seul
+(iii) interaction e × Dn4000, −0,05        : SE cible = 0.01545 ; N fixe =   682, N séquentiel =   682 CG4 fenêtre
+
+================================================================================================
+4. Effectifs attendus (cupcake) et puissance cumulée à l'EMI, avec les frontières observées
+================================================================================================
+(i) classe lisse GZ DESI, +5 pts           : N = [80, 200, 440] ; t = 0.18/0.45/1.00 ; z > 6.08/3.74/2.40 ; puissance cumulée 0%/5%/75%
+(ii) externe seul − interne seul, +8 pts   : N = [45, 112, 250] ; t = 0.18/0.45/1.00 ; z > 6.11/3.77/2.40 ; puissance cumulée 0%/7%/85%
+(iii) interaction e × Dn4000, −0,05        : N = [80, 200, 440] ; t = 0.18/0.45/1.00 ; z > 6.08/3.74/2.40 ; puissance cumulée 0%/2%/58%
+
+================================================================================================
+5. Puissance finale à l'EMI selon la répartition initiale de α (Holm pondéré, avant tout recyclage)
+================================================================================================
+poids (i)/(ii)/(iii) = 0.33/0.33/0.33 : puissance finale 75% / 85% / 58%
+poids (i)/(ii)/(iii) = 0.25/0.25/0.50 : puissance finale 72% / 82% / 64%
+poids (i)/(ii)/(iii) = 0.50/0.25/0.25 : puissance finale 80% / 82% / 54%
+poids (i)/(ii)/(iii) = 0.40/0.40/0.20 : puissance finale 77% / 86% / 51%
+
+================================================================================================
+6. Famille de dépense : O'Brien–Fleming contre Hwang–Shih–DeCani (γ = −2) et Pocock — puissance DR1 / DR2 / finale
+================================================================================================
+O'Brien–Fleming  : 0%/5%/75% (z > 6.08/3.74/2.40) | 0%/7%/85% (z > 6.11/3.77/2.40) | 0%/2%/58% (z > 6.08/3.74/2.40)
+HSD γ = −2       : 3%/19%/74% (z > 3.25/2.98/2.46) | 4%/25%/84% (z > 3.26/2.98/2.46) | 2%/12%/56% (z > 3.25/2.98/2.46)
+Pocock           : 6%/26%/69% (z > 2.84/2.76/2.63) | 8%/33%/80% (z > 2.84/2.76/2.63) | 4%/17%/51% (z > 2.84/2.76/2.63)
+
+Frontières HSD γ = −2 aux fractions prévues t = 0,17 / 0,45 / 1, α/3 : 3.28 / 2.98 / 2.46

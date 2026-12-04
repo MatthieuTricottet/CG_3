@@ -1,0 +1,32 @@
+Interaction. Chaque ligne donne CG−4C pour Q=1, Q=0, puis leur différence [IC 95 %].
+e_dev fixed 698 247 [[219, 347], [56, 76]] [[-0.0667, -0.1236, -0.0099], [0.0424, -0.0347, 0.1195], [-0.1091, -0.2109, -0.0074]]
+e fixed 655 245 [[212, 312], [56, 75]] [[-0.085, -0.1478, -0.0222], [0.0545, -0.0262, 0.1352], [-0.1395, -0.2495, -0.0295]]
+e_dev paperII 698 247 [[224, 342], [57, 75]] [[-0.056, -0.1122, 0.0003], [0.0293, -0.0468, 0.1054], [-0.0853, -0.1823, 0.0118]]
+e_dev old 698 247 [[229, 337], [52, 80]] [[-0.0386, -0.0952, 0.018], [0.0183, -0.0538, 0.0903], [-0.0569, -0.146, 0.0322]]
+e_dev weakHa 698 247 [[247, 319], [54, 78]] [[-0.0454, -0.1024, 0.0117], [0.0253, -0.0533, 0.104], [-0.0707, -0.1717, 0.0303]]
+RR fixed 305 198 [[64, 176], [20, 45]] [[0.0676, -0.0687, 0.204], [-0.1137, -0.2587, 0.0313], [0.1813, -0.0242, 0.3869]]
+Paires avec éteints dans les deux bras 31 blocs 30 [-0.0694 -0.1731  0.0276]
+Parents et origine {'Control4C': 703, 'CG4': 52, 'other': 10}
+avec clipping isolés et témoins pondérés 39 386 hors support avec poids positif 52 écart -15.11
+support strict isolés et témoins pondérés 39 334 hors support avec poids positif 0 écart -15.34
+original_label 4C iso/tous 39 425 [-18.7  -29.22  -8.18]
+original_label 4C+CG exacts iso/tous 76 465 [ -7.47 -16.29   1.36]
+original_label parent iso/tous 76 471 [ -8.1  -16.87   0.67]
+frozen_label 4C iso/tous 39 438 [-16.72 -27.14  -6.3 ]
+frozen_label 4C+CG exacts iso/tous 77 479 [ -5.82 -14.36   2.71]
+frozen_label parent iso/tous 77 485 [ -6.47 -14.95   2.02]
+Voisins dans le parent                    size      mean
+internal external                
+0        0           77  0.467532
+         1           22  0.575758
+1        0          215  0.472093
+         1          171  0.464912
+Si les voisins z_src 3/4 sont omis [[77, 22], [215, 171]]
+internal [ 3.63 -5.09 12.35]
+external [16.91  0.74 33.07]
+internal:external [ -7.96 -25.24   9.31]
+Externe seul moins interne seul [13.27 -2.16 28.71]
+Géométrie admissible, puis nombre de satellites classés 489 {0: 4, 1: 29, 2: 137, 3: 319}
+Trois étiquettes requises 4C 20 283 [-17.86 -31.06  -4.66]
+Trois étiquettes requises parent 49 319 [ -7.72 -17.15   1.72]
+Variation parent moins 4C (mêmes tirages d'hôtes) [10.26  4.23 17.05]

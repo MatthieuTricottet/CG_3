@@ -1,0 +1,25 @@
+% Isolation in the parent sample. Values: codex_tour2 (four-cell table and isolation
+% contrasts), gemini_verif_donnees_gemini (isolation paradox in Control4C),
+% gemini_tour2_tests_decisifs (nature of the external haloes).
+\section{What the isolation criterion selects}
+\label{sec:isolation}
+
+In Paper~II, isolated \controlfour{} cores had fewer elliptical satellites than non-isolated ones, a
+``paradox'' if isolation were to favour CGs with more evolved members. In the parent sample, with
+the frozen morphological labels and at fixed $\Rij$, richness and host mass, the fraction of E
+satellites of isolated cores differs by \val{iso_frozen_control}~points (\val{iso_frozen_control_ci})
+among \controlfour{} cores, but only by \val{iso_frozen_parent}~points (\val{iso_frozen_parent_ci})
+in the whole parent sample. The difference between the two estimates, computed on the same host
+draws, is \val{parent_minus_control_iso}~points (\val{parent_minus_control_iso_ci}): the paradox is
+largely an effect of removing the CG label from the comparison sample.
+
+Splitting the neighbours that break isolation into members of the same host (internal) and members
+of another group (external) gives four cells, with \val{cell_int0_ext0_n}, \val{cell_int0_ext1_n},
+\val{cell_int1_ext0_n} and \val{cell_int1_ext1_n} cores. Cores disqualified only by an external
+neighbour have more E satellites than those disqualified only by an internal one, by
+\val{neighbour_external_minus_internal}~points (\val{neighbour_external_minus_internal_ci}).
+Among those \val{extonly_cores} cores, the external neighbour belongs to a group of at least two
+members in \val{extonly_grouphalo_n} cases, which have a mean E fraction of
+\val{extonly_grouphalo_fe}.
+
+\todo{Four-cell table and the definition of isolation as a geometric filter.}

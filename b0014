@@ -1,0 +1,54 @@
+=== 1. CONTRÔLE POSITIF : GZ DESI voit-il les paires physiques serrées dans nos données ? ===
+Galaxies uniques avec z spectroscopique, GZ DESI et M* : 2840 (compagnons cherchés dans SDSS(L), 586025 galaxies ; compagnon majeur : |Δ log M*| ≤ 1)
+Origine des redshifts dans SDSS(L) (z_src : effectif) : 0 : 585334, 1 : 274, 2 : 25, 5 : 167, 6 : 225
+Votes moyens en points ; Δ ajusté = écart à la catégorie « isolée » à M*, z et statut BGG fixés ;
+IC 95 % par bootstrap des hôtes (2000 tirages).
+
+-- perturbé + fusion (1 − MNo) (n = 2840) --
+  catégorie                                                N  r_p méd.  moy. brute   Δ ajusté [IC 95 %]
+  isolée (aucun compagnon majeur < 100 kpc)             1394         –       25.2   référence
+  paire physique, r_p < 30 kpc, |Δv| ≤ 300                84      21.5       45.3   +20.82 [+14.97 ; +26.79]
+  paire physique, 30–60 kpc                              241      46.4       27.7    +3.11 [ +0.99 ;  +5.48]
+  compagnon < 60 kpc à z emprunté (collision)              0         –          –   effectif insuffisant
+  compagnon projeté seul < 60 kpc, |Δv| ≥ 1000           204      44.2       25.1    +0.78 [ -0.93 ;  +2.66]
+  paire physique, 60–100 kpc                             372      80.8       26.9    +2.29 [ +0.55 ;  +4.01]
+  autres configurations                                  545         –       25.9    +1.31 [ -0.09 ;  +2.87]
+  Paires physiques < 30 kpc moins projetées < 60 kpc : +20.04 [+13.80 ; +26.39]
+
+-- perturbation majeure + fusion (MMaD + MM) (n = 2840) --
+  catégorie                                                N  r_p méd.  moy. brute   Δ ajusté [IC 95 %]
+  isolée (aucun compagnon majeur < 100 kpc)             1394         –       11.6   référence
+  paire physique, r_p < 30 kpc, |Δv| ≤ 300                84      21.5       32.8   +21.51 [+15.54 ; +27.68]
+  paire physique, 30–60 kpc                              241      46.4       14.5    +3.13 [ +1.31 ;  +5.13]
+  compagnon < 60 kpc à z emprunté (collision)              0         –          –   effectif insuffisant
+  compagnon projeté seul < 60 kpc, |Δv| ≥ 1000           204      44.2       11.8    +0.80 [ -0.68 ;  +2.30]
+  paire physique, 60–100 kpc                             372      80.8       13.4    +2.08 [ +0.74 ;  +3.54]
+  autres configurations                                  545         –       13.0    +1.67 [ +0.39 ;  +2.93]
+  Paires physiques < 30 kpc moins projetées < 60 kpc : +20.71 [+14.59 ; +27.09]
+
+=== 2. DU NUL À UNE BORNE : fraction maximale de satellites CG4 à signature de paire serrée ===
+Contraste CG4 − Control4C (94–219 kpc, covariables de Gemini sans θ_nn, car θ_nn peut
+être un médiateur de l'interaction) ; A = amplitude « paire physique » du § 1.
+
+  mesure                                                Δ CG4 [IC 95 %]  A (P30)   f_max  f_max (A bas)  A (P60)   f_max
+  perturbé + fusion (1 − MNo)                   -0.65 [ -3.85 ;  +2.59]    20.82     12 %           17 %     3.11     83 %   (n = 129, 550)
+  perturbation majeure + fusion                 -1.05 [ -3.64 ;  +1.49]    21.51      7 %           10 %     3.13     48 %   (n = 129, 550)
+
+  f_max = borne haute à 95 % du contraste / amplitude A. Lecture : si une fraction f des satellites
+  de CG4 portait la signature d'une paire physique serrée, le contraste vaudrait f·A.
+
+=== 3. ELLIPTICITÉ PLUS FAIBLE ET B/T PLUS FAIBLE : UN SEUL SIGNAL OU DEUX ? ===
+
+-- Satellites éteints (sSFR < −11), 94–219 kpc : n = 75 CG4, 316 Control4C --
+  Spearman(e_SDSS, B/T) dans Control4C : -0.23 [-0.33 ; -0.12]
+  Δ B/T, covariables de Gemini         -0.041 [-0.097 ; +0.023]
+  Δ B/T, + ellipticité e_SDSS          -0.056 [-0.110 ; +0.001]
+  Δ e_SDSS, covariables de Gemini      -0.069 [-0.129 ; -0.013]
+  Δ e_SDSS, + B/T                      -0.077 [-0.134 ; -0.017]
+
+-- Satellites GZ1 « Elliptical », 94–219 kpc : n = 62 CG4, 226 Control4C --
+  Spearman(e_SDSS, B/T) dans Control4C : -0.04 [-0.16 ; +0.08]
+  Δ B/T, covariables de Gemini         -0.085 [-0.157 ; -0.010]
+  Δ B/T, + ellipticité e_SDSS          -0.085 [-0.159 ; -0.011]
+  Δ e_SDSS, covariables de Gemini      -0.060 [-0.109 ; -0.010]
+  Δ e_SDSS, + B/T                      -0.060 [-0.108 ; -0.007]

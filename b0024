@@ -1,0 +1,29 @@
+
+=== A. Anticorrélation R_ij–σ_v des Control4C ===
+703 quartets ; Spearman(R_ij, σ4) = -0.301 (papier I : −0,30)
+  418 hôtes avec ≥ 4 membres hors quartet ; même corrélation sur ce sous-échantillon : -0.261
+  Spearman(R_ij, σ_hôte hors quartet   ) = -0.205 ; partielle(R_ij, σ4 | σ_hôte hors quartet) = -0.210
+  Spearman(R_ij, N éligibles (3 mag)   ) = -0.498 ; partielle(R_ij, σ4 | N éligibles (3 mag)) = -0.132
+  Spearman(R_ij, N_hôte (tous membres) ) = -0.332 ; partielle(R_ij, σ4 | N_hôte (tous membres)) = -0.190
+  Spearman(R_ij, log M180 (Lim)        ) = +0.053 ; partielle(R_ij, σ4 | log M180 (Lim)) = -0.365
+  Spearman(R_ij, z                     ) = -0.040 ; partielle(R_ij, σ4 | z) = -0.303
+  sans quartet ayant un satellite à |Δv| > 2,7 σ_hôte hors quartet (342 quartets) : -0.216
+  σ à 3 traceurs (satellite le plus discordant retiré) : -0.253
+  σ4 / σ_hôte hors quartet : -0.135
+  par tiers de R_ij — fraction avec un satellite à > 2,7 σ_hôte : {'petits': 0.23, 'moyens': 0.19, 'grands': 0.1} ; σ_hôte hors quartet médian : {'petits': 209.0, 'moyens': 169.0, 'grands': 183.0} ; N éligibles médian : {'petits': 9.0, 'moyens': 6.0, 'grands': 5.0}
+
+=== C. Hôtes des CG4 non scindés et non isolés contre Control4C, à <R_ij> apparié ===
+  41 CG4 et 205 Control4C dans 94–219 kpc (CG4 BGG hôte : 56 / 56)
+  Δ logM180   CG4 − Control4C à R_ij apparié : +0.102 [-0.049 ; +0.255] dex (log M180)
+  Δ n_host    CG4 − Control4C à R_ij apparié : -0.063 [-0.173 ; +0.046] dex
+  Δ sig_host  CG4 − Control4C à R_ij apparié : -0.024 [-0.083 ; +0.032] dex
+
+=== B. Excès de paires proches de satellites (hôtes PC) ===
+  tous les satellites éligibles (38379 paires, θ ≥ 55″) :
+    angles isotropes                              20–50 kpc : 85 obs. / 55±7 → excès +35% ; 50–100 kpc : 591 obs. / 406±18 → excès +31% ; 100–200 kpc : 1862 obs. / 1455±32 → excès +22% ; 200–400 kpc : 5037 obs. / 4475±52 → excès +11%
+    angles tirés de la distribution empilée de ψ  20–50 kpc : 85 obs. / 68±8 → excès +20% ; 50–100 kpc : 591 obs. / 473±22 → excès +20% ; 100–200 kpc : 1862 obs. / 1596±36 → excès +14% ; 200–400 kpc : 5037 obs. / 4650±62 → excès +8%
+    |Δv| médian des paires observées : < 100 kpc 224 km/s (676) ; ≥ 200 kpc 300 km/s (35702)
+  paires dont les deux satellites sont à R < 300 kpc (2804 paires, θ ≥ 55″) :
+    angles isotropes                              20–50 kpc : 41 obs. / 37±6 → excès +9% ; 50–100 kpc : 313 obs. / 265±13 → excès +15% ; 100–200 kpc : 893 obs. / 830±21 → excès +7% ; 200–400 kpc : 1252 obs. / 1363±22 → excès -9%
+    angles tirés de la distribution empilée de ψ  20–50 kpc : 41 obs. / 44±6 → excès -7% ; 50–100 kpc : 313 obs. / 291±14 → excès +7% ; 100–200 kpc : 893 obs. / 830±22 → excès +7% ; 200–400 kpc : 1252 obs. / 1295±25 → excès -3%
+    |Δv| médian des paires observées : < 100 kpc 281 km/s (354) ; ≥ 200 kpc 249 km/s (1483)

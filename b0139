@@ -1,0 +1,97 @@
+"""Single source of truth for every path used by the CG3 project.
+
+Everything (the ``cg3`` library, the pipeline entry point and the archived
+brainstorm scripts) imports its paths from this module instead of building
+them from ``__file__``. Moving a directory therefore means editing one line.
+
+The project root is the first ancestor of this file that contains both
+``pyproject.toml`` and ``src/cg3``. It can be overridden with the ``CG3_ROOT``
+environment variable, which is validated at import time so that a run can
+never silently read data from, or write results into, another checkout.
+"""
+
+from __future__ import annotations
+
+import os
+from collections.abc import Mapping
+from pathlib import Path
+
+ROOT_ENV_VAR = "CG3_ROOT"
+
+
+def is_project_root(candidate: Path) -> bool:
+    """Return True if *candidate* looks like a CG3 checkout."""
+    return (candidate / "pyproject.toml").is_file() and (candidate / "src" / "cg3").is_dir()
+
+
+def find_project_root(start: Path) -> Path:
+    """Return the first directory, from *start* upwards, that is a CG3 checkout.
+
+    Raises
+    ------
+    RuntimeError
+        If no ancestor qualifies (for instance when ``cg3`` was installed
+        non-editably into site-packages).
+    """
+    start = start.resolve()
+    for candidate in (start, *start.parents):
+        if is_project_root(candidate):
+            return candidate
+    raise RuntimeError(
+        f"No CG3 checkout found above {start}. Install the package in editable "
+        f"mode (`pip install -e .`) or set {ROOT_ENV_VAR} to the checkout path."
+    )
+
+
+def resolve_project_root(environ: Mapping[str, str] = os.environ) -> Path:
+    """Return the project root, honouring and validating ``CG3_ROOT``."""
+    override = environ.get(ROOT_ENV_VAR)
+    if override:
+        root = Path(override).expanduser().resolve()
+        if not is_project_root(root):
+            raise RuntimeError(f"{ROOT_ENV_VAR}={override!r} is not a CG3 checkout "
+                               "(expected pyproject.toml and src/cg3 inside).")
+        return root
+    return find_project_root(Path(__file__).parent)
+
+
+PROJECT_ROOT = resolve_project_root()
+
+# --------------------------------------------------------------------------- inputs
+DATA_DIR = PROJECT_ROOT / "data"
+
+# Frozen Paper II inputs (copy of CG_Gals/data used for Papers I-II).
+PAPER2_DATA = DATA_DIR / "paper2"
+LIM_GALAXIES = PAPER2_DATA / "SDSS(L) galaxy.dat"      # Lim et al. (2017) galaxy catalogue
+LIM_GROUPS = PAPER2_DATA / "SDSS(L) group.dat"         # Lim et al. (2017) group catalogue
+PARENT_GALAXIES = PAPER2_DATA / "PC_Gals.csv"          # members of the 764 parent hosts
+PROCESSED_SAMPLE = PAPER2_DATA / "processed_sample.pkl"
+
+# Tables frozen for the Paper II referee round (CG_Gals/results/referee_freeze_20261120).
+PAPER2_FREEZE = DATA_DIR / "paper2_freeze"
+FROZEN_GALAXY_LABELS = PAPER2_FREEZE / "tables" / "01_frozen_galaxy_labels.csv"
+FROZEN_GEOMETRY_TABLES = PAPER2_FREEZE / "median_separation" / "tables"
+
+# External catalogues fetched once and frozen (see data/README.md for dates and sources).
+EXTERNAL_DATA = DATA_DIR / "external"
+WP0_FETCHED = EXTERNAL_DATA / "wp0_fetched"            # VizieR / IRSA / SkyServer / Data Lab extracts
+CG_GALS_AUDIT_CACHE = EXTERNAL_DATA / "cg_gals_audit"  # DS18 catalogue and DR7-DR8 identifier map
+
+# Tables derived from the inputs above by brainstorm/gemini_tests/prepare_crossmatch_wp0.py.
+DERIVED_DATA = DATA_DIR / "derived"
+WP0_GALAXIES_MASTER = DERIVED_DATA / "wp0_galaxies_master.csv"
+WP0_QUARTETS_MASTER = DERIVED_DATA / "wp0_quartets_master.csv"
+
+# ---------------------------------------------------------------------------- code
+SOURCE_DIR = PROJECT_ROOT / "src"
+BRAINSTORM_DIR = PROJECT_ROOT / "brainstorm"
+
+# --------------------------------------------------------------------------- outputs
+PAPER_DIR = PROJECT_ROOT / "paper"
+PAPER_MAIN_TEX = PAPER_DIR / "paper.tex"
+VALUES_DIR = PAPER_DIR / "values"                      # generated \defval fragments (versioned)
+VALUES_INDEX = VALUES_DIR / "index.tex"
+
+OUTPUT_DIR = PROJECT_ROOT / "output"                   # not versioned
+LOG_DIR = OUTPUT_DIR / "logs"
+PAPER_BUILD_DIR = OUTPUT_DIR / "paper"

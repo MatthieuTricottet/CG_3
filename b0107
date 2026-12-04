@@ -1,0 +1,38 @@
+% Introduction. Draft: context from Papers I and II, the question of Paper III, and the
+% three rules adopted in the brainstorm (parent first, positive controls, registry).
+\section{Introduction}
+\label{sec:intro}
+
+Compact groups of galaxies \citep{Hickson82} are small systems of a few bright galaxies with
+projected separations comparable to their sizes, and they have long been considered the
+sites where strong encounters between galaxies should be most frequent. Optical selections
+in large redshift surveys \citep[e.g.][]{McConnachie+09,Zandivarez+24} and in mock catalogues
+\citep{DiazGimenez+20} have however shown that a sizeable fraction of them are chance
+alignments or the cores of larger groups.
+
+In Paper~I \citep{Tricottet+25} we showed that compact quartets selected in the SDSS are, for the
+most part, the dense cores of ordinary groups of the \citet{Lim+17} and \citet{Tempel+17}
+catalogues. In Paper~II we compared the satellites of the non-split CG quartets (\cgfour) with
+those of the four brightest members of groups that do not pass the CG criteria (\controlfour), at
+matched median projected separation $\Rij$. The excess of early-type satellites in \cgfour{} was
+small and only marginally significant.
+
+This paper asks a narrower and measurable question: \emph{at fixed compactness, richness and host
+mass, how much excess interaction can the cores labelled as CGs host?} The answer is given as a
+bound, calibrated by the amplitude of the same signature in close physical pairs measured in the
+same images and redshifts. Three rules, adopted before any new contrast was computed, organise the
+analysis: (i) the parent sample of cores is defined before any CG label is used; (ii) every null
+result is accompanied by its positive control; (iii) every analysis is written in the registry of
+analyses before it is run, and declared confirmatory or exploratory together with its number of
+variants.
+
+\todo{Paragraph on the literature: pre-processing, H\,\textsc{i} deficiency of CGs, and the
+isolation criterion.}
+
+Section~\ref{sec:data} describes the parent sample and the external catalogues.
+Sections~\ref{sec:optical} and~\ref{sec:hi} give the optical bound and the H\,\textsc{i} branch.
+Section~\ref{sec:isolation} decomposes the isolation criterion in the parent sample.
+Section~\ref{sec:structure} reports the exploratory ellipticity anomaly, and
+Sect.~\ref{sec:selection} what the selection alone produces in toy models. Section~\ref{sec:outlook}
+presents the design of the confirmatory test with DESI (Paper~IV), and Sect.~\ref{sec:conclusions}
+concludes.

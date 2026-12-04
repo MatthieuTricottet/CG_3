@@ -1,0 +1,19 @@
+
+=== sphere ===
+  hôtes à 3 satellites (le CG4 EST le groupe Lim) : N_CG4=  189/   565  Δ|cosθ| = -0.007 [-0.035;+0.022]  Δσ_LOS = -0.4 [-8.0;+7.8] km/s
+  hôtes à ≥ 6 satellites                          : N_CG4=  832/ 10116  Δ|cosθ| = -0.003 [-0.023;+0.020]  Δσ_LOS = -0.7 [-7.7;+5.6] km/s
+  Control4C : Spearman(R_ij, σ_v) = +0.00 ; à log M fixé ≈ +0.00 ; à richesse fixée ≈ +0.09
+
+=== triaxial ===
+  hôtes à 3 satellites (le CG4 EST le groupe Lim) : N_CG4=  203/   556  Δ|cosθ| = -0.013 [-0.048;+0.017]  Δσ_LOS = -2.7 [-10.3;+2.7] km/s
+  hôtes à ≥ 6 satellites                          : N_CG4=  816/  9496  Δ|cosθ| = -0.043 [-0.063;-0.025]  Δσ_LOS = -5.8 [-11.6;+1.0] km/s
+  Control4C : Spearman(R_ij, σ_v) = -0.03 ; à log M fixé ≈ -0.02 ; à richesse fixée ≈ +0.06
+
+=== prolate ===
+  hôtes à 3 satellites (le CG4 EST le groupe Lim) : N_CG4=  151/   441  Δ|cosθ| = -0.025 [-0.062;+0.006]  Δσ_LOS = -2.2 [-11.3;+6.3] km/s
+  hôtes à ≥ 6 satellites                          : N_CG4=  812/  9187  Δ|cosθ| = -0.064 [-0.081;-0.048]  Δσ_LOS = -5.9 [-12.4;+1.7] km/s
+  Control4C : Spearman(R_ij, σ_v) = -0.05 ; à log M fixé ≈ -0.05 ; à richesse fixée ≈ +0.03
+
+real	1m16.049s
+user	1m14.967s
+sys	0m0.173s
