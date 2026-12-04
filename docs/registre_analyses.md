@@ -100,3 +100,21 @@ soit leur usage dans le manuscrit. Leurs chiffres sont dans `paper/values/`.
 
 Scripts de données (aucun résultat) : `gemini_prepare_crossmatch_wp0`,
 `gemini_fetch_wp0_catalogs`, `gemini_fetch_tour2_tractor_fashi`.
+
+## Journal d'exécution
+
+**R-2026-04, 4 décembre 2026.** Protocole inscrit au commit `d1a3bbb`.
+La fenêtre contient 38 identités CG4 exactes, 205 Control4C et deux recouvrements
+partiels (Lim 2050 et 3073). Le domaine d'isolement contient 489 cœurs,
+dont 485 avec au moins une étiquette E/S. Les tables, les empreintes des
+entrées et des sorties et la commande de reproduction sont décrites dans
+[`data/README.md`](../data/README.md#registered-paper-iii-parent-census).
+
+### R-2026-05 — Paires spectroscopiques distinctes et calibration en vitesse
+
+- **Inscrite le 4 décembre 2026 par Codex, après le gel R-2026-04.** Le contrôle d'identité du gel a révélé deux lignes Lim au même `objid` pour un satellite de Lim 3103. La recherche angulaire du pilote retirait une seule ligne centrale. Cette inscription documente le défaut connu avant de recalculer les effets.
+- **Échantillon et question.** Satellites de la fenêtre 94–219 kpc avec quatre identifiants exactement CG4 ou Control4C, spectre, masse et score GZ DESI. Quels sont l'excès de compagnons P30, le contraste de score et sa réponse dans les deux tranches de vitesse prévues en semaine 2 ?
+- **Définition unique.** Identifier la cible par la ligne Lim conservée dans PC. Chercher dans tout SDSS(L) les voisins à moins de 100 kpc à la distance de la cible, à un dex de masse Lim au plus. Écarter toutes les lignes du même objet SDSS. Pour un identifiant répété du catalogue de voisins, prendre la ligne PC lorsqu'elle est identifiée, sinon la première ligne par identifiant de ligne Lim. Conserver les lignes sans véritable identifiant SDSS comme objets individuels. P30 exige deux spectres et un voisin sous 30 kpc à vitesse relative ≤ 300 km/s ; la classe rapide demande un voisin sous 30 kpc dans ]300, 1 000] km/s et aucun P30. Référence commune sans voisin admissible en projection sous 100 kpc, quelle que soit sa vitesse.
+- **Modèles.** Reprendre les covariables du pilote (log taille, masse stellaire, log richesse éligible, log masse d'hôte, log distance à la BGG avec plancher 1 kpc, redshift). OLS pour CG4 moins Control4C sur la fréquence P30 et le score. Deux ajustements de calibration distincts, l'un par tranche contre la même référence, avec étiquette CG4 et mêmes covariables. Un tirage commun des hôtes pour tous les ajustements, 3 999 réplications, graine 20261130. Vérifier le rang des modèles et déclarer les tirages non identifiables. Rapporter les IC percentiles bilatéraux à 95 % et les effectifs par bras et par tranche.
+- **Interprétation.** Contrastes prévus au plan et informés par les pilotes, sans revendication confirmatoire indépendante. Rapporter la fréquence et le score ; une borne physique sur une fraction exige aussi un contrôle de projection apparié en séparation angulaire, rapport de flux apparent et résolution. Aucune variante supplémentaire.
+- **Producteur.** `codex_optical_pairs`, clés `opt_`. L'archive des pilotes conserve les calculs historiques.
