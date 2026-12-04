@@ -1,0 +1,30 @@
+% What the selection alone produces. Values: claude_pilote_orientation_jouet and
+% claude_analyse_orientation_split (orientation toy model), gemini_test_concentration_jouet
+% (scatter in concentration), claude_purete_compagnon (purity of a projected companion),
+% claude_verif_donnees_reelles (R_ij - sigma_v anticorrelation), claude_chiffres_cadrage (NFW radii).
+\section{What the selection alone produces}
+\label{sec:selection}
+
+Toy models of triaxial hosts populated with satellites that do not interact, observed from random
+directions, tell what the CG criteria produce by themselves. In the triaxial model, cores that pass
+the CG criteria at fixed $\Rij$ are seen slightly closer to the major axis of their halo
+($\Delta|\cos\theta| = \val{triaxial_coslos_rij}$, \val{triaxial_coslos_rij_ci}) and have a lower
+line-of-sight velocity dispersion ($\val{triaxial_sigv_rij}\kms$, \val{triaxial_sigv_rij_ci}).
+An E fraction that depends only on the 3D position of a satellite differs between CG-like and
+ordinary cores by \val{triaxial_pe_iso_rij}~points (\val{triaxial_pe_iso_rij_ci}) at fixed $\Rij$,
+and by \val{triaxial_pe_iso_rijm}~points (\val{triaxial_pe_iso_rijm_ci}) once host mass is matched
+as well. A scatter of 0.25\,dex in the concentration of the satellite distribution leaves this
+conclusion unchanged (\val{conc25_pe_iso_rijm}~points, \val{conc25_pe_iso_rijm_ci}).
+
+Orientation does not explain the anticorrelation between $\Rij$ and the velocity dispersion of the
+quartet found in Paper~I: the toy model gives a Spearman coefficient of
+\val{triaxial_spearman_rij_sigv}, while the \controlfour{} quartets give
+\val{spearman_rij_sig4}. In the data, the anticorrelation is mostly carried by richness: at fixed
+number of eligible members, the partial coefficient falls to \val{partial_given_nelig}.
+
+Finally, a companion defined in projection is a poor proxy for a true close neighbour: even with
+$|\Delta v| < 300\kms$, only \val{purity_r30_dv300} of projected companions within $30\kpc$ lie
+within $60\kpc$ in 3D in the toy hosts. For a typical host ($\log M_{200c} = 13.21$), the radius
+enclosing a mean density of $1000\,\rho_{\rm c}$ is \val{nfw_m1321_r1000c_kpc}\kpc{}
+\citep[NFW profile with the concentration of][]{Dutton&Maccio14}, so that the mean density
+within the radius of any core of the window is set by the host rather than by the CG label.

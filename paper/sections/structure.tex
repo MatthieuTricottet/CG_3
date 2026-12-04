@@ -1,0 +1,39 @@
+% Exploratory: the ellipticity anomaly of quenched satellites, and the morphology pilots.
+% Values: gemini_tour2_tests_decisifs (Tractor), codex_tour2 (activity classes),
+% claude_tour3_derniere_passe (gradient in Control4C), claude_tour4_callen_desi (estimate
+% conditional on selection), codex_pilote_morphologie (E/S0 contrasts).
+\section{An exploratory structural anomaly}
+\label{sec:structure}
+
+This section is exploratory: the analyses below were chosen after the data had been seen, and the
+number of variants is given with each result.
+
+\subsection{Rounder quenched satellites}
+
+Quenched satellites ($\log\mathrm{sSFR} < -11$) of \cgfour{} cores are rounder than those of
+\controlfour{} cores. With the Tractor ellipticities of the Legacy Surveys, which are deblended
+simultaneously with the neighbours, the difference is \val{inter_etr_ssfr_q}
+(\val{inter_etr_ssfr_q_ci}), and the interaction between the CG label and the activity class is
+\val{inter_etr_ssfr_int} (\val{inter_etr_ssfr_int_ci}). The signal persists for satellites with
+negligible contaminating flux from their neighbours (\val{blend_isolated}, \val{blend_isolated_ci}).
+It depends on the activity criterion, however: with $D_n4000 \ge 1.6$ the interaction is
+\val{inter_etr_dn4000_int} (\val{inter_etr_dn4000_int_ci}), and with the SDSS shapes
+\val{int_edev_old_diff} (\val{int_edev_old_diff_ci}). Correcting for the selection of the most
+significant of the four variants, the median-unbiased estimate of the interaction is
+\val{anomaly_cond_median} (\val{anomaly_cond_median_ci}).
+
+In ordinary cores (\controlfour{}, \val{shape_quenched_n} quenched satellites) the ellipticity does
+not depend on $\Rij$ (slope \val{shape_quenched_slope} per dex, \val{shape_quenched_slope_ci}), but
+it increases with the distance to the BGG (\val{shape_quenched_rbgg_slope},
+\val{shape_quenched_rbgg_slope_ci}). \todo{Interpretation and the radial gradient in the parent
+sample as the primary structural test (registered analysis S1).}
+
+\subsection{E and S0 satellites}
+
+With the \citet{DominguezSanchez2018} classification, the \cgfour{}~--~\controlfour{} contrast of S0
+fractions over \val{match_pairs} matched pairs is \val{match_c5_s0}~points
+(\val{match_c5_s0_ci}), and that of E fractions \val{match_c5_e}~points (\val{match_c5_e_ci}). In
+\controlfour{} cores alone (\val{gradient_satellites} satellites in \val{gradient_hosts} hosts),
+the S0 fraction is higher at $\Rij = 150\kpc$ than at $300\kpc$ by \val{gradient_base_s0}~points
+(\val{gradient_base_s0_ci}), but only by \val{gradient_nr_s0}~points (\val{gradient_nr_s0_ci})
+once richness and distance to the BGG are controlled for.

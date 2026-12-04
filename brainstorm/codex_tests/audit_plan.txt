@@ -1,0 +1,45 @@
+Échantillon de référence du papier II
+Paire projetée concordante parmi les satellites analysables :
+           sum  size
+sample              
+CG4         10   129
+Control4C   21   550
+Écart ajusté de fréquence P30 (pts) [ 5.6 -0.1 11.2]
+Calibration P30 / sans voisin :  31 222
+Hôtes, Delta et A en points et IC bootstrap bilatéraux 249 [-0.6549163  -3.85334336  2.71214683] [19.12421491  9.97514351 27.78545184]
+Borne supérieure unilatérale sur Delta/A : 0.12386265048969276
+Cœurs parents retrouvés exactement dans WP0
+Cœurs sans quartet WP0, total et dans 94–219 kpc : 9 2
+Quartets d'identité vérifiée dans 94–219 kpc {'CG4': 38, 'Control4C': 205}
+Paire projetée concordante parmi les satellites analysables :
+           sum  size
+sample              
+CG4          8   103
+Control4C   21   550
+Écart ajusté de fréquence P30 (pts) [ 5.8 -0.4 12. ]
+Calibration P30 / sans voisin :  29 211
+Hôtes, Delta et A en points et IC bootstrap bilatéraux 242 [-0.76419802 -4.26540152  2.78497874] [19.08357179  8.93445606 28.43559429]
+Borne supérieure unilatérale sur Delta/A : 0.13444712280459897
+Médiane de c(z-zobs) [km/s] sample
+CG4          185.820959
+Control4C    208.587798
+dtype: float64
+Quartets dans les masques approchés des deux relevés (94–219 kpc)
+sample     ALF    FAS  
+CG4        False  False      2
+                  True      21
+           True   False     19
+                  True       5
+Control4C  False  False      6
+                  True      58
+           True   False    126
+                  True      15
+dtype: int64
+ALF z {'CG4': {'sum': 5, 'size': 24}, 'Control4C': {'sum': 51, 'size': 141}} contraste en points [-18.  -36.3   0.2]
+Pente en points/dex [29.4 14.2 44.7]
+ALF zobs {'CG4': {'sum': 8, 'size': 24}, 'Control4C': {'sum': 63, 'size': 141}} contraste en points [-13.7 -33.5   6. ]
+Pente en points/dex [36.  21.2 50.8]
+FAS z {'CG4': {'sum': 15, 'size': 26}, 'Control4C': {'sum': 30, 'size': 73}} contraste en points [16.2 -5.  37.4]
+Pente en points/dex [28.2  7.7 48.8]
+FAS zobs {'CG4': {'sum': 15, 'size': 26}, 'Control4C': {'sum': 30, 'size': 73}} contraste en points [16.2 -5.  37.4]
+Pente en points/dex [31.7 11.2 52.3]
