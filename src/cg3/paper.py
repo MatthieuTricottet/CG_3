@@ -89,6 +89,7 @@ def compile_paper(main_tex: Path | None = None, build_dir: Path | None = None) -
     build_dir = paths.PAPER_BUILD_DIR if build_dir is None else build_dir
     build_dir.mkdir(parents=True, exist_ok=True)
     completed = subprocess.run(latexmk_command(main_tex, build_dir), check=False,
-                               stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+                               stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                               encoding="utf-8", errors="backslashreplace")
     (build_dir / "latexmk.log").write_text(completed.stdout, encoding="utf-8")
     return completed.returncode

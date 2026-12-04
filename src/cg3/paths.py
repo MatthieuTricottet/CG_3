@@ -75,23 +75,36 @@ FROZEN_GEOMETRY_TABLES = PAPER2_FREEZE / "median_separation" / "tables"
 # External catalogues fetched once and frozen (see data/README.md for dates and sources).
 EXTERNAL_DATA = DATA_DIR / "external"
 WP0_FETCHED = EXTERNAL_DATA / "wp0_fetched"            # VizieR / IRSA / SkyServer / Data Lab extracts
+VISUAL_INPUTS = EXTERNAL_DATA / "visual_control"
+VISUAL_PHOTOMETRY = VISUAL_INPUTS / "sdss_petrosian.csv"
+VISUAL_PSF = VISUAL_INPUTS / "dr8_brick_psf.csv"
 CG_GALS_AUDIT_CACHE = EXTERNAL_DATA / "cg_gals_audit"  # DS18 catalogue and DR7-DR8 identifier map
 
 # Tables derived from the inputs above by brainstorm/gemini_tests/prepare_crossmatch_wp0.py.
 DERIVED_DATA = DATA_DIR / "derived"
 WP0_GALAXIES_MASTER = DERIVED_DATA / "wp0_galaxies_master.csv"
 WP0_QUARTETS_MASTER = DERIVED_DATA / "wp0_quartets_master.csv"
+PARENT_FREEZE = DERIVED_DATA / "parent_freeze"
+PARENT_CORES = PARENT_FREEZE / "cores.csv"
+PARENT_SATELLITES = PARENT_FREEZE / "satellites.csv"
+PARENT_ATTRITION = PARENT_FREEZE / "attrition.csv"
+PARENT_ISOLATION = PARENT_FREEZE / "isolation.csv"
 
 # ---------------------------------------------------------------------------- code
 SOURCE_DIR = PROJECT_ROOT / "src"
 BRAINSTORM_DIR = PROJECT_ROOT / "brainstorm"
+ANALYSES_DIR = PROJECT_ROOT / "analyses"
 
 # --------------------------------------------------------------------------- outputs
 PAPER_DIR = PROJECT_ROOT / "paper"
 PAPER_MAIN_TEX = PAPER_DIR / "paper.tex"
+MEMBERSHIP_FIG_DATA = PAPER_DIR / "figures" / "partial_members.dat"
+OPTICAL_FIG_DATA = PAPER_DIR / "figures" / "optical_effects.dat"
+VISUAL_FIG_DATA = PAPER_DIR / "figures" / "visual_matches.dat"
 VALUES_DIR = PAPER_DIR / "values"                      # generated \defval fragments (versioned)
 VALUES_INDEX = VALUES_DIR / "index.tex"
 
 OUTPUT_DIR = PROJECT_ROOT / "output"                   # not versioned
 LOG_DIR = OUTPUT_DIR / "logs"
 PAPER_BUILD_DIR = OUTPUT_DIR / "paper"
+OPTICAL_ROSTER = OUTPUT_DIR / "optical" / "satellite_pairs.csv"

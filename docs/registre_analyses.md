@@ -127,3 +127,9 @@ entrées et des sorties et la commande de reproduction sont décrites dans
 - **Appariement et inférence.** Pour chacune des deux classes contre les superpositions, maximiser le nombre de paires sans remise, puis minimiser la somme des distances quadratiques normalisées par les calipers : 0,15 dex en séparation, 0,5 mag en différence de magnitude, 0,20 dex en résolution de la cible et 0,20 arcsec en FWHM. Aucun relâchement des calipers. Moyenne des différences de score par paire. Relier les paires par hôtes Lim partagés et rééchantillonner les composantes 3 999 fois (graine 20261204, IC percentiles à 95 %, pas d'intervalle avec moins de deux composantes). Publier effectifs candidats, complets et appariés ainsi que le support indépendant.
 - **Décision.** Interprétation limitée au support apparié. Une calibration physique demande une réponse positive au-delà des superpositions et dans le régime rapide. Si les mesures ou le support sont insuffisants, présenter les observables séparément. Les données manquantes ne constituent pas une différence nulle. Aucune variante.
 - **Producteur.** `codex_visual_control`, clés `visual_`.
+
+**Exécution R-2026-05 et R-2026-06, 4 décembre 2026.** Commits de spécification
+\`dc34ce2\` et \`3475931\`. Le calcul sur objets distincts retrouve 8/103 et
+20/550 satellites P30. Les quatre modèles ont 3 999 tirages identifiables.
+Le contrôle visuel donne deux appariements lents et un rapide pour neuf
+témoins discordants. Le manuscrit rapporte les observables séparément.

@@ -103,6 +103,13 @@ PRODUCERS: tuple[Producer, ...] = (
     Producer("gemini_fetch_tour2_tractor_fashi", "gemini", GEMINI_DIR / "fetch_tour2_tractor_fashi.py",
              stage="data", network=True, inputs=(paths.WP0_GALAXIES_MASTER, paths.WP0_QUARTETS_MASTER),
              description="Fetch Legacy Surveys DR9 Tractor shapes and the FASHI sky density."),
+    Producer("codex_freeze_parent", "codex", paths.ANALYSES_DIR / "freeze_parent.py", stage="data",
+             inputs=(*WP0_TABLES, paths.PARENT_GALAXIES, paths.LIM_GALAXIES, paths.FROZEN_GALAXY_LABELS,
+                     paths.PROCESSED_SAMPLE), description="Rebuild the registered SDSS parent census offline."),
+    Producer("codex_fetch_visual_inputs", "codex", paths.ANALYSES_DIR / "fetch_visual_inputs.py", stage="data",
+             network=True, inputs=(paths.PARENT_CORES, paths.PARENT_SATELLITES, paths.LIM_GALAXIES,
+                                   paths.PARENT_GALAXIES),
+             description="Fetch SDSS Petrosian photometry and DR8 brick seeing for the projection control."),
     # ------------------------------------------------------------------ round 1 (30 Nov 2026)
     Producer("codex_pilote_morphologie", "codex", CODEX_DIR / "pilote_morphologie.py",
              output=_txt(CODEX_DIR / "pilote_morphologie.py"),
@@ -165,6 +172,17 @@ PRODUCERS: tuple[Producer, ...] = (
     Producer("claude_tour4_preenregistrement_plan", "claude", CLAUDE_DIR / "tour4_preenregistrement_plan.py",
              output=_txt(CLAUDE_DIR / "tour4_preenregistrement_plan.py"), inputs=(paths.WP0_GALAXIES_MASTER,),
              description="Design numbers of the Paper IV pre-registration (boundaries, power, Holm weights)."),
+    Producer("codex_parent_census", "codex", paths.ANALYSES_DIR / "parent_census.py",
+             inputs=(paths.PARENT_CORES, paths.PARENT_SATELLITES, paths.PARENT_ATTRITION, paths.PARENT_ISOLATION,
+                     paths.WP0_QUARTETS_MASTER, paths.WP0_GALAXIES_MASTER),
+             description="Tabulate registered membership, attrition and isolation counts for Paper III."),
+    Producer("codex_optical_pairs", "codex", paths.ANALYSES_DIR / "optical_pairs.py",
+             inputs=(paths.PARENT_CORES, paths.PARENT_SATELLITES, paths.LIM_GALAXIES, paths.PARENT_GALAXIES),
+             description="Recompute P30 and the velocity-sliced optical calibration with distinct galaxies."),
+    Producer("codex_visual_control", "codex", paths.ANALYSES_DIR / "visual_control.py",
+             inputs=(paths.PARENT_CORES, paths.PARENT_SATELLITES, paths.LIM_GALAXIES, paths.PARENT_GALAXIES,
+                     paths.VISUAL_PHOTOMETRY, paths.VISUAL_PSF),
+             description="Match spectroscopic pairs to velocity-discordant optical neighbours."),
 )
 
 

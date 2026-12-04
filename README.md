@@ -15,6 +15,7 @@ plan of action [`brainstorm/plan_action.md`](brainstorm/plan_action.md).
 ```
 CG_3/
 ├── src/cg3/            library (functions only, unit-tested) and pipeline entry point
+├── analyses/           registered Paper III data and analysis producers
 ├── tests/              pytest suite, one file per library module
 ├── brainstorm/         brainstorm notes and the pilot scripts of the three LLMs
 │   ├── claude_tests/   each script.py prints a report, archived as script.txt
@@ -113,8 +114,8 @@ gives the duplicate and undefined-key errors for free.
   orchestration). These modules only define functions and classes; they are
   covered by `tests/`.
 * **Producers**: scripts that compute results, print a report and write their
-  value fragment. For now these are the 17 analysis scripts and 3 data scripts
-  of the brainstorm; the Paper III analyses will be registered the same way.
+  value fragment. The brainstorm scripts live under `brainstorm/`; the registered Paper III
+  census producers live under `analyses/`.
 
 See [`docs/architecture.md`](docs/architecture.md) for conventions (value keys,
 adding a producer, checks and exit codes).
@@ -133,8 +134,22 @@ All results of the brainstorm scripts are exploratory.
 
 ## Status
 
-First version (4 December 2026): project layout, pipeline, tests, and a
-manuscript skeleton whose numbers all come from the brainstorm pilots. The
-prose is a draft; `\todo{}` marks what remains to be written or checked.
-Bibliography entries marked `% check against ADS` in `paper/references.bib`
-were typed by hand.
+The SDSS census (R-2026-04) freezes 764 parent cores and 2,292 satellites.
+Of the 245 cores in the common window, 38 match historical CG4 quartets
+exactly, 205 match Control4C, and two have partial membership overlap. The
+paper includes the membership map, attrition and isolation counts.
+
+The optical analyses (R-2026-05 and R-2026-06) count distinct spectroscopic
+neighbours and compare the disturbance score in two velocity ranges, both
+against an isolated reference and against matched projected neighbours.
+Only two slow and one faster configuration have visual matches. The paper
+reports the measured contrasts. The radio mass calibration remains open.
+
+Rebuild the census, both optical analyses, figures and PDF offline:
+
+```bash
+.venv/bin/python -m cg3 --only codex_freeze_parent codex_parent_census codex_optical_pairs codex_visual_control --paper
+```
+
+See [the catalogue description](data/README.md#registered-paper-iii-parent-census)
+for the schema and hashes. The resulting manuscript is `output/paper/paper.pdf`.

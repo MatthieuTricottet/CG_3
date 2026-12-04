@@ -39,6 +39,9 @@ inputs as arguments, and each has a test file in `tests/`.
 | `producers` | `Producer` description, the `PRODUCERS` registry, selection | `test_producers.py` |
 | `runner` | runs one producer, archives its report, checks that it wrote its fragment | `test_runner.py` |
 | `paper` | keys used by the manuscript, value check, latexmk build | `test_paper.py` |
+| `parent_sample` | parent selection, exact membership and census denominators | `test_parent_sample.py` |
+| `optical` | distinct companions and common host bootstrap | `test_optical.py` |
+| `visual_control` | matching on appearance and resampling linked hosts | `test_visual_control.py` |
 | `main` | command line and orchestration of a run | `test_main.py` |
 
 **Producers** are scripts that compute results and persist them. A producer:
@@ -57,8 +60,12 @@ rewrite inputs and some need the network. *Analysis* producers compute results
 and must write their fragment: one that exits cleanly without rewriting it is
 reported as failed.
 
-The current producers are the brainstorm pilots, kept in `brainstorm/*_tests/`
-with their original structure. `python -m cg3 --list` shows them.
+The brainstorm pilots retain their original structure in `brainstorm/*_tests/`.
+The registered census uses the offline data producer `analyses/freeze_parent.py`
+and the manuscript producer `analyses/parent_census.py`. The two optical producers
+use frozen inputs and write their figure coordinates under `paper/figures/`.
+An optional data producer retrieves only the SDSS photometry and DR8 field
+metadata used by the matched visual control. `python -m cg3 --list` shows them.
 
 ## Persistence of results: macros versus Jinja2
 

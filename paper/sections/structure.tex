@@ -5,8 +5,9 @@
 \section{An exploratory structural anomaly}
 \label{sec:structure}
 
-This section is exploratory: the analyses below were chosen after the data had been seen, and the
-number of variants is given with each result.
+These exploratory fits use the historical quartets. The shape pilot crossed two ellipticity
+measurements (Tractor and SDSS) with four activity or morphology classifications, then
+examined sensitivity to contaminating light. Intervals are pointwise.
 
 \subsection{Rounder quenched satellites}
 
@@ -18,15 +19,15 @@ simultaneously with the neighbours, the difference is \val{inter_etr_ssfr_q}
 negligible contaminating flux from their neighbours (\val{blend_isolated}, \val{blend_isolated_ci}).
 It depends on the activity criterion, however: with $D_n4000 \ge 1.6$ the interaction is
 \val{inter_etr_dn4000_int} (\val{inter_etr_dn4000_int_ci}), and with the SDSS shapes
-\val{int_edev_old_diff} (\val{int_edev_old_diff_ci}). Correcting for the selection of the most
-significant of the four variants, the median-unbiased estimate of the interaction is
+\val{int_edev_old_diff} (\val{int_edev_old_diff_ci}). In a sensitivity calculation conditioning on a nominally significant result, the
+estimated amplitude (positive towards rounder quenched CG satellites) is
 \val{anomaly_cond_median} (\val{anomaly_cond_median_ci}).
 
 In ordinary cores (\controlfour{}, \val{shape_quenched_n} quenched satellites) the ellipticity does
 not depend on $\Rij$ (slope \val{shape_quenched_slope} per dex, \val{shape_quenched_slope_ci}), but
-it increases with the distance to the BGG (\val{shape_quenched_rbgg_slope},
-\val{shape_quenched_rbgg_slope_ci}). \todo{Interpretation and the radial gradient in the parent
-sample as the primary structural test (registered analysis S1).}
+the SDSS shape shows a radial trend with distance to the BGG (\val{shape_quenched_rbgg_slope},
+\val{shape_quenched_rbgg_slope_ci} per dex). These outcomes motivate a planned isolation
+comparison at fixed core size and satellite radius. The latter remains exploratory.
 
 \subsection{E and S0 satellites}
 

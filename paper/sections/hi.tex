@@ -1,29 +1,38 @@
-% H I branch. Values: codex_audit_plan (contrasts and slopes with z_obs),
-% claude_tour3_derniere_passe (composition and geometry controls),
-% gemini_tour2_tests_decisifs (detections anchored on each galaxy).
 \section{Neutral hydrogen in group cores}
 \label{sec:hi}
 
-We count a core as detected when at least one H\,\textsc{i} source lies within $90''$ of one of
-its four members with $|\Delta v| \le 300\kms$, using the observed redshifts. Within the window,
-the \cgfour{}~--~\controlfour{} contrast of detection probability is
-\val{radio_alf_zobs_contrast}~points (\val{radio_alf_zobs_contrast_ci}) in ALFALFA and
-\val{radio_fas_zobs_contrast}~points (\val{radio_fas_zobs_contrast_ci}) in FASHI: neither survey
-detects a deficit specific to the CG label.
+We search for catalogue H\,\textsc{i} emission within $90''$ of each of the four optical
+positions. A candidate must have a tabulated H\,\textsc{i} mass and a heliocentric
+line velocity within $300\kms$ of $c z_{\rm obs}$ for that member. In the parent census
+each distinct radio identifier contributes once per core, even if several members fall
+within its search radius. Such an association leaves the optical emitter ambiguous.
+A position on the query list establishes that a cone was requested. A sensitivity map
+would also be needed to interpret an empty cone as a flux upper limit.
 
-The detection probability does, however, increase with the size of the core:
-\val{radio_alf_zobs_slope}~points per dex of $\Rij$ (\val{radio_alf_zobs_slope_ci}) in ALFALFA and
-\val{radio_fas_zobs_slope}~points (\val{radio_fas_zobs_slope_ci}) in FASHI, for all cores at fixed
-host mass, stellar mass and redshift. Anchoring each source to a single galaxy gives
-\val{hianchored_alfalfa_slope} (\val{hianchored_alfalfa_slope_ci}) and
-\val{hianchored_fashi_slope} (\val{hianchored_fashi_slope_ci}).
+The exploratory window comparison used the historical \cgfour{} and \controlfour{}
+quartets. In the approximate ALFALFA sky footprint, at least one source is associated
+with \val{radio_alf_zobs_detected_cg4}/\val{radio_alf_zobs_quartets_cg4} compact quartets
+and \val{radio_alf_zobs_detected_control}/\val{radio_alf_zobs_quartets_control} controls.
+The adjusted difference in detection probability is \val{radio_alf_zobs_contrast}
+percentage points \val{radio_alf_zobs_contrast_ci}. For FASHI DR1 we restrict the comparison
+to $\delta\ge30^\circ$ with at least five catalogue sources in the surrounding
+$0.2^\circ$--$2^\circ$ annulus. The counts are
+\val{radio_fas_zobs_detected_cg4}/\val{radio_fas_zobs_quartets_cg4} and
+\val{radio_fas_zobs_detected_control}/\val{radio_fas_zobs_quartets_control},
+with an adjusted difference of \val{radio_fas_zobs_contrast} points
+\val{radio_fas_zobs_contrast_ci}. The models adjust for quartet size, summed stellar mass,
+eligible richness and redshift, with errors clustered by host. Both intervals admit
+substantial differences.
 
-Two variables can produce this slope without any gas deficiency. The fraction of star-forming
-members grows with $\Rij$ (Spearman coefficient \val{hi_spearman_rij_fsf}), and so does the area
-covered by the four search discs (\val{hi_spearman_rij_ndisk}). Controlling for both reduces the
-ALFALFA slope from \val{hi_alfalfa_codex_slope} to \val{hi_alfalfa_both_slope}~points per dex
-(\val{hi_alfalfa_both_slope_ci}), and the FASHI slope to \val{hi_fashi_both_slope}
-(\val{hi_fashi_both_slope_ci}). Most of the gradient is therefore carried by the composition of the
-core (\val{hi_alfalfa_sf_fsf}~points per unit star-forming fraction in ALFALFA).
-
-\todo{H\,\textsc{i} masses and upper limits for the non-detections (registered analysis H1).}
+The composition of a quartet affects its chance of entering a blind source catalogue.
+Across core sizes, the ALFALFA detection probability rises by \val{hi_alfalfa_sf_fsf}
+points per unit increase in the star-forming fraction of members with measured specific
+star formation rates ($\log_{10}(\mathrm{sSFR}/\mathrm{yr}^{-1})\ge-11$).
+Larger quartets also cover more sky with their four search discs. Adjusting for both
+the star-forming fraction and the union area gives a slope per dex of $\Rij$ of
+\val{hi_alfalfa_both_slope} points \val{hi_alfalfa_both_slope_ci} in ALFALFA and
+\val{hi_fashi_both_slope} \val{hi_fashi_both_slope_ci} in the northern FASHI DR1
+subsample. These measurements concern catalogue detection. A mass-deficiency estimate
+requires an expected H\,\textsc{i} mass at fixed optical properties, local flux limits
+for unreported sources, and a model of confusion within the beam. Those inputs are
+outstanding for the planned ALFALFA and FASHI DR2 analysis.

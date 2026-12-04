@@ -1,0 +1,18 @@
+{
+  "data/derived/parent_freeze/attrition.csv": "b86fdbd2828663dfe010ebaf2bb8de059e04828a9cbff79ed96f06a270ebd7a6",
+  "data/derived/parent_freeze/cores.csv": "cc9a90b484263dc37879e1cc0434d93a0b3da9630d03a5f52afcd08bd0466c60",
+  "data/derived/parent_freeze/isolation.csv": "358aa1a45e8d0e5903279bb0e67d016d9612c8fa30a685f258c97fd7cd658215",
+  "data/derived/parent_freeze/satellites.csv": "1ad046db8772ca6a73771c3f076d1fb8898da29706987e3a6fa3bfe8e6bee521",
+  "data/derived/wp0_galaxies_master.csv": "69bd0c07eb963a1f291c11a4693f373261cb7c2d17a159d433da828f582eb855",
+  "data/derived/wp0_quartets_master.csv": "2c5c6804c14c992791aaf681e5609b4854afe5b0cb118b36a55a1f77345a71bb",
+  "data/external/wp0_fetched/alfalfa_gal90.tsv": "0cb8085ee75a57dbcfaf633e5f9d1a73c26e60313697f5f3bebc9a576a750f52",
+  "data/external/wp0_fetched/fashi_gal90.tsv": "cdd158926df4b6673fbcae806d2484871258ad9f21665ac9acb8a77442939f8a",
+  "data/external/wp0_fetched/gal_coord_key.tsv": "841f75869e0c40d5c40d87d1cca38b1b30c57a339e2cb5972fc727268c4373c6",
+  "data/external/wp0_fetched/gz_desi.tsv": "3d02fcabf64c98a555dcdf905699b005394f22f3c1d9e8b10551d6700249a6f3",
+  "data/external/wp0_fetched/ls_dr9_tractor.csv": "2b9e49ed8aab207b64566f67787c49b0af50cfe40762f5253c81ef756e7cc0a9",
+  "data/paper2/PC_Gals.csv": "632c1911c4628f9a28daae10a2e64cd5387adf969b6e2e63fd3d502002263df8",
+  "data/paper2/SDSS(L) galaxy.dat": "16703b437e2936f90f06f8908d884259e157d65732716605d9699d464431e4b7",
+  "data/paper2/processed_sample.pkl": "0908e8c631354eea03cbb95fd16cf069e92f2c6ca65bd191e6fa2dd4c6c98611",
+  "data/paper2_freeze/tables/01_frozen_galaxy_labels.csv": "ad1bed005408729a92a44a3f7aa2880a4d93775e974705d23e9080e03a4cd11c",
+  "requirements.lock": "9c7f567c7de60715963eb85d152700b4e3ecc1cb2422713acc6d1f0c6c55bbaf"
+}

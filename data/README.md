@@ -58,3 +58,85 @@ the archived reports.
 `wp0_galaxies_master.csv` (3124 galaxies) and `wp0_quartets_master.csv`
 (781 quartets: 62 CG4, 16 splits and 703 Control4C), built by
 `brainstorm/gemini_tests/prepare_crossmatch_wp0.py`.
+
+### Registered Paper III parent census
+
+The four tables in `derived/parent_freeze/` implement registry entry R-2026-04
+using the local Paper II and 30 November WP0 snapshots. Regenerate them, the
+sky figure data and the manuscript without a catalogue download:
+
+    .venv/bin/python -m cg3 --only codex_freeze_parent codex_parent_census --paper
+
+- `cores.csv` has one row per physical Lim host (`Group`). The four SDSS
+  identifiers give the roster, starting with the BGG and then the three
+  nearest eligible companions. Read all object, spectrum and radio identifiers
+  as strings. `rij` is the median projected pair separation in proper kpc at
+  the mean CMB redshift `zq`. The enclosing-circle centre is in degrees, its
+  radius in arcsec. `logM180` is the inherited Lim host mass on the PC scale.
+  `sample` is the historical quartet reproduced by the four IDs, or
+  `unmatched`. `exact_uid` links to the WP0 archive. `overlap_n` and
+  `overlap_uids` also identify the strongest partial overlap and any ties.
+  That archive retains all 62 non-split CG4 and 16 split systems.
+- `internal` and `external` record at least one qualifying fifth galaxy in
+  the search disc in the same or another Lim host. The `_spec` versions use
+  spectroscopic neighbours. `theta_ratio_dv` is the distance to the nearest
+  eligible velocity-concordant neighbour divided by the enclosing radius
+  (infinity for an empty pilot search region). `n_elig` includes the BGG.
+  `n_es` counts satellites with a decisive E/S label.
+- `satellites.csv` links by `Group`. `core_rank` runs from 2 to 4, while
+  `rank_dist` retains the position among *all* host members. RA and Dec are in
+  degrees, `M_r` is an absolute magnitude, `z` is in the CMB frame and
+  `zobs` is heliocentric. The Lim row ID from PC selects the original row for
+  `z_src` (spectroscopic codes 0, 1, 2, 5, 6). `log_mass` uses the finite,
+  positive PC MPA–JHU log stellar mass. `es_label` uses the per-object frozen
+  class and the historical GZ1 vote fallback for objects outside the freeze.
+  Only E and S enter the isolation morphology denominator.
+- `coord_target` is membership in the archived coordinate list for GZ DESI
+  and the two radio cone searches. `disturbance` is 1 − MNo for the nearest
+  GZ DESI counterpart within 3 arcsec. `primary_complete` requires a
+  spectroscopic redshift, mass and score. Exact quartet identity determines
+  subsequent eligibility for the two-arm comparison. `tractor_target` follows
+  the distinct DR9 request list (all historical CG4 and splits, controls with
+  `rij <= 219`). `tractor_shape` requires SER/DEV/EXP, a positive scale
+  radius and finite ellipticity modulus below one.
+- `n_coord_target` in the core table counts archived member positions out of
+  four. The radio ID columns list the distinct candidates in ALFALFA α.100 or
+  FASHI DR1 (separated by |). `*_ambiguous_ids` identify sources consistent
+  with multiple members of the same core. `n_alfalfa` and `n_fashi` count
+  distinct sources found in the extract. For an incompletely targeted core
+  a positive count is a lower limit and an empty search is recorded as
+  missing. A zero for a fully targeted core means zero catalogue candidates.
+  Footprint masks, local sensitivities and flux upper limits are separate inputs.
+- `attrition.csv` gives marginal and joint counts by exact status, for all
+  hosts and the inclusive 94–219 kpc window. Optical availability counts
+  satellites. Radio targeting includes the BGG, and candidate-core counts
+  describe the archived cones before any footprint restriction.
+  `isolation.csv` counts the four neighbour configurations in the wider
+  `rij <= 450`, `n_elig >= 5` domain, before and after the E/S requirement.
+  `sha256.json` fingerprints the source and output tables and the environment
+  lock. The tables and the figure can be regenerated offline with the command above.
+
+### Registered optical comparisons
+
+`codex_optical_pairs` (R-2026-05) reads the parent census and the full Lim
+catalogue and saves the velocity classes, neighbour IDs and separations in
+`output/optical/satellite_pairs.csv`. The two entries for object
+1237657591393157322 in Lim 3103 resolve to its PC row. Dropping every self-ID
+prevents an artificial P30 companion.
+
+`external/visual_control/` contains the 4 December 2026 inputs of R-2026-06.
+They comprise SDSS DR16 PhotoObjAll Petrosian r magnitudes and angular radii,
+and the median r-band PSF in each target's Legacy Imaging Surveys DR8 brick.
+The northern region uses BASS/MzLS and the southern region DECaLS.
+The archived query, survey URLs and hashes of the three original brick
+tables are in `sources.json`. To refetch just these public measurements use
+`python -m cg3 --only codex_fetch_visual_inputs`. The regular reproduction
+command uses the two small local extracts. Brick PSF sizes describe the
+field around the target. Individual seeing estimates for the resolved
+galaxies were not used. [DR8 field definitions](https://www.legacysurvey.org/dr8/files/)
+
+`codex_visual_control` matches pairs separately in the two velocity classes.
+`output/optical/visual_matches.csv` lists both optical and neighbouring object
+IDs, Lim host IDs, the four matching measurements and the scores. Components
+for uncertainty resampling link pairs that share any of those hosts. The
+article figure plots each matched score difference directly.

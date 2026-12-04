@@ -1,0 +1,7 @@
+domain,sample,cores,satellites,spectra,mass,gz_target,gz,spec_mass,primary,primary_hosts,tractor_target,tractor,radio_target_members,radio_target_cores,alfalfa_candidate_cores,fashi_candidate_cores
+all,CG4,52,156,156,147,156,146,147,138,52,156,147,208,52,12,17
+all,Control4C,703,2109,2109,1994,2109,2021,1994,1913,701,720,682,2812,703,258,133
+all,unmatched,9,27,27,27,17,16,27,16,8,17,17,25,0,2,2
+window,CG4,38,114,114,108,114,108,108,103,38,114,107,152,38,7,13
+window,Control4C,205,615,615,574,615,589,574,550,204,615,589,820,205,63,33
+window,unmatched,2,6,6,6,4,4,6,4,2,4,4,6,0,0,0

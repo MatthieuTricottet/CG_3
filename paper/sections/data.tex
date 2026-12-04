@@ -1,39 +1,82 @@
-% Data: the parent-first sample and the external catalogues.
-% Values: codex_audit_plan (parent cores), codex_tour2 (origin of the cores),
-% gemini_verif_donnees_gemini (window counts), gemini_analyse_wp0_complete and
-% gemini_tour2_tests_decisifs (coverage of the external catalogues).
-\section{Data}
+\section{Sample and measurements}
 \label{sec:data}
 
-\subsection{Parent-first sample of group cores}
+\subsection{One core per host}
 \label{sec:parent}
 
-The parent sample is built from the groups of \citet{Lim+17} before any CG label is
-considered. In each group, the core is made of the four brightest galaxies within three
-magnitudes of the brightest group galaxy (BGG). This gives \val{parent_cores} cores. Of these,
-\val{parent_origin_control4c} coincide exactly with a \controlfour{} quartet of Paper~II and
-\val{parent_origin_cg4} with a \cgfour{} quartet, while \val{parent_origin_other} have a
-membership that matches no quartet of Paper~II; \val{parent_unseen_cores} cores have no
-counterpart in the frozen tables, \val{parent_unseen_window} of them in the common window.
+We start from the SDSS parent catalogue of Papers~I and II, which links the DR7 groups
+of \citet{Lim+17} to galaxies in \citet{Tempel+17}. The parent selections require
+$0.005\le z_{\rm BGG}\le0.0452$, $M_{r,\rm BGG}\le-21.81$, and at least three
+satellites within three absolute $r$-band magnitudes of the BGG. We retain the exclusion
+of Lim~3688, where a redshift outlier enters the core. In each remaining host we first
+apply the magnitude cut and then take the three satellites closest to the BGG in projection.
+The catalogue contains \val{census_cores} distinct hosts and \val{census_satellites} satellites.
 
-All contrasts are measured in the window $94 \le \Rij \le 219\kpc$, where both samples are
-populated. Paper~II counted \val{window_cg4} \cgfour{} (\val{window_cg4_nonisolated} of them not
-isolated) and \val{window_control} \controlfour{} quartets there; requiring an exact match of
-memberships with the parent cores leaves \val{parent_window_cg4} \cgfour{} and
-\val{parent_window_control} \controlfour{} cores.
+Following Paper~II, $\Rij$ denotes the \emph{median} of the six pairwise projected
+separations. For each pair we multiply its angular separation by the angular-diameter
+distance at the mean redshift of the four members. We use proper kpc in a flat cosmology
+with $\Omega_{\rm m}=0.308$ and $H_0=67.8\kms\,\mathrm{Mpc}^{-1}$.
+The common size interval includes both endpoints, $94\le\Rij\le219\kpc$.
 
-\subsection{External catalogues}
-\label{sec:catalogues}
+We assign historical labels by comparing unordered sets of four SDSS identifiers.
+The historical catalogue contains \val{census_archive_cg} non-split compact quartets
+(\cgfour) and \val{census_archive_split} split systems, whose members span several
+hosts. The historical control (\controlfour) excludes a candidate core if even one of its
+members belongs to a compact quartet, including a split system. Consequently a core can
+lack either exact label. Across the parent catalogue \val{census_all_cg_cores} cores reproduce
+a \cgfour{} quartet, \val{census_all_control_cores} reproduce a \controlfour{} quartet,
+and \val{census_all_other_cores} have different membership.
 
-We use the Galaxy Zoo DESI morphological votes \citep{Walmsley+23}, which cover
-\val{coverage_cg4_gzd} of the \cgfour{} satellites and \val{coverage_control_gzd} of the
-\controlfour{} satellites; the bulge--disc decompositions of \citet{Simard+11}
-(\val{coverage_cg4_bt} and \val{coverage_control_bt}); the Tractor shapes of the Legacy Surveys
-DR9 \citep{Dey+19}, available for \val{tractor_coverage_cg4} of the \cgfour{} satellites of the
-window; the morphological classes of \citet{Lintott+08} and \citet{DominguezSanchez2018}; the
-spectroscopic star formation rates and indices of \citet{Brinchmann+04}; and the H\,\textsc{i}
-sources of ALFALFA \citep{Haynes+18} and FASHI \citep{Zhang+24}. The Tractor ellipticities agree
-with the SDSS ones (correlation coefficient \val{tractor_corr_edev} for \val{tractor_corr_n}
-satellites).
+Of the \val{window_cg4} historical non-split compact quartets in the common window,
+\val{census_window_cg_cores} coincide with a parent core. The two remaining
+\emph{parent cores without an exact label} are Lim~2050 and Lim~3073, with
+$\Rij=\val{census_lim_2050_rij}$ and $\val{census_lim_3073_rij}\kpc$, respectively.
+Lim~2050 shares \val{census_lim_2050_overlap} members with split quartet~391.
+Lim~3073 shares \val{census_lim_3073_overlap} with non-split quartet~373
+(Fig.~\ref{fig:partial}). Both contribute to the census and to the isolation analysis
+where eligible. The optical contrast compares the two exact-label samples.
 
-\todo{Table of the cross-matches with their dates of retrieval (see data/README.md).}
+\subsection{Availability of the measurements}
+
+Table~\ref{tab:attrition} follows every core in the common window through the optical
+cross-matches. We identify a spectroscopic redshift from its Lim provenance and use the
+MPA--JHU total stellar mass estimate \citep{Brinchmann+04}. For each target in the
+frozen 30~November~2026 imaging extracts, we take the nearest Galaxy Zoo DESI match
+within $3''$ with its catalogue score, and the archived Legacy Surveys DR9 Tractor
+counterpart \citep{Walmsley+23,Dey+19}. A free shape requires a DEV, EXP or SER fit
+with positive size and valid ellipticity components. The coordinate lists predate the
+parent reconstruction. A missing target therefore records a gap in the extract. This
+distinction matters especially for the two partially overlapping cores.
+
+\begin{table}[t]
+\caption{Membership and measurement availability in the common size interval.}
+\label{tab:attrition}
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Selection & \cgfour & \controlfour & Partial \\
+\midrule
+Cores & \val{census_window_cg_cores} & \val{census_window_control_cores} & \val{census_window_other_cores} \\
+Satellites & \val{census_window_cg_satellites} & \val{census_window_control_satellites} & \val{census_window_other_satellites} \\
+\quad Spectroscopic redshift & \val{census_window_cg_spectra} & \val{census_window_control_spectra} & \val{census_window_other_spectra} \\
+\quad Stellar mass & \val{census_window_cg_mass} & \val{census_window_control_mass} & \val{census_window_other_mass} \\
+\quad GZ DESI score & \val{census_window_cg_gz} & \val{census_window_control_gz} & \val{census_window_other_gz} \\
+\quad All three & \val{census_window_cg_primary} & \val{census_window_control_primary} & \val{census_window_other_primary} \\
+Hosts with all three$^{a}$ & \val{census_window_cg_primary_hosts} & \val{census_window_control_primary_hosts} & \val{census_window_other_primary_hosts} \\
+\midrule
+Satellites with a free shape & \val{census_window_cg_tractor} & \val{census_window_control_tractor} & \val{census_window_other_tractor} \\
+Cores with four radio targets & \val{census_window_cg_radio_target_cores} & \val{census_window_control_radio_target_cores} & \val{census_window_other_radio_target_cores} \\
+\bottomrule
+\end{tabular}
+\tablefoot{$^{a}$At least one satellite has all three measurements.
+Individual availability rows count from the full satellite roster. Radio targeting
+counts positions submitted to the catalogue search. Survey footprints enter
+separately in Sect.~\ref{sec:hi}.}
+\end{table}
+
+The structural comparisons also use SDSS Galaxy Zoo classifications \citep{Lintott+08},
+deep-learning morphologies \citep{DominguezSanchez2018}, and Simard et al.\
+bulge--disc fits \citep{Simard+11}. For the radio comparison we keep the ALFALFA
+$\alpha.100$ and FASHI DR1 source lists separate \citep{Haynes+18,Zhang+24}.
+The accompanying core and satellite tables preserve the member identifiers, redshift
+provenance, targeting flags and candidate radio associations.

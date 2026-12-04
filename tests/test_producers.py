@@ -24,10 +24,10 @@ def test_names_start_with_their_author():
         assert producer.name.startswith(producer.author + "_"), producer.name
 
 
-def test_scripts_exist_under_the_author_folder():
+def test_scripts_exist_under_the_pilot_or_paper_analysis_folder():
     for producer in PRODUCERS:
         assert producer.script.is_file(), producer.script
-        assert producer.script.parent.name == f"{producer.author}_tests"
+        assert producer.script.parent in (paths.BRAINSTORM_DIR / f"{producer.author}_tests", paths.ANALYSES_DIR)
 
 
 def test_outputs_sit_next_to_their_script():

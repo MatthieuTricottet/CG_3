@@ -6,9 +6,7 @@
 % pipeline instead, so that the text and the code can never disagree.
 %
 % Build: python -m cg3 --paper-only   (or: latexmk -pdf paper.tex from paper/)
-% Everything below is a skeleton drafted from the brainstorm of 30 November to
-% 4 December 2026; all statements are to be revised once the registered
-% analyses of docs/registre_analyses.md have been run.
+% Registered work: R-2026-04 (parent census), R-2026-05 (pairs) and R-2026-06 (projection).
 
 \documentclass{aa}
 
@@ -18,6 +16,8 @@
 \usepackage{amsmath}
 \usepackage{txfonts}
 \usepackage{booktabs}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
 \usepackage{xcolor}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
 
@@ -30,39 +30,43 @@
 \newcommand{\kpc}{\ensuremath{\,\mathrm{kpc}}}
 \newcommand{\kms}{\ensuremath{\,\mathrm{km\,s^{-1}}}}
 \newcommand{\Rij}{\ensuremath{\langle R_{ij}\rangle}}
-\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
 
 \begin{document}
 
 \title{How special can compact groups be?}
-\subtitle{Calibrated limits on excess interactions in group cores}
+\subtitle{Calibrating optical signatures of close encounters in SDSS group cores}
 
 % Author list and affiliations to be confirmed before submission.
-\author{M. Tricottet\inst{1}
-   \and G. A. Mamon\inst{1}
-   \and E. D{\'\i}az-Gim{\'e}nez\inst{2}}
-
-\institute{\todo{affiliation}
-   \and \todo{affiliation}}
-
-\date{Received ...; accepted ...}
+\author{M. Tricottet \and G. A. Mamon \and E. D{\'\i}az-Gim{\'e}nez}
+\authorrunning{M. Tricottet et al.}
+\titlerunning{Close encounters in SDSS group cores}
+\institute{Affiliations pending author confirmation.}
+\date{Working draft}
 
 \abstract
-  {Compact groups (CGs) are usually seen as the densest environments outside clusters, where strong
-   encounters between galaxies should be frequent. Papers~I and~II of this series showed that most
-   compact quartets are the cores of ordinary groups, and that their satellites differ only marginally
-   from those of matched cores without the CG label.}
-  {We ask how much excess interaction CG cores can host, at fixed compactness, richness and host mass,
-   and we calibrate every null result against a positive control measured in the same data.}
-  {Starting from the \val{parent_cores} four-galaxy cores of a parent group catalogue, we compare the
-   satellites of cores that pass the CG criteria with those that do not, for Galaxy Zoo DESI disturbance
-   votes, H\,\textsc{i} detection rates and structural parameters. Close physical pairs provide the
-   amplitude of an encounter signature.}
-  {The excess of disturbed satellites in CG cores is
-   \val{parent_delta}~points (95\% interval \val{parent_delta_ci}), against an amplitude of
-   \val{parent_amplitude}~points for close pairs: at most \val{parent_bound_percent} of CG satellites
-   carry such a signature (one-sided 95\% bound). \todo{H\,\textsc{i} and isolation results.}}
-  {\todo{conclusions once the registered analyses are complete.}}
+  {A small projected separation can select either an interacting system or the core of a larger
+   group. Satellites in equally compact group cores provide a reference for measuring any excess
+   associated with the compact-group selection.}
+  {We ask whether satellites of compact quartets more often have close companions or show signs
+   of disturbance than satellites of ordinary cores of comparable size.}
+  {We construct one core per SDSS host from its brightest galaxy and its three nearest eligible
+   satellites. We then compare the four member identifiers against historical compact and control
+   quartets. We measure the mean Galaxy Zoo DESI disturbance score and calibrate its response
+   using spectroscopic close pairs.}
+  {Of \val{census_cores} cores, \val{census_window} have median projected separations of
+   94--219\kpc. Of these, \val{census_window_cg_cores} reproduce a compact quartet and
+   \val{census_window_control_cores} reproduce a control. The remaining \val{census_window_other_cores}
+   overlap historical quartets in only three members. The adjusted close-companion frequency is higher by \val{opt_frequency}
+   percentage points (95\% interval \val{opt_frequency_ci}), while the mean disturbance
+   score differs by \val{opt_score} points \val{opt_score_ci}. Against a common reference
+   without a projected companion, the score increases by \val{opt_slow} points
+   \val{opt_slow_ci} for pairs within $300\kms$ and by \val{opt_fast} points
+   \val{opt_fast_ci} for pairs at $300$--$1000\kms$.}
+  {The compact quartets show a higher measured incidence of close velocity-concordant
+   companions. Their mean disturbance scores are consistent with those of ordinary cores.
+   Only \val{visual_fast_pairs} faster pair has a comparable velocity-discordant control.
+   The calibration therefore leaves the excess fraction of satellites in a strongly
+   interacting state unresolved.}
 
 \keywords{galaxies: groups: general -- galaxies: interactions -- galaxies: evolution --
           galaxies: structure -- methods: statistical}
@@ -80,12 +84,15 @@
 \input{sections/conclusions}
 
 \begin{acknowledgements}
-  \todo{acknowledgements, SDSS, Legacy Surveys, Galaxy Zoo DESI, ALFALFA and FASHI statements.}
+  We thank the Galaxy Zoo volunteers and the teams responsible for the SDSS, the Legacy
+  Surveys, ALFALFA, and FASHI for making their catalogues available.
+  % Confirm the required survey and funding statements before submission.
 \end{acknowledgements}
 
 \bibliographystyle{aa}
 \bibliography{references}
 
+\onecolumn
 \begin{appendix}
 \input{sections/appendix_pilots}
 \end{appendix}
