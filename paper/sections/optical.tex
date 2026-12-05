@@ -61,85 +61,133 @@ stellar mass, and GZ DESI score), a slow P30 companion is found for
 Adjusting by ordinary least squares for $\log_{10}\Rij$, $\log_{10} M_\star$,
 $\log_{10} N_{\rm elig}$, $\log_{10} M_{180}$, $\log_{10}\max(R_{\rm BGG},1\kpc)$, and
 redshift gives an adjusted \cgfour{}~$-$~\controlfour{} excess in P30 frequency of
-\val{opt_frequency} percentage points (95\% host-bootstrap interval \val{opt_frequency_ci}).
+\val{opt_frequency_pm} percentage points (95\% host-bootstrap interval).
 In the exact same satellites and covariate model, however, the adjusted difference in mean
-disturbance score is $\Delta_Y=\val{opt_score}$ points \val{opt_score_ci}
+disturbance score is $\Delta_Y=\val{opt_score_pm}$ points
 (Fig.~\ref{fig:optical}).
 
 \begin{table*}[t]
 \caption{Registered optical close-pair, disturbance-score, and visual-control contrasts in the
-exact-match common window ($94\le\Rij\le219\kpc$, \val{opt_hosts} physical hosts).}
+exact-match common window ($94\le\Rij\le219\kpc$, \val{opt_hosts} hosts) and across all
+\val{optc_all_hosts} primary-complete parent hosts (\val{optc_all_n} satellites).}
 \label{tab:optical}
 \centering\small
+\renewcommand{\arraystretch}{1.3}% room for the interval offsets
 \begin{tabular}{@{}lrrl@{}}
 \toprule
-Contrast / cohort & $N_{\rm group1}$ & $N_{\rm group2}$ & Estimate [95\% CI] \\
+Contrast / cohort & $N_{\rm group1}$ & $N_{\rm group2}$ & Estimate (95\% CI) \\
 \midrule
-\multicolumn{4}{@{}l}{\textit{\cgfour{} minus \controlfour{} (adjusted OLS, points)}} \\
-\quad P30 companion frequency$^{a}$ & \val{opt_cg_n} & \val{opt_control_n} & \val{opt_frequency} \val{opt_frequency_ci} \\
-\quad Disturbance score $100\,\Delta_Y$ & \val{opt_cg_n} & \val{opt_control_n} & \val{opt_score} \val{opt_score_ci} \\
+\multicolumn{4}{@{}l}{\textit{Common window, Lim-only classes (R-2026-05/06; adjusted OLS, points)}} \\
+\quad P30 companion frequency$^{a}$ (\cgfour{}$-$\controlfour{}) & \val{opt_cg_n} & \val{opt_control_n} & \val{opt_frequency_pm} \\
+\quad Disturbance score $100\,\Delta_Y$ (\cgfour{}$-$\controlfour{}) & \val{opt_cg_n} & \val{opt_control_n} & \val{opt_score_pm} \\
+\quad Slow pairs ($|\Delta v|\le300\kms$) vs isolated ($>100\kpc$) & \val{opt_p30_n} & \val{opt_reference_n} & \val{opt_slow_pm} \\
+\quad Faster pairs ($300$--$1000\kms$) vs isolated ($>100\kpc$) & \val{opt_fast_n} & \val{opt_reference_n} & \val{opt_fast_pm} \\
+\quad Visual control: slow pairs matched$^{b}$ & \val{visual_slow_pairs} & \val{visual_projected_complete} & \val{visual_slow_delta} (pairs: \val{visual_slow_delta_lo}, \val{visual_slow_delta_hi}) \\
+\quad Visual control: faster pairs matched$^{b}$ & \val{visual_fast_pairs} & \val{visual_projected_complete} & \val{visual_fast_delta} (1 pair) \\
 \midrule
-\multicolumn{4}{@{}l}{\textit{Velocity-class score increment vs isolated reference ($>100\kpc$, points)}} \\
-\quad Slow pairs ($|\Delta v|\le300\kms$) & \val{opt_p30_n} & \val{opt_reference_n} & \val{opt_slow} \val{opt_slow_ci} \\
-\quad Faster pairs ($300$--$1000\kms$) & \val{opt_fast_n} & \val{opt_reference_n} & \val{opt_fast} \val{opt_fast_ci} \\
+\multicolumn{4}{@{}l}{\textit{Common window, redshift-completed \& photometrically purified reference (R-2026-12, points)}} \\
+\quad P30 companion frequency$^{c}$ (\cgfour{}$-$\controlfour{}) & \val{optc_win_cg_n} & \val{optc_win_ctrl_n} & \val{optc_win_freq_pm} \\
+\quad P30 + unmeasured $<30\kpc$ photometric pairs & \val{optc_win_cg_n} & \val{optc_win_ctrl_n} & \val{optc_win_freq_allphot_pm} \\
+\quad Slow pairs vs purified isolated ref. & \val{optc_win_p30_n} & \val{optc_win_ref_n} & \val{optc_win_slow_pm} \\
+\quad Faster pairs vs purified isolated ref. & \val{optc_win_fast_n} & \val{optc_win_ref_n} & \val{optc_win_fast_pm} \\
 \midrule
-\multicolumn{4}{@{}l}{\textit{Appearance-matched visual control (paired difference vs $|\Delta v|>1000\kms$, points)}} \\
-\quad Slow pairs matched$^{b}$ & \val{visual_slow_pairs} & \val{visual_projected_complete} & \val{visual_slow_delta} \val{visual_slow_delta_ci} \\
-\quad Faster pairs matched$^{b}$ & \val{visual_fast_pairs} & \val{visual_projected_complete} & \val{visual_fast_delta} (1 pair) \\
+\multicolumn{4}{@{}l}{\textit{Full parent calibration across \val{optc_all_hosts} hosts (\val{optc_all_n} satellites; R-2026-12, points)}} \\
+\quad Slow pairs vs purified isolated ref. & \val{optc_all_p30_n} & \val{optc_all_ref_n} & \val{optc_all_slow_pm} \\
+\quad Faster pairs vs purified isolated ref. & \val{optc_all_fast_n} & \val{optc_all_ref_n} & \val{optc_all_fast_pm} \\
+\quad Velocity-discordant projections ($|\Delta v|>1000\kms$) vs ref. & \val{optc_all_proj_n} & \val{optc_all_ref_n} & \val{optc_all_proj_pm} \\
+\quad Visual control: slow pairs matched$^{d}$ (\val{optc_vis_slow_comp} comp.) & \val{optc_vis_slow_pairs} & \val{optc_vis_projected_complete} & \val{optc_vis_slow_delta_pm} \\
+\quad Visual control: faster pairs matched$^{d}$ (\val{optc_vis_fast_comp} comp.) & \val{optc_vis_fast_pairs} & \val{optc_vis_projected_complete} & \val{optc_vis_fast_delta_pm} \\
 \bottomrule
 \end{tabular}
-\tablefoot{$^{a}$Raw P30 counts are \val{opt_cg_p30}/\val{opt_cg_n} in \cgfour{} and
+\tablefoot{$^{a}$Lim-only P30 counts are \val{opt_cg_p30}/\val{opt_cg_n} in \cgfour{} and
 \val{opt_control_p30}/\val{opt_control_n} in \controlfour{}; faster-pair counts are
 \val{opt_cg_fast} and \val{opt_control_fast}; isolated-reference counts are
-\val{opt_cg_reference} and \val{opt_control_reference}. All 3\,999 joint host-bootstrap
-replications yielded full-rank fits (\val{opt_frequency_singular} singular draws).
-$^{b}$Columns list the number of matched pairs and the total pool of complete
-velocity-discordant projected controls. The slow-pair visual interval spans only
-\val{visual_slow_components} host-linked components and therefore equals the two observed
-pair differences.}
+\val{opt_cg_reference} and \val{opt_control_reference} (\val{opt_frequency_singular} singular
+bootstrap draws). $^{b}$Window Lim-only appearance-matched pairs and complete discordant pool
+(\val{visual_slow_components} host-linked components for slow pairs). $^{c}$Adding recovered
+spectroscopic companions raises P30 to \val{optc_win_cg_p30}/\val{optc_win_cg_n} in \cgfour{}
+and \val{optc_win_ctrl_p30}/\val{optc_win_ctrl_n} in \controlfour{} (with \val{optc_win_cg_noz30}
+and \val{optc_win_ctrl_noz30} additional $<30\kpc$ neighbours still lacking redshifts).
+$^{d}$Full-parent appearance-matched visual control under the exact R-2026-06 calipers without
+relaxation; mean matched scores are \val{optc_vis_slow_mean_phys} vs
+\val{optc_vis_slow_mean_proj} points (slow) and \val{optc_vis_fast_mean_phys} vs
+\val{optc_vis_fast_mean_proj} points (faster).}
 \end{table*}
 
 To calibrate the response of $Y$ to close companions, we fit each velocity class separately
 against the same \val{opt_reference_n} isolated reference satellites, retaining all six
 covariates plus the \cgfour{} indicator. In the slow class (\val{opt_p30_n} satellites), the
-disturbance score rises by $A_{\rm slow}=\val{opt_slow}$ points \val{opt_slow_ci}, confirming
+disturbance score rises by $A_{\rm slow}=\val{opt_slow_pm}$ points, confirming
 that Galaxy Zoo DESI strongly detects close slow configurations in these exact images. By
 contrast, only \val{opt_fast_n} satellites populate the faster core-velocity class
 (\val{opt_cg_fast} in \cgfour{} and \val{opt_control_fast} in \controlfour{}). Its score
-increment, $A_{\rm fast}=\val{opt_fast}$ points \val{opt_fast_ci}, is smaller in point estimate
+increment, $A_{\rm fast}=\val{opt_fast_pm}$ points, is smaller in point estimate
 and wide enough to admit both a slight negative shift and a substantial positive response. All
 3\,999 joint host-bootstrap draws produced full-rank fits for all four models.
 
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
 \begin{tikzpicture}
-\begin{axis}[width=.78\columnwidth,height=6.6cm,axis x line*=bottom,axis y line*=left,
-  xmin=-12,xmax=36,ymin=-1.6,ymax=5.1,xtick={-10,0,10,20,30},ytick={-1,0,1,2,3,4},
-  yticklabels={Faster pairs,Slow pairs,Faster pairs,Slow pairs,Mean score $100\Delta_Y$,P30 frequency},
-  xlabel={Adjusted or paired difference (points)},
+\begin{axis}[name=optA,width=.42\textwidth,height=6.2cm,axis x line*=bottom,axis y line*=left,
+  xmin=-10,xmax=36,ymin=0.3,ymax=4.7,xtick={-10,0,10,20,30},ytick={1,2,3,4},
+  yticklabels={Faster pairs,Slow pairs,Mean score $100\Delta_Y$,P30 frequency},
+  xlabel={Adjusted difference in window (points)},
+  legend style={at={(0.98,0.68)},anchor=north east,font=\scriptsize,draw=none,fill=white,fill opacity=0.85},
   tick label style={font=\small},label style={font=\small}]
-\draw[densely dashed,gray] (axis cs:0,-1.6)--(axis cs:0,5.1);
-\draw[gray!45] (axis cs:-12,2.65)--(axis cs:36,2.65);
-\draw[gray!45] (axis cs:-12,0.55)--(axis cs:36,0.55);
-\node[anchor=north east,font=\scriptsize\itshape,color=black!75,fill=white,inner sep=1pt] at (axis cs:35.5,5.02) {\cgfour{} $-$ \controlfour{}};
-\node[anchor=north east,font=\scriptsize\itshape,color=black!75,fill=white,inner sep=1pt] at (axis cs:35.5,2.60) {Pair $-$ isolated ref.};
-\node[anchor=north east,font=\scriptsize\itshape,color=black!75,fill=white,inner sep=1pt] at (axis cs:35.5,0.48) {Pair $-$ matched proj.};
-\addplot+[only marks,mark=*,mark size=1.8pt,color=blue!65!black,
+\draw[densely dashed,gray] (axis cs:0,0.3)--(axis cs:0,4.7);
+\draw[gray!45] (axis cs:-10,2.55)--(axis cs:36,2.55);
+\node[anchor=north east,font=\scriptsize\itshape,color=black!75,fill=white,inner sep=1pt] at (axis cs:35.2,4.62) {\cgfour{} $-$ \controlfour{}};
+\node[anchor=north east,font=\scriptsize\itshape,color=black!75,fill=white,inner sep=1pt] at (axis cs:35.2,2.48) {Pair $-$ isolated ref.};
+\addplot+[only marks,mark=*,mark size=1.9pt,color=blue!70!black,
   error bars/.cd,x dir=both,x explicit]
-  table[x=estimate,y=row,x error minus=minus,x error plus=plus] {figures/optical_effects.dat};
-\addplot+[only marks,mark=square,mark size=2.0pt,color=black]
-  table[x=difference,y=row] {figures/visual_matches.dat};
+  table[x=estimate,y expr=\thisrow{row}+0.13,x error minus=minus,x error plus=plus] {figures/optical_effects.dat};
+\addlegendentry{Lim-only (R-2026-05)}
+\addplot+[only marks,mark=triangle*,mark size=2.3pt,color=orange!80!black,
+  error bars/.cd,x dir=both,x explicit]
+  table[x=est,y expr={\coordindex==0 ? 3.87 : (\coordindex==1 ? 1.87 : 0.87)},
+        x error minus=minus,x error plus=plus,
+        restrict expr to domain={\coordindex}{0:2}] {figures/optical_completed.dat};
+\addlegendentry{Redshift-completed (R-2026-12)}
+\node[anchor=south west,font=\scriptsize\bfseries] at (axis cs:-9.2,0.45) {(a)};
+\end{axis}
+
+\begin{axis}[at={(optA.east)},anchor=west,xshift=2.8cm,
+  width=.40\textwidth,height=6.2cm,axis x line*=bottom,axis y line*=left,
+  xmin=-16,xmax=28,ymin=-0.65,ymax=4.75,xtick={-10,0,10,20},ytick={0,1,2,3,4},
+  yticklabels={Faster pairs,Slow pairs,Discordant proj.,Faster pairs,Slow pairs},
+  xlabel={Full-parent calibration (points)},
+  tick label style={font=\small},label style={font=\small}]
+\draw[densely dashed,gray] (axis cs:0,-0.65)--(axis cs:0,4.75);
+\draw[gray!45] (axis cs:-16,1.52)--(axis cs:28,1.52);
+\node[anchor=north east,font=\scriptsize\itshape,color=black!75,fill=white,inner sep=1pt] at (axis cs:27.2,4.68) {Pair $-$ purified isolated ref.};
+\node[anchor=north east,font=\scriptsize\itshape,color=black!75,fill=white,inner sep=1pt] at (axis cs:27.2,1.45) {Pair $-$ appearance-matched proj.};
+\addplot+[only marks,mark=*,mark size=2.0pt,color=blue!70!black,
+  error bars/.cd,x dir=both,x explicit]
+  table[x=est,y=row,x error minus=minus,x error plus=plus,
+        restrict expr to domain={\coordindex}{3:5}] {figures/optical_completed.dat};
+\addplot+[only marks,mark=square*,mark size=2.2pt,color=orange!80!black,
+  error bars/.cd,x dir=both,x explicit]
+  table[x=est,y=row,x error minus=minus,x error plus=plus,
+        restrict expr to domain={\coordindex}{6:7}] {figures/optical_completed.dat};
+\node[anchor=south west,font=\scriptsize\bfseries] at (axis cs:-15.2,-0.52) {(b)};
 \end{axis}
 \end{tikzpicture}
-\caption{Registered optical contrasts in the exact-match common window ($94\le\Rij\le219\kpc$).
-Top block: \cgfour{} minus \controlfour{} in P30 companion frequency (percentage points) and
-mean Galaxy Zoo DESI disturbance score ($100\,\Delta_Y$). Middle block: score increments of
-slow ($|\Delta v|\le300\kms$) and faster ($300$--$1000\kms$) spectroscopic pairs relative to
-the isolated reference free of companions within $100\kpc$. Filled circles and error bars show
-OLS estimates and 95\% joint host-bootstrap intervals. Bottom block: individual paired score
-differences (open squares) against appearance-matched velocity-discordant projected neighbours.}
+\caption{Registered optical close-pair and visual-control contrasts. \emph{(a)} Exact-match
+common window ($94\le\Rij\le219\kpc$, \val{opt_hosts} hosts): \cgfour{} minus \controlfour{}
+in P30 companion frequency and mean Galaxy Zoo DESI disturbance score ($100\,\Delta_Y$, top),
+and score increments of slow ($|\Delta v|\le300\kms$) and faster ($300$--$1000\kms$) pairs
+relative to isolated references (bottom), comparing the Lim-only classes (blue circles,
+R-2026-05) with the redshift-completed classes and photometrically purified reference (orange
+triangles, R-2026-12). \emph{(b)} Full-parent calibration across all \val{optc_all_hosts}
+primary-complete hosts (\val{optc_all_n} satellites, R-2026-12): adjusted score increments of
+slow pairs, faster pairs, and velocity-discordant projections ($|\Delta v|>1000\kms$) above
+the purified isolated reference (top, blue circles), and paired differences between physical
+pairs and appearance-matched velocity-discordant controls under the exact R-2026-06 calipers
+(\val{optc_vis_slow_pairs} slow pairs in \val{optc_vis_slow_comp} components;
+\val{optc_vis_fast_pairs} faster pairs in \val{optc_vis_fast_comp} components; bottom, orange
+squares). Error bars show 95\% host-bootstrap or component-bootstrap intervals.}
 \label{fig:optical}
-\end{figure}
+\end{figure*}
 
 \subsection{Velocity-discordant neighbours as an appearance-matched visual control}
 \label{sec:visual_control}
@@ -159,26 +207,63 @@ in seeing. Among maximum-cardinality assignments, we minimise the sum of toleran
 squared distances.
 
 All \val{visual_projected_complete} projected controls, \val{visual_slow_complete} slow
-candidates, and \val{visual_fast_complete} faster candidates have complete photometry and
-seeing metadata. Under the pre-registered tolerances without relaxation, however, only
-\val{visual_slow_pairs} slow pairs and \val{visual_fast_pairs} faster pair admit an
-appearance-matched projected control (Table~\ref{tab:optical}, bottom block of
-Fig.~\ref{fig:optical}). The two slow matches both sit above their projected counterparts
-(mean difference \val{visual_slow_delta} points, individual values \val{visual_slow_delta_ci}
-across \val{visual_slow_components} host-linked components), consistent with a genuine physical
-disturbance contribution on top of visual superposition, whereas the single faster match gives
-\val{visual_fast_delta} points and supplies no sampling-uncertainty estimate.
+candidates, and \val{visual_fast_complete} faster candidates in the window Lim-only roster
+have complete photometry and seeing metadata. Under the pre-registered tolerances without
+relaxation, however, only \val{visual_slow_pairs} slow pairs and \val{visual_fast_pairs} faster
+pair admit an appearance-matched projected control (Table~\ref{tab:optical}). The two slow
+matches both sit above their projected counterparts (\val{visual_slow_delta} points, individual
+values \val{visual_slow_delta_ci} across \val{visual_slow_components} components), whereas the
+single faster match gives \val{visual_fast_delta} points and supplies no sampling-uncertainty
+estimate.
 
-Under a simple two-state mixture model where a fraction $f$ of satellites carries a
-signature-bearing increment $A$ over an identical baseline in both arms after covariate
-adjustment, $\Delta_Y = A(f_{\rm CG}-f_{\rm ctrl})$. While our exploratory pilot inverted
-$\Delta_Y/A_{\rm slow}$ into a conditional 95\% upper bound of \val{parent_bound} on the
-excess fraction of slow-pair-like satellites (Appendix~\ref{app:pilots}), the registered
-velocity-sliced and visual-control diagnostics show that the current SDSS data lack the
-matched support needed to verify $A>0$ beyond visual superposition in the faster
-$300$--$1000\kms$ regime. Following our pre-registered decision rule, we therefore report the
-spectroscopic companion frequency and the image disturbance score separately rather than
-claiming an unconditional bound on the physical interacting fraction.
+To overcome both the SDSS fibre-collision incompleteness identified in
+Sect.~\ref{sec:measurements} and the sparse window visual-control pool, we executed a registered
+sensitivity and full-parent calibration reanalysis (R-2026-12) combining Lim with the clean
+SDSS~DR17 + Legacy Surveys~DR9 photometric neighbours and recovered redshifts from DESI~DR1
+($z<0.05$), LAMOST, NED, and SDSS~DR17 ($|\Delta r_0|\le2.5\,$mag, deduplicated against Lim).
+In the common window (\val{optc_win_n} satellites), adding the \val{optc_win_p30_new_n} newly
+recovered spectroscopic P30 pairs (\val{optc_win_cg_p30}/\val{optc_win_cg_n} in \cgfour{} vs
+\val{optc_win_ctrl_p30}/\val{optc_win_ctrl_n} in \controlfour{}) \emph{strengthens} the
+adjusted \cgfour{}~$-$~\controlfour{} P30 excess to \val{optc_win_freq_pm} percentage points (and \val{optc_win_freq_allphot_pm} points
+if the \val{optc_win_noz30_n} remaining $<30\kpc$ neighbours without redshifts are included),
+confirming that the close-companion excess is not an SDSS fibre-collision artefact
+(Fig.~\ref{fig:optical}a). Purifying the $>100\kpc$ isolated reference photometrically
+(\val{optc_win_ref_n} satellites free of any Lim or clean photometric neighbour within
+$100\kpc$) yields $A_{\rm slow}=\val{optc_win_slow_pm}$ points and
+$A_{\rm fast}=\val{optc_win_fast_pm}$ points.
+
+Extending this calibration to all \val{optc_all_n} primary-complete satellites across all
+\val{optc_all_hosts} frozen parent hosts enlarges the pair cohorts roughly threefold to
+\val{optc_all_p30_n} slow pairs, \val{optc_all_fast_n} faster pairs, \val{optc_all_proj_n}
+velocity-discordant projections ($|\Delta v|>1000\kms$), and \val{optc_all_ref_n} purified
+isolated references (Fig.~\ref{fig:optical}b). Against the purified isolated reference, the
+disturbance score rises by \val{optc_all_slow_pm} points for slow pairs,
+\val{optc_all_fast_pm} points for faster pairs, and already by
+\val{optc_all_proj_pm} points for pure velocity-discordant projections.
+Crucially, matching the full-parent cohorts (\val{optc_vis_slow_complete} slow,
+\val{optc_vis_fast_complete} faster, and \val{optc_vis_projected_complete} projected complete
+configurations) under the \emph{exact} R-2026-06 calipers without relaxation yields
+\val{optc_vis_slow_pairs} matched slow pairs (\val{optc_vis_slow_comp} independent host-linked
+components) and \val{optc_vis_fast_pairs} matched faster pairs (\val{optc_vis_fast_comp}
+components), with discordant neighbours lying at $|\Delta v|\approx1\,700$--$34\,500\kms$.
+At matched angular separation, flux ratio, target resolution, and seeing, the physical-minus-projected
+disturbance difference is consistent with zero in \emph{both} velocity regimes:
+\val{optc_vis_slow_delta_pm} points for slow pairs (mean scores
+\val{optc_vis_slow_mean_phys} vs \val{optc_vis_slow_mean_proj} points) and
+\val{optc_vis_fast_delta_pm} points for faster pairs
+(\val{optc_vis_fast_mean_phys} vs \val{optc_vis_fast_mean_proj} points).
+
+This full-parent calibration explains why a two-state mixture inversion
+($\Delta_Y = A[f_{\rm CG}-f_{\rm ctrl}]$; conditional pilot upper bound \val{parent_bound},
+Appendix~\ref{app:pilots}) cannot be interpreted as a clean physical bound on ongoing tidal
+interactions. Inside group haloes, only \val{purity_r30_dv300} of $<30\kpc$,
+$|\Delta v|\le300\kms$ pairs lie within $60\kpc$ in three dimensions
+(Sect.~\ref{sec:selection}), and at small angular separations the Galaxy Zoo DESI
+$1-p_{\rm MNo}$ classifier responds almost identically to a chance background projection as to
+a spectroscopically concordant neighbour of the same apparent geometry. Following our
+pre-registered decision rule, we therefore report the spectroscopic companion frequency and
+the image disturbance score separately rather than inverting $\Delta_Y/A$ into an
+unconditional physical interacting fraction.
 
 \subsection{Complementary mid-infrared and spectral-clock observables}
 \label{sec:optical_complementary}
@@ -186,10 +271,10 @@ claiming an unconditional bound on the physical interacting fraction.
 Exploratory measurements on the historical common-window sample point in the same direction.
 Using simultaneously deblended unWISE forced photometry from Legacy Surveys DR9 Tractor, the
 adjusted \cgfour{}~$-$~\controlfour{} difference in $W2-W3$ colour among $S/N\ge2$ detections
-is \val{unwise_colour}\,mag \val{unwise_colour_ci}, and the fraction of satellites lying in the
-mid-infrared transition canyon ($1.5\le W2-W3<3.0$) differs by \val{unwise_canyon} percentage
-points \val{unwise_canyon_ci}. Similarly, weighting satellites by core separation and richness
+is \val{unwise_colour_pm}\,mag, and the fraction of satellites lying in the
+mid-infrared transition canyon ($1.5\le W2-W3<3.0$) differs by \val{unwise_canyon_pm} percentage
+points. Similarly, weighting satellites by core separation and richness
 yields a difference in the post-starburst-sensitive Balmer absorption index H$\delta_A$ of
-\val{clock_all_hda_rijn}\,\AA{} \val{clock_all_hda_rijn_ci}. None of these tracers exhibits a
+\val{clock_all_hda_rijn_pm}\,\AA{}. None of these tracers exhibits a
 large excess in compact quartets beyond equally compact ordinary cores, although—unlike the
 Galaxy Zoo DESI score—their per-encounter response in this sample has not yet been calibrated.

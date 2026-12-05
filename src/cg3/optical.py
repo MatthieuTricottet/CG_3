@@ -20,8 +20,12 @@ def sky_vectors(ra, dec):
     return np.column_stack((np.cos(lat)*np.cos(lon), np.cos(lat)*np.sin(lon), np.sin(lat)))
 
 
-def companion_roster(targets, catalogue):
-    """Nearest distinct major neighbours within 100 kpc, using target angular distances."""
+def companion_roster(targets, catalogue, exclude=None):
+    """Nearest distinct major neighbours within 100 kpc, using target angular distances.
+
+    ``exclude`` maps a target objid to objids that cannot be its companion below 30 kpc
+    (R-2026-14 removes the other core members). The isolated reference is unchanged.
+    """
     xyz = sky_vectors(catalogue.ra, catalogue.dec)
     sky = cKDTree(xyz)
     lookup = pd.Series(catalogue.index, index=catalogue.objid)
@@ -41,6 +45,8 @@ def companion_roster(targets, catalogue):
         z = catalogue.at[i, "zcmb"]
         dv = 299792.458 * (others.zcmb - z).abs() / (1 + z)
         near = others.rp.lt(30) & others.zsrc.isin([0, 1, 2, 5, 6])
+        if exclude is not None:
+            near &= ~others.objid.isin(list(exclude.get(target.objid, ())))
         slow = others.loc[near & dv.le(300)]
         fast = others.loc[near & dv.gt(300) & dv.le(1000)]
         projected = others.loc[near & dv.gt(1000)]

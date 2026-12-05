@@ -29,6 +29,7 @@ import os
 import re
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
+from decimal import Decimal
 from pathlib import Path
 
 from cg3 import paths
@@ -109,6 +110,32 @@ def format_interval(low: object, high: object, decimals: int = 2, *, signed: boo
         raise ValueError(f"Interval bounds are reversed: [{low_value}, {high_value}].")
     return (f"[{format_number(low_value, decimals, signed=signed)},{THIN_SPACE}"
             f"{format_number(high_value, decimals, signed=signed)}]")
+
+
+def format_offsets(estimate: object, low: object, high: object, decimals: int = 2, *,
+                   signed: bool = True) -> str:
+    """Format an estimate with its interval as offsets: '-0.057^{+0.089}_{-0.072}' for math mode.
+
+    The offsets are differences of the *rounded* values, so that estimate plus
+    the upper offset and estimate minus the lower offset reproduce exactly the
+    bounds printed by :func:`format_interval`. Equal offsets give
+    '-0.057\\pm0.089'. A percentile interval can, rarely, exclude its own
+    estimate; offsets would then change sign and mislead, so the bracketed
+    form 'estimate~[low,\\,high]' is returned instead.
+    """
+    low_value, high_value = as_finite_float(low), as_finite_float(high)
+    if low_value > high_value:
+        raise ValueError(f"Interval bounds are reversed: [{low_value}, {high_value}].")
+    est_value = as_finite_float(estimate)
+    est_text = format_number(est_value, decimals, signed=signed)
+    rounded = [Decimal(f"{value:.{decimals}f}") for value in (est_value, low_value, high_value)]
+    up, down = rounded[2] - rounded[0], rounded[0] - rounded[1]
+    if up < 0 or down < 0:
+        return f"{est_text}~{format_interval(low_value, high_value, decimals, signed=signed)}"
+    up_text, down_text = format_number(up, decimals), format_number(down, decimals)
+    if up_text == down_text:
+        return rf"{est_text}\pm{up_text}"
+    return f"{est_text}^{{+{up_text}}}_{{-{down_text}}}"
 
 
 def format_percent(value: object, decimals: int = 0, *, from_fraction: bool = True,
@@ -227,21 +254,24 @@ class ValueStore:
 
     def add_estimate(self, key: str, estimate: object, low: object, high: object, decimals: int = 2, *,
                      signed: bool = True, scale: float = 1.0, note: str = "") -> str:
-        """Record an estimate with its confidence interval under four keys.
+        """Record an estimate with its confidence interval under five keys.
 
-        ``key`` (estimate), ``key_lo`` and ``key_hi`` (bounds) and ``key_ci``
-        (the bracketed interval, e.g. ``[-3.85,\\,+2.59]``).
+        ``key`` (estimate), ``key_lo`` and ``key_hi`` (bounds), ``key_ci``
+        (the bracketed interval, e.g. ``[-3.85,\\,+2.59]``) and ``key_pm``
+        (estimate and interval as offsets, e.g. ``-0.65^{+3.24}_{-3.20}``,
+        the form used in the text).
         """
         est, lo, hi = (as_finite_float(v) * scale for v in (estimate, low, high))
         if lo > hi:
             raise ValueError(f"{key}: interval bounds are reversed ({lo} > {hi}).")
-        for suffix in ("", "_lo", "_hi", "_ci"):
+        for suffix in ("", "_lo", "_hi", "_ci", "_pm"):
             if f"{key}{suffix}" in self._values:
                 raise KeyError(f"Value {key}{suffix!s} recorded twice by producer {self.producer!r}.")
         self.add(key, est, decimals, signed=signed, note=note)
         self.add(f"{key}_lo", lo, decimals, signed=signed)
         self.add(f"{key}_hi", hi, decimals, signed=signed)
         self._store(Value(f"{key}_ci", in_math(format_interval(lo, hi, decimals, signed=signed))))
+        self._store(Value(f"{key}_pm", in_math(format_offsets(est, lo, hi, decimals, signed=signed))))
         return self._values[key].latex
 
     def add_text(self, key: str, text: str, *, escape: bool = True, note: str = "") -> str:

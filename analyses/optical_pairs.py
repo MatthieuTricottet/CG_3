@@ -13,7 +13,8 @@ sys.path.insert(0, str(paths.BRAINSTORM_DIR / "gemini_tests"))
 from verif_donnees_gemini import ang_sep_rad, da_kpc
 
 
-def load_sample():
+def load_sample(exclude=None):
+    """Window satellites with their R-2026-05 classes (``exclude``: see companion_roster)."""
     s = pd.read_csv(paths.PARENT_SATELLITES, dtype={"objid": str})
     s = s[s.in_window & s.primary_complete & s["sample"].isin(["CG4", "Control4C"])]
     pc = pd.read_csv(paths.PARENT_GALAXIES, dtype={"objid": str}, usecols=["Id", "objid", "RA_BGG", "Dec_BGG"])
@@ -25,7 +26,7 @@ def load_sample():
     lim.columns = ["Id", "objid", "lim_host", "ra", "dec", "zcmb", "zsrc", "log_mass"]
     lim = canonical_galaxies(lim, pc)
     s["da_kpc"] = da_kpc(s.z)
-    s = s.merge(companion_roster(s, lim), on="objid", validate="1:1")
+    s = s.merge(companion_roster(s, lim, exclude), on="objid", validate="1:1")
     s["is_cg"] = s["sample"].eq("CG4")
     s["log_rij"] = np.log10(s.rij)
     s["log_nelig"] = np.log10(s.n_elig)

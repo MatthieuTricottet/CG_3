@@ -1,0 +1,14 @@
+{
+  "brick_sha256": {
+    "dr8-bricks.fits.gz": "dc943d702357f93553b9e5d15e87ace38df94eb7095f4100657407b3f9919c5f",
+    "dr8-north.fits.gz": "2854a1db7935265ce5c631996f0e2745932bae9725b84cda8020ea6e868bc8b9",
+    "dr8-south.fits.gz": "7d980966367f20c4ddc9ce0182b59ec3ed44eccd90c572493454b75cfed2503d"
+  },
+  "brick_urls": {
+    "dr8-bricks.fits.gz": "https://portal.nersc.gov/cfs/cosmo/data/legacysurvey/dr8/survey-bricks.fits.gz",
+    "dr8-north.fits.gz": "https://portal.nersc.gov/cfs/cosmo/data/legacysurvey/dr8/north/survey-bricks-dr8-north.fits.gz",
+    "dr8-south.fits.gz": "https://portal.nersc.gov/cfs/cosmo/data/legacysurvey/dr8/south/survey-bricks-dr8-south.fits.gz"
+  },
+  "n_satellites": 2292,
+  "n_valid_psf": 2292
+}

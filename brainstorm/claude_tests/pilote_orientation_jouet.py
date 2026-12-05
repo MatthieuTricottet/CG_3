@@ -29,6 +29,7 @@ from itertools import combinations
 import numpy as np
 
 from cg3.latex_values import ValueStore
+from cg3.p30_origin import slow_companion_flags
 
 G = 4.30091e-9           # Mpc (km/s)^2 / Msun
 H0, OM, Z = 67.8, 0.308, 0.03
@@ -165,13 +166,19 @@ def simulate(rng, n_hosts, n_views, shape, misalign, aniso_d, lam=3.0, cgal=0.8,
             qproj = np.sqrt(w[0] / w[1])
             major = vec[:, 0]
             psi = np.degrees(np.arccos(np.clip(np.abs(p[near] @ major) / rp[near], 0, 1)))
+            # R-2026-14 (ajout du 5 décembre, sans tirage aléatoire) : compagnons lents des 3 satellites
+            # (r_p < 30 kpc, |dv| <= 300 km/s, |dlog L| <= 1), parmi les membres du cœur puis dans tout l'hôte.
+            with_core, with_any = slow_companion_flags(
+                np.vstack([[0.0, 0.0], p]), np.concatenate([[0.0], vlos]),
+                np.log10(np.concatenate([[lbgg], lsat])), near + 1, np.concatenate([[0], near + 1]))
             rows.append((h, logm, nsat, rij, abs(nvec[0]), qproj,
                          gapper(np.concatenate([[0.0], vlos[near]])),
                          r3d[near].mean(), (r3d[near] * r200).mean() / rp[near].mean(), cosphi[near].mean(), psi.mean(),
                          pe_iso[near].mean(), pe_ani[near].mean(),
-                         compact and population and isolated, compact, isolated))
+                         compact and population and isolated, compact, isolated,
+                         with_core.mean(), with_any.mean()))
     names = ["host", "logm", "nsat", "rij", "coslos", "qbgg", "sigv", "r3d", "deproj", "cosphi", "psi",
-             "pe_iso", "pe_ani", "cg4", "compact", "isolated"]
+             "pe_iso", "pe_ani", "cg4", "compact", "isolated", "p30_core", "p30_host"]
     return {k: np.array(v) for k, v in zip(names, zip(*rows))}
 
 

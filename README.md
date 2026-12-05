@@ -72,9 +72,11 @@ which writes plain LaTeX lines (also `parent_delta_lo` and `parent_delta_hi`):
 ```latex
 \defval{parent_delta}{\ensuremath{-0.76}}% raw=-0.764198 ; points, GZ DESI 1 - MNo, CG4 - Control4C
 \defval{parent_delta_ci}{\ensuremath{[-4.27,\,+2.78]}}%
+\defval{parent_delta_pm}{\ensuremath{-0.76^{+3.54}_{-3.51}}}%
 ```
 
-and the text prints them with `\val{parent_delta}` (macros in
+and the text prints them with `\val{parent_delta_pm}` (estimate with its 95% interval
+as offsets) or `\val{parent_delta}` (macros in
 [`paper/cgvalues.sty`](paper/cgvalues.sty)). LaTeX stops on an undefined or
 duplicated key, and the pipeline checks both before compiling.
 

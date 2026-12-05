@@ -6,9 +6,9 @@
 % pipeline instead, so that the text and the code can never disagree.
 %
 % Build: python -m cg3 --paper-only   (or: latexmk -pdf paper.tex from paper/)
-% Registered work: R-2026-04 (parent census), R-2026-05 (pairs), R-2026-06 (projection),
-% R-2026-07 (E/S0 radius), R-2026-08/10 (HI cores, FASHI DR2), and R-2026-09 (structure vs isolation).
-% R-2026-11 is a retrospective, descriptive check on redshift completeness.
+% Registered work: R-2026-04 (parent census), R-2026-05/06/12 (optical pairs, redshift completion,
+% and full-parent visual control), R-2026-07 (E/S0 radius), R-2026-08/10/13 (HI cores, FASHI DR2,
+% cross-survey validation), and R-2026-09 (structure vs isolation). R-2026-11 is descriptive.
 
 \documentclass{aa}
 
@@ -67,36 +67,32 @@
   {Small projected separations select either interacting systems or dense cores of larger
    groups. Equally compact ordinary cores test whether compact-group selection isolates
    enhanced interactions, gas stripping, or structural change.}
-  {We compare companion frequency and optical disturbance in satellites, and neutral-hydrogen
-   (\HI) content in whole quartets, over a common range of core sizes. We also test how the
-   choice of control sample affects the relation between isolation and satellite morphology.}
-  {We form one core per SDSS host from its brightest galaxy and three nearest satellites before
-   matching compact-group labels by four-member identity. In the common window
-   ($94\le\Rij\le219\kpc$), we pair Galaxy Zoo DESI disturbance scores with distinct
-   spectroscopic pairs in two velocity slices and matched velocity-discordant neighbours. Using
-   ALFALFA~$\alpha.100$ and FASHI~DR2 separately in heliocentric velocity, we fit left-censored
-   Tobit models with local flux limits and offset confusion tests, and test DR9 Tractor shapes
-   of quenched satellites against isolation at fixed radius and core size.}
+  {We compare close-companion frequency, calibrated optical disturbance, and quartet
+   neutral-hydrogen (\HI) content over a common core-size interval, and test how control
+   definition shapes isolation and structural contrasts.}
+  {We form one core per SDSS host before matching compact-group labels by four-member identity.
+   In the common window ($94\le\Rij\le219\kpc$) and across all \val{census_cores} hosts, we
+   pair Galaxy Zoo DESI disturbance scores with distinct spectroscopic pairs (before and after
+   SDSS fibre-collision completion) and appearance-matched velocity-discordant neighbours. We
+   analyse ALFALFA~$\alpha.100$ and FASHI~DR2 separately in heliocentric velocity with
+   left-censored Tobit models, cross-survey validation, and DR9 Tractor shape diagnostics.}
   {Of \val{census_cores} cores, \val{census_window} lie in the common window
    (\val{census_window_cg_cores} \cgfour{}, \val{census_window_control_cores} \controlfour{},
    \val{census_window_other_cores} partial). \cgfour{} satellites show an excess of slow pairs
-   ($r_p<30\kpc$, $|\Delta v|\le300\kms$) of \val{opt_frequency} points \val{opt_frequency_ci},
-   while disturbance differs by \val{opt_score} points \val{opt_score_ci}. Against isolated
-   references, disturbance rises by \val{opt_slow} points \val{opt_slow_ci} for slow pairs and
-   \val{opt_fast} points \val{opt_fast_ci} at $300$--$1000\kms$, with only
-   \val{visual_slow_pairs} slow and \val{visual_fast_pairs} faster projected controls. In \HI{},
-   tighter cores have lower gas content at fixed optical composition in both surveys. The
-   \cgfour{}$-$\controlfour{} mass residual is \val{hic_alf_tobit_cg_delta} dex
-   \val{hic_alf_tobit_cg_delta_ci} in ALFALFA and \val{hic_fas_tobit_cg_delta} dex
-   \val{hic_fas_tobit_cg_delta_ci} in FASHI. On the wider isolation domain, restoring the
-   full parent changes the isolated-minus-non-isolated satellite E fraction from
-   \val{iso_frozen_control} to \val{iso_frozen_parent} percentage points. Quenched
-   \cgfour{} satellites are rounder in the common window, but the contrast weakens when
-   older satellites are selected by spectral age, luminosity, and size.}
-  {Compact quartets have more spectroscopically identified close companions. The optical
-   calibration leaves their excess fraction of strongly interacting satellites unresolved.
-   Both radio surveys allow a modest additional gas deficit. Excluding cores that share a
-   compact-group member amplifies the apparent morphological dependence on isolation.}
+   ($r_p<30\kpc$, $|\Delta v|\le300\kms$) of \val{opt_frequency_pm} points
+   (\val{optc_win_freq_pm} after redshift completion), while disturbance
+   differs by \val{opt_score_pm} points. Across all \val{optc_all_hosts} hosts,
+   matched physical pairs do not exceed velocity-discordant projections in disturbance
+   (\val{optc_vis_slow_delta_pm} slow; \val{optc_vis_fast_delta_pm} faster). In \HI{}, mutual Arecibo--FAST masses agree to
+   \val{hiv_mass_diff_med}\,dex and the \cgfour{}$-$\controlfour{} contrast is null
+   (\val{hic_alf_tobit_cg_delta_pm} ALFALFA;
+   \val{hic_fas_tobit_cg_delta_pm}\,dex FASHI~DR2), while halo
+   mass attenuates the all-core compactness slope. Restoring the full parent shifts the
+   isolation E-fraction contrast from \val{iso_frozen_control} to \val{iso_frozen_parent}
+   points, and quenched \cgfour{} rounding weakens under a DESI-transportable cut.}
+  {Compact quartets have more close companions without excess image disturbance or extra \HI{}
+   deficiency beyond equally compact ordinary cores. Visual-superposition dominance prevents
+   inverting $1-p_{\rm MNo}$ into an interacting fraction, motivating a blinded DESI test.}
 
 \keywords{galaxies: groups: general -- galaxies: interactions -- galaxies: evolution --
           galaxies: structure -- methods: statistical}

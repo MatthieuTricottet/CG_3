@@ -155,6 +155,17 @@ IDs, Lim host IDs, the four matching measurements and the scores. Components
 for uncertainty resampling link pairs that share any of those hosts. The
 article figure plots each matched score difference directly.
 
+`external/visual_control/dr8_brick_psf_parent.csv` (and `sources_parent.json`,
+produced by `gemini_fetch_visual_psf_parent`) extends the DR8 brick-level
+$r$-band PSF seeing lookup to all 2,292 frozen parent satellites for R-2026-12.
+`gemini_optical_completed` combines `Lim+17` with the R-2026-11 redshift
+completion tables (`external/redshift_completion/`) to re-evaluate the window
+P30 contrast against fibre-collision incompleteness and to run the exact
+R-2026-06 appearance-matched visual control across all 764 parent hosts,
+writing `output/optical/completed_pairs_parent.csv`,
+`output/optical/visual_matches_parent.csv`, and
+`paper/figures/optical_completed.dat`.
+
 ### Registered H I and structural isolation inputs (R-2026-08, R-2026-09, and R-2026-10)
 
 `external/hi_catalogs/` stores the full public ALFALFA $\alpha.100$ table
@@ -168,6 +179,11 @@ sources, Zhang et al. 2026) strictly separately, evaluating footprint
 membership, annulus local rms, heliocentric galaxy-anchored associations,
 offset-position beam confusion, and left-censored Tobit models, and writing
 `output/hi/parent_cores_hi.csv` and the figure tables in `paper/figures/`.
+`gemini_hi_validation` (R-2026-13) cross-calibrates observed masses and local
+censoring limits across the 483 shared-footprint cores (writing
+`output/hi/cross_survey_overlap.csv`) and evaluates the pre-specified Tobit
+sensitivity suite ($W_{50}\in\{150,300\}\,\mathrm{km\,s^{-1}}$, halo mass
+$M_{180}$, unambiguous detections, and `Control4C`-only slopes).
 
 `external/structure_control/` stores Legacy Surveys DR9 Tractor shapes
 (`ls_dr9_tractor_parent.csv`, 2,290/2,292 matched SDSS parent satellites at

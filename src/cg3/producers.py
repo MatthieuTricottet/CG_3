@@ -123,6 +123,9 @@ PRODUCERS: tuple[Producer, ...] = (
              stage="data", network=True, inputs=(paths.PARENT_CORES, paths.PARENT_SATELLITES, paths.LIM_GALAXIES),
              description="Fetch SDSS DR17, LS DR9 flags, DESI DR1, LAMOST DR5 and NED redshifts around the parent "
                          "cores (R-2026-11)."),
+    Producer("gemini_fetch_visual_psf_parent", "gemini", paths.ANALYSES_DIR / "fetch_visual_psf_parent.py",
+             stage="data", network=True, inputs=(paths.PARENT_SATELLITES,),
+             description="Fetch Legacy Surveys DR8 brick-level r-band seeing for all 2,292 parent satellites (R-2026-12)."),
     # ------------------------------------------------------------------ round 1 (30 Nov 2026)
     Producer("codex_pilote_morphologie", "codex", CODEX_DIR / "pilote_morphologie.py",
              output=_txt(CODEX_DIR / "pilote_morphologie.py"),
@@ -213,6 +216,20 @@ PRODUCERS: tuple[Producer, ...] = (
              inputs=(paths.PARENT_CORES, paths.PARENT_SATELLITES, paths.LIM_GALAXIES, paths.ZC_SDSS, paths.ZC_LEGACY,
                      paths.ZC_DESI, paths.ZC_LAMOST, paths.ZC_NED, paths.OPTICAL_ROSTER),
              description="R-2026-11: galaxies missing from Lim around the parent cores and the redshifts recovered."),
+    Producer("gemini_optical_completed", "gemini", paths.ANALYSES_DIR / "optical_completed.py",
+             inputs=(paths.PARENT_CORES, paths.PARENT_SATELLITES, paths.PARENT_GALAXIES, paths.LIM_GALAXIES,
+                     paths.ZC_SDSS, paths.ZC_LEGACY, paths.ZC_DESI, paths.ZC_LAMOST, paths.ZC_NED,
+                     paths.VISUAL_PSF_PARENT),
+             description="R-2026-12: Completed-redshift optical pairs and full-parent appearance-matched visual control."),
+    Producer("gemini_hi_validation", "gemini", paths.ANALYSES_DIR / "hi_validation.py",
+             inputs=(paths.PARENT_CORES, paths.PARENT_GALAXIES, paths.HI_ROSTER),
+             description="R-2026-13: ALFALFA vs FASHI DR2 cross-survey validation and Tobit sensitivity audit."),
+    Producer("claude_p30_origin", "claude", paths.ANALYSES_DIR / "p30_origin.py",
+             output=_txt(paths.ANALYSES_DIR / "p30_origin.py"), slow=True,
+             inputs=(paths.PARENT_CORES, paths.PARENT_SATELLITES, paths.PARENT_GALAXIES, paths.LIM_GALAXIES,
+                     paths.ZC_SDSS, paths.ZC_LEGACY, paths.ZC_DESI, paths.ZC_LAMOST, paths.ZC_NED,
+                     paths.VISUAL_PSF_PARENT),
+             description="R-2026-14: P30 companions that are core members, member-free P30 contrast, toy selection (~2 min)."),
 )
 
 

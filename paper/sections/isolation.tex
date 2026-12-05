@@ -52,24 +52,21 @@ Using the same frozen E/S labels and adjusting for $\log\Rij$, $\log N_{\rm elig
 and $\log M_{180}$, we estimate the difference in satellite E fraction between isolated
 and non-isolated cores in three nested samples. In historical \controlfour{} alone,
 \val{iso_frozen_control_isolated} of \val{iso_frozen_control_n} classified cores are
-isolated and the difference is \val{iso_frozen_control} percentage points
-\val{iso_frozen_control_ci}. Restoring cores that exactly reproduce a \cgfour{}
+isolated and the difference is \val{iso_frozen_control_pm} percentage points. Restoring cores that exactly reproduce a \cgfour{}
 quartet gives \val{iso_frozen_exact_isolated} isolated out of \val{iso_frozen_exact_n}
-and a difference of \val{iso_frozen_exact} points \val{iso_frozen_exact_ci}. Including
+and a difference of \val{iso_frozen_exact_pm} points. Including
 all \val{iso_frozen_parent_n} eligible parent cores with a classified satellite gives
-\val{iso_frozen_parent} points \val{iso_frozen_parent_ci}. The 95\% intervals for
+\val{iso_frozen_parent_pm} points. The 95\% intervals for
 these exploratory regressions use heteroscedasticity-robust (HC3) standard errors.
 
 Resampling the same hosts for the control and full-parent fits gives a shift of
-\val{parent_minus_control_iso} percentage points (95\% bootstrap interval
-\val{parent_minus_control_iso_ci}). The historical exclusion thus amplified the
+\val{parent_minus_control_iso_pm} percentage points (95\% bootstrap interval). The historical exclusion thus amplified the
 apparent deficit. The full-parent interval admits both a residual deficit and
 zero difference.
 
 Within the parent-first four-cell matrix, the \val{census_cell_01_cores} cores disqualified
 \emph{solely} by an external neighbour have the highest mean satellite E fraction
 (\val{cell_int0_ext1_fraction}). After covariate adjustment, external-only minus internal-only
-cores differ by \val{neighbour_external_minus_internal} percentage points
-\val{neighbour_external_minus_internal_ci}. The small external-only sample leaves the sign of
+cores differ by \val{neighbour_external_minus_internal_pm} percentage points. The small external-only sample leaves the sign of
 this contrast uncertain. The proposed DESI test compares these two kinds of disqualifying
 neighbour in an independent volume (Sect.~\ref{sec:outlook}).

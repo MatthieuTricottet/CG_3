@@ -82,6 +82,27 @@ def test_format_interval_rejects_reversed_bounds():
         lv.format_interval(2.0, 1.0)
 
 
+def test_format_offsets_reproduces_the_rounded_bounds():
+    # -0.057 [-0.146, +0.032]: offsets +0.089 and -0.089, hence the plus-minus form
+    assert lv.format_offsets(-0.0571, -0.1462, 0.0318, 3) == r"-0.057\pm0.089"
+    assert lv.format_offsets(-0.65, -3.85, 2.59, 2) == r"-0.65^{+3.24}_{-3.20}"
+    assert lv.format_offsets(0.2082, 0.1497, 0.2679, 3, signed=False) == r"0.208^{+0.060}_{-0.058}"
+
+
+def test_format_offsets_at_a_bound_and_for_large_numbers():
+    assert lv.format_offsets(0.0, 0.0, 1.0, 1) == r"0.0^{+1.0}_{-0.0}"
+    assert lv.format_offsets(12500, 11000, 15000, 0, signed=False) == r"12\,500^{+2500}_{-1500}"  # A&A: 2500 but 12\,500
+
+
+def test_format_offsets_falls_back_to_brackets_when_the_interval_excludes_the_estimate():
+    assert lv.format_offsets(1.0, 1.5, 2.0, 1) == r"+1.0~[+1.5,\,+2.0]"
+
+
+def test_format_offsets_rejects_reversed_bounds():
+    with pytest.raises(ValueError):
+        lv.format_offsets(0.0, 2.0, 1.0)
+
+
 def test_format_percent():
     assert lv.format_percent(0.124) == r"12\%"
     assert lv.format_percent(0.124, 1) == r"12.4\%"
@@ -145,24 +166,29 @@ def test_store_add_percent(store):
     assert store.add_percent("f_max", 0.1234) == r"\ensuremath{12\%}"
 
 
-def test_store_add_estimate_creates_four_keys(store):
+def test_store_add_estimate_creates_five_keys(store):
     store.add_estimate("delta_y", -0.65, -3.85, 2.59, 2)
-    assert store.keys == ["delta_y", "delta_y_lo", "delta_y_hi", "delta_y_ci"]
+    assert store.keys == ["delta_y", "delta_y_lo", "delta_y_hi", "delta_y_ci", "delta_y_pm"]
     assert store.latex("delta_y") == r"\ensuremath{-0.65}"
     assert store.latex("delta_y_ci") == r"\ensuremath{[-3.85,\,+2.59]}"
+    assert store.latex("delta_y_pm") == r"\ensuremath{-0.65^{+3.24}_{-3.20}}"
 
 
 def test_store_add_estimate_applies_scale_once(store):
     store.add_estimate("a", 0.2082, 0.1497, 0.2679, 1, scale=100)
     assert store.latex("a") == r"\ensuremath{+20.8}"
     assert store.latex("a_ci") == r"\ensuremath{[+15.0,\,+26.8]}"
+    assert store.latex("a_pm") == r"\ensuremath{+20.8^{+6.0}_{-5.8}}"
 
 
 def test_store_add_estimate_is_atomic_on_collision(store):
     store.add("b_ci", 1.0)
+    store.add("c_pm", 1.0)
     with pytest.raises(KeyError):
         store.add_estimate("b", 0.0, -1.0, 1.0)
-    assert store.keys == ["b_ci"]
+    with pytest.raises(KeyError):
+        store.add_estimate("c", 0.0, -1.0, 1.0)
+    assert store.keys == ["b_ci", "c_pm"]
 
 
 def test_store_add_estimate_rejects_reversed_interval(store):

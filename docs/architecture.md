@@ -142,8 +142,12 @@ already parses the fragments back into a dictionary.
   by LaTeX.
 * Names describe the quantity, from general to specific:
   `hi_alfalfa_both_slope`, `power_dr1_n90_d05`, `iso_frozen_parent`.
-* `add_estimate(key, est, lo, hi)` writes four keys: `key`, `key_lo`, `key_hi`
-  and `key_ci` (the bracketed interval).
+* `add_estimate(key, est, lo, hi)` writes five keys: `key`, `key_lo`, `key_hi`,
+  `key_ci` (the bracketed interval, `[-0.146,\,+0.032]`) and `key_pm` (estimate
+  and interval as offsets, `-0.057\pm0.089` or `+6.11^{+7.73}_{-5.16}`). The text
+  prints `\val{key_pm}`; the offsets are differences of the rounded values, so
+  they reproduce exactly the bounds `key_lo` and `key_hi`. If a percentile
+  interval excludes its estimate, `key_pm` falls back to `estimate~[lo,\,hi]`.
 * Differences of fractions are stored in points (`scale=100`) and say so in
   the note; fractions meant to read as percentages use `add_percent`.
 * Integer counts use `add_count`, which refuses a non-integral value.

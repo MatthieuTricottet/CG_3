@@ -74,6 +74,7 @@ confusion measured from the geometry-preserving offset positions remains very sm
 FASHI~DR2 (treated strictly separately, heliocentric velocities).}
 \label{tab:hi}
 \centering\small
+\renewcommand{\arraystretch}{1.3}% room for the interval offsets
 \begin{tabular}{@{}lcc@{}}
 \toprule
 Quantity & ALFALFA~$\alpha.100$ & FASHI~DR2 \\
@@ -85,16 +86,23 @@ Median local annulus rms (mJy) & \val{hic_alf_med_rms} & \val{hic_fas_med_rms} \
 Offset-position confusion rate & \val{hic_alf_conf_all} & \val{hic_fas_conf_all} \\
 \midrule
 \multicolumn{3}{@{}l}{\textit{All-footprint slopes (adjusted for $f_{\rm SF}$, $M_{\star,\rm tot}$, $N_{\rm elig}$, $z_q$, $A_{\rm union}$)}} \\
-\quad Positive control: Det.\ vs $f_{\rm SF}$ (pts) & \val{hic_alf_det_fsf_slope} \val{hic_alf_det_fsf_slope_ci} & \val{hic_fas_det_fsf_slope} \val{hic_fas_det_fsf_slope_ci} \\
-\quad Detection vs $\log\Rij$ (pts/dex) & \val{hic_alf_det_rij_slope} \val{hic_alf_det_rij_slope_ci} & \val{hic_fas_det_rij_slope} \val{hic_fas_det_rij_slope_ci} \\
-\quad Tobit $\Delta\log M_{\rm HI}$ vs $\log\Rij$ (dex/dex) & \val{hic_alf_tobit_rij_slope} \val{hic_alf_tobit_rij_slope_ci} & \val{hic_fas_tobit_rij_slope} \val{hic_fas_tobit_rij_slope_ci} \\
-\quad Tobit residual vs $f_{\rm SF}$ (dex/unit) & \val{hic_alf_tobit_fsf_slope} \val{hic_alf_tobit_fsf_slope_ci} & \val{hic_fas_tobit_fsf_slope} \val{hic_fas_tobit_fsf_slope_ci} \\
+\quad Positive control: Det.\ vs $f_{\rm SF}$ (pts) & \val{hic_alf_det_fsf_slope_pm} & \val{hic_fas_det_fsf_slope_pm} \\
+\quad Detection vs $\log\Rij$ (pts/dex) & \val{hic_alf_det_rij_slope_pm} & \val{hic_fas_det_rij_slope_pm} \\
+\quad Tobit $\Delta\log M_{\rm HI}$ vs $\log\Rij$ (dex/dex) & \val{hic_alf_tobit_rij_slope_pm} & \val{hic_fas_tobit_rij_slope_pm} \\
+\quad Tobit residual vs $f_{\rm SF}$ (dex/unit) & \val{hic_alf_tobit_fsf_slope_pm} & \val{hic_fas_tobit_fsf_slope_pm} \\
 \midrule
 \multicolumn{3}{@{}l}{\textit{Exact-match common window ($94\le\Rij\le219\kpc$)}} \\
 \quad \cgfour{} detections & \val{hic_alf_win_cg_det}/\val{hic_alf_win_cg_n} (\val{hic_alf_win_cg_rate}) & \val{hic_fas_win_cg_det}/\val{hic_fas_win_cg_n} (\val{hic_fas_win_cg_rate}) \\
 \quad \controlfour{} detections & \val{hic_alf_win_ctrl_det}/\val{hic_alf_win_ctrl_n} (\val{hic_alf_win_ctrl_rate}) & \val{hic_fas_win_ctrl_det}/\val{hic_fas_win_ctrl_n} (\val{hic_fas_win_ctrl_rate}) \\
-\quad Detection \cgfour{}$-$\controlfour{} (pts) & \val{hic_alf_det_cg_delta} \val{hic_alf_det_cg_delta_ci} & \val{hic_fas_det_cg_delta} \val{hic_fas_det_cg_delta_ci} \\
-\quad Tobit $\Delta\log M_{\rm HI}$ \cgfour{}$-$\controlfour{} (dex) & \val{hic_alf_tobit_cg_delta} \val{hic_alf_tobit_cg_delta_ci} & \val{hic_fas_tobit_cg_delta} \val{hic_fas_tobit_cg_delta_ci} \\
+\quad Detection \cgfour{}$-$\controlfour{} (pts) & \val{hic_alf_det_cg_delta_pm} & \val{hic_fas_det_cg_delta_pm} \\
+\quad Tobit $\Delta\log M_{\rm HI}$ \cgfour{}$-$\controlfour{} (dex) & \val{hic_alf_tobit_cg_delta_pm} & \val{hic_fas_tobit_cg_delta_pm} \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Tobit sensitivity audit (R-2026-13; dex/dex for $\log\Rij$, dex for \cgfour{}$-$\controlfour{})}} \\
+\quad $W_{50}=150\kms$: $\log\Rij$ / \cgfour{}$-$\controlfour{} & \val{hiv_alf_w150_rij} / \val{hiv_alf_w150_cg} & \val{hiv_fas_w150_rij} / \val{hiv_fas_w150_cg} \\
+\quad $W_{50}=300\kms$: $\log\Rij$ / \cgfour{}$-$\controlfour{} & \val{hiv_alf_w300_rij} / \val{hiv_alf_w300_cg} & \val{hiv_fas_w300_rij} / \val{hiv_fas_w300_cg} \\
+\quad Adding $\log M_{180}$: $\log\Rij$ / \cgfour{}$-$\controlfour{} & \val{hiv_alf_m180_rij_pm} / \val{hiv_alf_m180_cg} & \val{hiv_fas_m180_rij_pm} / \val{hiv_fas_m180_cg} \\
+\quad Unambiguous only: $\log\Rij$ / \cgfour{}$-$\controlfour{} & \val{hiv_alf_unamb_rij} / \val{hiv_alf_unamb_cg} & \val{hiv_fas_unamb_rij} / \val{hiv_fas_unamb_cg} \\
+\quad \controlfour{} alone: $\log\Rij$ slope & \val{hiv_alf_ctrl_rij_pm} & \val{hiv_fas_ctrl_rij_pm} \\
 \bottomrule
 \end{tabular}
 \tablefoot{Intervals are 95\% percentiles from 3\,999 joint physical-host bootstrap draws;
@@ -105,23 +113,22 @@ than the xGASS optical expectation; negative values denote \HI{} deficiency.}
 
 The positive control passes decisively in both surveys: at fixed core size, mass, richness,
 redshift, and search area, the quartet \HI{} detection probability increases by
-\val{hic_alf_det_fsf_slope} percentage points \val{hic_alf_det_fsf_slope_ci} per unit increase
-in $f_{\rm SF}$ in ALFALFA and by \val{hic_fas_det_fsf_slope} points
-\val{hic_fas_det_fsf_slope_ci} in FASHI~DR2. In ALFALFA the left-censored Tobit residual
+\val{hic_alf_det_fsf_slope_pm} percentage points per unit increase
+in $f_{\rm SF}$ in ALFALFA and by \val{hic_fas_det_fsf_slope_pm} points in FASHI~DR2. In ALFALFA the left-censored Tobit residual
 $\Delta\log M_{\rm HI}$ shows virtually zero remaining slope on $f_{\rm SF}$
-(\val{hic_alf_tobit_fsf_slope}\,dex \val{hic_alf_tobit_fsf_slope_ci}), verifying that the
+(\val{hic_alf_tobit_fsf_slope_pm}\,dex), verifying that the
 xGASS expected-mass scaling removes the optical composition trend accurately; in the deeper
 FASHI~DR2 catalogue a residual slope on $f_{\rm SF}$ persists
-(\val{hic_fas_tobit_fsf_slope}\,dex \val{hic_fas_tobit_fsf_slope_ci}), reflecting the deeper
+(\val{hic_fas_tobit_fsf_slope_pm}\,dex), reflecting the deeper
 sensitivity to gas-poor quenched cores relative to star-forming ones.
 
 Across all parent cores, the two independent surveys converge closely on a mild
 compactness-driven \HI{} deficit at fixed optical composition and union area: the censored
 Tobit slope of $\Delta\log M_{\rm HI}$ with $\log_{10}\Rij$ is
-\val{hic_alf_tobit_rij_slope}\,dex/dex \val{hic_alf_tobit_rij_slope_ci} in ALFALFA and
-\val{hic_fas_tobit_rij_slope}\,dex/dex \val{hic_fas_tobit_rij_slope_ci} in FASHI~DR2, with
-matching binary detection slopes (\val{hic_alf_det_rij_slope} \val{hic_alf_det_rij_slope_ci}
-and \val{hic_fas_det_rij_slope} \val{hic_fas_det_rij_slope_ci} points/dex). Denser group cores
+\val{hic_alf_tobit_rij_slope_pm}\,dex/dex in ALFALFA and
+\val{hic_fas_tobit_rij_slope_pm}\,dex/dex in FASHI~DR2, with
+matching binary detection slopes (\val{hic_alf_det_rij_slope_pm}
+and \val{hic_fas_det_rij_slope_pm} points/dex). Denser group cores
 as a whole therefore retain slightly less atomic gas at fixed star-forming fraction than wider
 cores—mirroring the compactness-driven early-type trend established in Paper~II.
 
@@ -130,18 +137,55 @@ both surveys are consistent with zero. With FASHI~DR2's near-complete coverage
 (\val{hic_fas_win_cg_det}/\val{hic_fas_win_cg_n}
 \cgfour{} vs \val{hic_fas_win_ctrl_det}/\val{hic_fas_win_ctrl_n} \controlfour{}, with
 \val{hic_fas_win_cg_amb} and \val{hic_fas_win_ctrl_amb} ambiguous detections), the adjusted
-\cgfour{}~$-$~\controlfour{} contrast is \val{hic_fas_tobit_cg_delta}\,dex
-\val{hic_fas_tobit_cg_delta_ci} in the left-censored Tobit model and
-\val{hic_fas_det_cg_delta} points \val{hic_fas_det_cg_delta_ci} in detection probability.
+\cgfour{}~$-$~\controlfour{} contrast is \val{hic_fas_tobit_cg_delta_pm}\,dex in the left-censored Tobit model and
+\val{hic_fas_det_cg_delta_pm} points in detection probability.
 ALFALFA (\val{hic_alf_win_cg_det}/\val{hic_alf_win_cg_n} vs
 \val{hic_alf_win_ctrl_det}/\val{hic_alf_win_ctrl_n}) gives a mass contrast of
-\val{hic_alf_tobit_cg_delta}\,dex \val{hic_alf_tobit_cg_delta_ci} and a detection contrast
-of \val{hic_alf_det_cg_delta} points \val{hic_alf_det_cg_delta_ci}. Its reverse
+\val{hic_alf_tobit_cg_delta_pm}\,dex and a detection contrast
+of \val{hic_alf_det_cg_delta_pm} points. Its reverse
 Kaplan--Meier medians are \val{hic_alf_km_med_cg} and \val{hic_alf_km_med_ctrl}\,dex,
 respectively. The lower endpoints of the separate 95\% mass intervals are
 \val{hic_fas_tobit_cg_delta_lo}\,dex for FASHI~DR2 and \val{hic_alf_tobit_cg_delta_lo}\,dex
-for ALFALFA. These limits depend on the catalogue-based noise estimates and the adopted
-line width for undetected cores.
+for ALFALFA.
+
+\subsection{Cross-survey validation and sensitivity audit}
+\label{sec:hi_validation}
+
+Because \val{hiv_ov_cores} frozen parent cores lie inside the operational footprint of
+\emph{both} ALFALFA~$\alpha.100$ and the deeper FASHI~DR2 survey, we can validate our
+galaxy-anchored flux sums and catalogue-based censoring limits directly across two independent
+telescopes (R-2026-13). Across the \val{hiv_ov_both_det} mutually detected cores
+(\val{hiv_ov_both_det_unamb} unambiguous in both surveys), total quartet \HI{} masses agree
+closely: the median offset $\log_{10} M_{\rm HI,obs}^{\rm FASHI}-\log_{10} M_{\rm HI,obs}^{\rm ALFALFA}$
+is \val{hiv_mass_diff_med}\,dex with robust scatter $\sigma_{\rm MAD}=\val{hiv_mass_diff_mad}$\,dex
+and Spearman rank correlation $\rho=\val{hiv_mass_rho}$ (\val{hiv_mass_diff_unamb_med}\,dex,
+$\sigma_{\rm MAD}=\val{hiv_mass_diff_unamb_mad}$\,dex, $\rho=\val{hiv_mass_unamb_rho}$ for
+mutually unambiguous cores). Moreover, \val{hiv_ov_alf_undet_fas_det} cores undetected in
+ALFALFA are newly detected by deeper FASHI~DR2 (against only \val{hiv_ov_alf_det_fas_undet} in
+the reverse direction). Of these \val{hiv_ov_alf_undet_fas_det} deeper detections,
+\val{hiv_lim_below_n} (\val{hiv_lim_below_pct}) lie strictly below our catalogue-based ALFALFA
+upper limit $M_{\rm HI,lim}^{\rm ALFALFA}$ and \val{hiv_lim_within015_pct} lie within
+$+0.15\,$dex, with a median ratio $\log_{10}(M_{\rm HI,obs}^{\rm FASHI}/M_{\rm HI,lim}^{\rm ALFALFA})$
+of \val{hiv_lim_ratio_med}\,dex (interquartile range [\val{hiv_lim_ratio_q25},
+\val{hiv_lim_ratio_q75}]\,dex). This directly confirms that our local annulus rms and fiducial
+$W_{50}=200\kms$ censoring threshold accurately tracks the true single-dish detection floor.
+
+The pre-specified Tobit sensitivity suite (Table~\ref{tab:hi}; zero convergence failures across
+all 18 models and 3\,999 host-bootstrap draws) establishes two robust results and one important
+physical caveat. First, varying the fiducial line width for undetected cores across
+$W_{50}\in\{150,300\}\kms$ shifts the \cgfour{}$-$\controlfour{} contrast by $\le0.02\,$dex
+(FASHI~DR2: \val{hiv_fas_w150_cg_pm} and \val{hiv_fas_w300_cg_pm}\,dex; ALFALFA: \val{hiv_alf_w150_cg_pm} and
+\val{hiv_alf_w300_cg_pm}\,dex), and excluding intra-quartet ambiguous
+detections likewise preserves the null contrast (\val{hiv_fas_unamb_cg_pm}
+in FASHI~DR2; \val{hiv_alf_unamb_cg_pm} in ALFALFA). Second, while the
+baseline compactness slope holds inside \controlfour{} alone (\val{hiv_alf_ctrl_rij_pm} in ALFALFA and \val{hiv_fas_ctrl_rij_pm}\,dex/dex
+in FASHI~DR2), adding host halo mass $\log_{10} M_{180}$ to the regression—while leaving the
+window \cgfour{}$-$\controlfour{} null intact (\val{hiv_fas_m180_cg_pm}
+in FASHI~DR2; \val{hiv_alf_m180_cg_pm} in ALFALFA)—attenuates the
+all-footprint $\log_{10}\Rij$ slope by roughly 40\% in both surveys (\val{hiv_alf_m180_rij_pm} in ALFALFA and \val{hiv_fas_m180_rij_pm}\,dex/dex
+in FASHI~DR2, both intervals now spanning zero). A substantial share of the compactness-driven
+\HI{} trend at fixed optical composition therefore reflects the tighter core geometries of more
+massive host haloes (Sect.~\ref{sec:selection}), rather than local quartet-scale stripping alone.
 
 \begin{figure*}[t]
 \centering
