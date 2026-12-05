@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-04",
+  "service": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+  "radius_arcsec": 3.0,
+  "n_targets": 3857,
+  "files": {
+    "meert2015_cone3.tsv": {
+      "source": "J/MNRAS/446/3943/catalog",
+      "columns": "ID,objID,_RA,_DE",
+      "rows": 2908,
+      "galaxies_matched": 2907,
+      "sha256": "d8f7364e171e958ce05af9e1e8a056711bfce1adacd50c5bb549d5abffef09b5"
+    },
+    "nair2010_cone3.tsv": {
+      "source": "J/ApJS/186/427/table2",
+      "columns": "SDSS,TT,g'mag,r'mag,zs,_RA,_DE",
+      "rows": 927,
+      "galaxies_matched": 927,
+      "sha256": "57f8c07830aecfcf28310f79de5419781a9f28457e39bb2203bfdada4c0c480c"
+    }
+  }
+}

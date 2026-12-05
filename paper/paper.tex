@@ -6,7 +6,9 @@
 % pipeline instead, so that the text and the code can never disagree.
 %
 % Build: python -m cg3 --paper-only   (or: latexmk -pdf paper.tex from paper/)
-% Registered work: R-2026-04 (parent census), R-2026-05 (pairs) and R-2026-06 (projection).
+% Registered work: R-2026-04 (parent census), R-2026-05 (pairs), R-2026-06 (projection),
+% R-2026-07 (E/S0 radius), R-2026-08/10 (HI cores, FASHI DR2), and R-2026-09 (structure vs isolation).
+% R-2026-11 is a retrospective, descriptive check on redshift completeness.
 
 \documentclass{aa}
 
@@ -19,10 +21,19 @@
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.17}
 \usepackage{xcolor}
+\definecolor{darkred}{rgb}{0.6,0,0}
+\definecolor{darkgreen}{rgb}{0,0.45,0}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
 
 \usepackage{cgvalues}     % \defval and \val
 \input{values/index}      % every value written by the pipeline
+
+
+\newcommand{\gam}[1]{\textcolor{darkred}{\bf Gary: #1}}
+\newcommand{\gm}[1]{\textcolor{darkred}{#1}}
+\newcommand{\referee}[1]{\textcolor{red}{\bf Referee: #1}}
+\newcommand{\MT}[1]{\textcolor{darkgreen}{\bf Matthieu: #1}}
+\newcommand{\mt}[1]{\textcolor{darkgreen}{#1}}
 
 % Sample names used throughout the series
 \newcommand{\cgfour}{CG4}
@@ -30,43 +41,62 @@
 \newcommand{\kpc}{\ensuremath{\,\mathrm{kpc}}}
 \newcommand{\kms}{\ensuremath{\,\mathrm{km\,s^{-1}}}}
 \newcommand{\Rij}{\ensuremath{\langle R_{ij}\rangle}}
+\newcommand{\HI}{H\,\textsc{i}}
 
 \begin{document}
 
 \title{How special can compact groups be?}
-\subtitle{Calibrating optical signatures of close encounters in SDSS group cores}
+\subtitle{Calibrated limits on close encounters, atomic gas, and isolation in SDSS group cores}
 
 % Author list and affiliations to be confirmed before submission.
-\author{M. Tricottet \and G. A. Mamon \and E. D{\'\i}az-Gim{\'e}nez}
-\authorrunning{M. Tricottet et al.}
-\titlerunning{Close encounters in SDSS group cores}
-\institute{Affiliations pending author confirmation.}
-\date{Working draft}
+   \author{Matthieu Tricottet\inst{1}\thanks{ORCID: \url{https://orcid.org/0009-0008-0062-4450}}
+           \and Gary A. Mamon\inst{2}\thanks{ORCID: \url{0000-0001-8956-5953}}
+           }
+
+
+   \institute{
+                80, rue d'Al\'esia, 75014 Paris, France\\
+                \email{matthieu.tricottet@gmail.com}
+                \and Institut d'Astrophysique de Paris (UMR 7095: CNRS \& Sorbonne Universit\'e), 98 bis boulevard Arago, 75014 Paris, France
+            }
+
+  \titlerunning{Close encounters and atomic gas in SDSS group cores}
+  \date{Received ...; accepted ...}
 
 \abstract
-  {A small projected separation can select either an interacting system or the core of a larger
-   group. Satellites in equally compact group cores provide a reference for measuring any excess
-   associated with the compact-group selection.}
-  {We ask whether satellites of compact quartets more often have close companions or show signs
-   of disturbance than satellites of ordinary cores of comparable size.}
-  {We construct one core per SDSS host from its brightest galaxy and its three nearest eligible
-   satellites. We then compare the four member identifiers against historical compact and control
-   quartets. We measure the mean Galaxy Zoo DESI disturbance score and calibrate its response
-   using spectroscopic close pairs.}
-  {Of \val{census_cores} cores, \val{census_window} have median projected separations of
-   94--219\kpc. Of these, \val{census_window_cg_cores} reproduce a compact quartet and
-   \val{census_window_control_cores} reproduce a control. The remaining \val{census_window_other_cores}
-   overlap historical quartets in only three members. The adjusted close-companion frequency is higher by \val{opt_frequency}
-   percentage points (95\% interval \val{opt_frequency_ci}), while the mean disturbance
-   score differs by \val{opt_score} points \val{opt_score_ci}. Against a common reference
-   without a projected companion, the score increases by \val{opt_slow} points
-   \val{opt_slow_ci} for pairs within $300\kms$ and by \val{opt_fast} points
-   \val{opt_fast_ci} for pairs at $300$--$1000\kms$.}
-  {The compact quartets show a higher measured incidence of close velocity-concordant
-   companions. Their mean disturbance scores are consistent with those of ordinary cores.
-   Only \val{visual_fast_pairs} faster pair has a comparable velocity-discordant control.
-   The calibration therefore leaves the excess fraction of satellites in a strongly
-   interacting state unresolved.}
+  {Small projected separations select either interacting systems or dense cores of larger
+   groups. Equally compact ordinary cores test whether compact-group selection isolates
+   enhanced interactions, gas stripping, or structural change.}
+  {We compare companion frequency and optical disturbance in satellites, and neutral-hydrogen
+   (\HI) content in whole quartets, over a common range of core sizes. We also test how the
+   choice of control sample affects the relation between isolation and satellite morphology.}
+  {We form one core per SDSS host from its brightest galaxy and three nearest satellites before
+   matching compact-group labels by four-member identity. In the common window
+   ($94\le\Rij\le219\kpc$), we pair Galaxy Zoo DESI disturbance scores with distinct
+   spectroscopic pairs in two velocity slices and matched velocity-discordant neighbours. Using
+   ALFALFA~$\alpha.100$ and FASHI~DR2 separately in heliocentric velocity, we fit left-censored
+   Tobit models with local flux limits and offset confusion tests, and test DR9 Tractor shapes
+   of quenched satellites against isolation at fixed radius and core size.}
+  {Of \val{census_cores} cores, \val{census_window} lie in the common window
+   (\val{census_window_cg_cores} \cgfour{}, \val{census_window_control_cores} \controlfour{},
+   \val{census_window_other_cores} partial). \cgfour{} satellites show an excess of slow pairs
+   ($r_p<30\kpc$, $|\Delta v|\le300\kms$) of \val{opt_frequency} points \val{opt_frequency_ci},
+   while disturbance differs by \val{opt_score} points \val{opt_score_ci}. Against isolated
+   references, disturbance rises by \val{opt_slow} points \val{opt_slow_ci} for slow pairs and
+   \val{opt_fast} points \val{opt_fast_ci} at $300$--$1000\kms$, with only
+   \val{visual_slow_pairs} slow and \val{visual_fast_pairs} faster projected controls. In \HI{},
+   tighter cores have lower gas content at fixed optical composition in both surveys. The
+   \cgfour{}$-$\controlfour{} mass residual is \val{hic_alf_tobit_cg_delta} dex
+   \val{hic_alf_tobit_cg_delta_ci} in ALFALFA and \val{hic_fas_tobit_cg_delta} dex
+   \val{hic_fas_tobit_cg_delta_ci} in FASHI. On the wider isolation domain, restoring the
+   full parent changes the isolated-minus-non-isolated satellite E fraction from
+   \val{iso_frozen_control} to \val{iso_frozen_parent} percentage points. Quenched
+   \cgfour{} satellites are rounder in the common window, but the contrast weakens when
+   older satellites are selected by spectral age, luminosity, and size.}
+  {Compact quartets have more spectroscopically identified close companions. The optical
+   calibration leaves their excess fraction of strongly interacting satellites unresolved.
+   Both radio surveys allow a modest additional gas deficit. Excluding cores that share a
+   compact-group member amplifies the apparent morphological dependence on isolation.}
 
 \keywords{galaxies: groups: general -- galaxies: interactions -- galaxies: evolution --
           galaxies: structure -- methods: statistical}
@@ -84,8 +114,14 @@
 \input{sections/conclusions}
 
 \begin{acknowledgements}
-  We thank the Galaxy Zoo volunteers and the teams responsible for the SDSS, the Legacy
-  Surveys, ALFALFA, and FASHI for making their catalogues available.
+  We thank the Galaxy Zoo volunteers and the teams responsible for the SDSS, DESI, LAMOST, the
+  Legacy Surveys, ALFALFA, and FASHI for making their catalogues publicly available. This
+  research has made use of the NASA/IPAC Extragalactic Database (NED), which is funded by the
+  National Aeronautics and Space Administration and operated by the California Institute of
+  Technology. This work made
+  use of data from the Five-hundred-meter Aperture Spherical radio Telescope (FAST), a Chinese
+  national mega-science facility operated by the National Astronomical Observatories of the
+  Chinese Academy of Sciences (NAOC).
   % Confirm the required survey and funding statements before submission.
 \end{acknowledgements}
 

@@ -1,40 +1,183 @@
-% Exploratory: the ellipticity anomaly of quenched satellites, and the morphology pilots.
-% Values: gemini_tour2_tests_decisifs (Tractor), codex_tour2 (activity classes),
-% claude_tour3_derniere_passe (gradient in Control4C), claude_tour4_callen_desi (estimate
-% conditional on selection), codex_pilote_morphologie (E/S0 contrasts).
-\section{An exploratory structural anomaly}
+\section{Exploratory structural diagnostics}
 \label{sec:structure}
 
-These exploratory fits use the historical quartets. The shape pilot crossed two ellipticity
-measurements (Tractor and SDSS) with four activity or morphology classifications, then
-examined sensitivity to contaminating light. Intervals are pointwise.
+All analyses in this section are explicitly \emph{exploratory}. They examine satellite
+projected ellipticities, S\'ersic indices, and E/S0/late morphological gradients to test
+whether compact-group satellites show structural differences beyond global early-type
+fractions, and to motivate hypotheses for the proposed Paper~IV tests.
 
-\subsection{Rounder quenched satellites}
+\subsection{Rounder quenched satellites in the common window}
+\label{sec:structure_window}
 
-Quenched satellites ($\log\mathrm{sSFR} < -11$) of \cgfour{} cores are rounder than those of
-\controlfour{} cores. With the Tractor ellipticities of the Legacy Surveys, which are deblended
-simultaneously with the neighbours, the difference is \val{inter_etr_ssfr_q}
-(\val{inter_etr_ssfr_q_ci}), and the interaction between the CG label and the activity class is
-\val{inter_etr_ssfr_int} (\val{inter_etr_ssfr_int_ci}). The signal persists for satellites with
-negligible contaminating flux from their neighbours (\val{blend_isolated}, \val{blend_isolated_ci}).
-It depends on the activity criterion, however: with $D_n4000 \ge 1.6$ the interaction is
-\val{inter_etr_dn4000_int} (\val{inter_etr_dn4000_int_ci}), and with the SDSS shapes
-\val{int_edev_old_diff} (\val{int_edev_old_diff_ci}). In a sensitivity calculation conditioning on a nominally significant result, the
-estimated amplitude (positive towards rounder quenched CG satellites) is
-\val{anomaly_cond_median} (\val{anomaly_cond_median_ci}).
+During the exploratory multi-wavelength pilot, crossing two ellipticity measures (Legacy
+Surveys DR9 Tractor and SDSS de~Vaucouleurs fits) with four activity or morphology definitions
+indicated that quenched satellites ($\log_{10}(\mathrm{sSFR}/\mathrm{yr}^{-1})<-11$) in
+\cgfour{} quartets are systematically rounder than those in \controlfour{} cores. Because
+Tractor fits all neighbouring sources simultaneously in the image, this difference is unlikely
+to arise solely from photometric blending.
 
-In ordinary cores (\controlfour{}, \val{shape_quenched_n} quenched satellites) the ellipticity does
-not depend on $\Rij$ (slope \val{shape_quenched_slope} per dex, \val{shape_quenched_slope_ci}), but
-the SDSS shape shows a radial trend with distance to the BGG (\val{shape_quenched_rbgg_slope},
-\val{shape_quenched_rbgg_slope_ci} per dex). These outcomes motivate a planned isolation
-comparison at fixed core size and satellite radius. The latter remains exploratory.
+We recomputed the exact-match common-window contrast ($94\le\Rij\le219\kpc$) using the full
+parent-first DR9 Tractor catalogue (Table~\ref{tab:structure}, Fig.~\ref{fig:structure}),
+adjusting for $\log\Rij$, $\log\max(R_{\rm BGG},1\kpc)$, $\log M_\star$, $\log N_{\rm elig}$,
+$\log M_{180}$, and $z$. Among quenched satellites (\val{striso_win_q_cg} in \cgfour{} and
+\val{striso_win_q_ctrl} in \controlfour{}), \cgfour{} satellites have lower Tractor
+ellipticity by \val{striso_win_q_cg_e} \val{striso_win_q_cg_e_ci} and higher effective
+S\'ersic index by \val{striso_win_q_cg_n} \val{striso_win_q_cg_n_ci}. Restricting to optically
+unblended satellites with negligible contaminating neighbour light ($\texttt{fracflux\_r}<0.05$)
+strengthens the ellipticity offset to \val{striso_win_q_clean_cg_e}
+\val{striso_win_q_clean_cg_e_ci}. Star-forming satellites (\val{striso_win_sf_cg} in \cgfour{}
+and \val{striso_win_sf_ctrl} in \controlfour{}) show no rounding
+(\val{striso_win_sf_cg_e} \val{striso_win_sf_cg_e_ci}), yielding a quenched-by-\cgfour{}
+interaction of \val{striso_win_int_e} \val{striso_win_int_e_ci} in ellipticity and
+\val{striso_win_int_n} \val{striso_win_int_n_ci} in S\'ersic index.
 
-\subsection{E and S0 satellites}
+Two caveats temper this exploratory finding. First, the interaction weakens substantially when
+re-evaluated under the spectroscopic definition transportable to DESI ($D_n4000\ge1.6$,
+$R_e\ge1.85\kpc$, $M_r\le-19.31$; \val{striso_desi_ref_n} satellites, with
+\val{striso_desi_ref_old_cg} old \cgfour{} and \val{striso_desi_ref_old_ctrl} old
+\controlfour{} satellites): the old-satellite contrast becomes \val{striso_desi_ref_old_cg_e}
+\val{striso_desi_ref_old_cg_e_ci} and the interaction drops to \val{striso_desi_ref_int_e}
+\val{striso_desi_ref_int_e_ci} (consistent with the pilot SDSS-shape check,
+\val{int_edev_old_diff} \val{int_edev_old_diff_ci}). Second, a winner's-curse sensitivity
+calculation conditioning on selecting a nominally significant contrast from multiple shape
+and activity definitions yields a shrunk amplitude of \val{anomaly_cond_median}
+\val{anomaly_cond_median_ci} (positive towards rounder quenched \cgfour{} satellites).
 
-With the \citet{DominguezSanchez2018} classification, the \cgfour{}~--~\controlfour{} contrast of S0
-fractions over \val{match_pairs} matched pairs is \val{match_c5_s0}~points
-(\val{match_c5_s0_ci}), and that of E fractions \val{match_c5_e}~points (\val{match_c5_e_ci}). In
-\controlfour{} cores alone (\val{gradient_satellites} satellites in \val{gradient_hosts} hosts),
-the S0 fraction is higher at $\Rij = 150\kpc$ than at $300\kpc$ by \val{gradient_base_s0}~points
-(\val{gradient_base_s0_ci}), but only by \val{gradient_nr_s0}~points (\val{gradient_nr_s0_ci})
-once richness and distance to the BGG are controlled for.
+\begin{table*}[t]
+\caption{Exploratory DR9 Tractor ellipticity ($e_{\rm Tractor}$) and S\'ersic ($n_s$)
+diagnostics across all \val{census_cores} frozen parent hosts (\val{striso_free_shape} free
+shapes among \val{striso_total_sats} satellites).}
+\label{tab:structure}
+\centering\small
+\begin{tabular}{@{}lrll@{}}
+\toprule
+Contrast (adjusted OLS) & $N_{\rm sat}$ & $\Delta e_{\rm Tractor}$ [95\% CI] & $\Delta n_s$ [95\% CI] \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Positive controls (all \val{census_cores} parent hosts)}} \\
+\quad Quenched $-$ SF & \val{striso_base_n} & \val{striso_posctrl_q_minus_sf_e} \val{striso_posctrl_q_minus_sf_e_ci} & \val{striso_posctrl_q_minus_sf_n} \val{striso_posctrl_q_minus_sf_n_ci} \\
+\quad Slope vs $\log R_{\rm BGG}$ (Q) & \val{striso_all_q_n} & \val{striso_all_q_rbgg_slope_e} \val{striso_all_q_rbgg_slope_e_ci} & \multicolumn{1}{c}{---} \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Isolation diagnostic ($\Rij\le450\kpc$, $N_{\rm elig}\ge5$, fixed $R_{\rm BGG}$ and $\Rij$)}} \\
+\quad Isolated $-$ non-iso.\ (Q) & \val{striso_iso_q_n} & \val{striso_iso_bin_q_e} \val{striso_iso_bin_q_e_ci} & \val{striso_iso_bin_q_n} \val{striso_iso_bin_q_n_ci} \\
+\quad Isolated $-$ non-iso.\ (Q, clean) & \val{striso_iso_q_clean_n} & \val{striso_iso_bin_q_clean_e} \val{striso_iso_bin_q_clean_e_ci} & \multicolumn{1}{c}{---} \\
+\quad Isolated $-$ non-iso.\ (SF) & \val{striso_iso_sf_n} & \val{striso_iso_bin_sf_e} \val{striso_iso_bin_sf_e_ci} & \val{striso_iso_bin_sf_n} \val{striso_iso_bin_sf_n_ci} \\
+\quad Ext.\ only $-$ Int.\ only (Q) & \val{striso_iso_q_n} & \val{striso_cell_01_vs_10_e} \val{striso_cell_01_vs_10_e_ci} & \val{striso_cell_01_vs_10_n} \val{striso_cell_01_vs_10_n_ci} \\
+\quad Cont.\ $\log(\theta_{\rm nn}/\theta_G)$ (all Q) & \val{striso_all_q_n} & \val{striso_all_q_cont_iso_e} \val{striso_all_q_cont_iso_e_ci} & \val{striso_all_q_cont_iso_n} \val{striso_all_q_cont_iso_n_ci} \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Exact-match common window ($94\le\Rij\le219\kpc$, \cgfour{} $-$ \controlfour{})}} \\
+\quad Quenched ($\log\mathrm{sSFR}<-11$) & \val{striso_win_q_cg}+\val{striso_win_q_ctrl} & \val{striso_win_q_cg_e} \val{striso_win_q_cg_e_ci} & \val{striso_win_q_cg_n} \val{striso_win_q_cg_n_ci} \\
+\quad Quenched ($\texttt{fracflux\_r}<0.05$) & \multicolumn{1}{c}{---} & \val{striso_win_q_clean_cg_e} \val{striso_win_q_clean_cg_e_ci} & \multicolumn{1}{c}{---} \\
+\quad Star-forming & \val{striso_win_sf_cg}+\val{striso_win_sf_ctrl} & \val{striso_win_sf_cg_e} \val{striso_win_sf_cg_e_ci} & \multicolumn{1}{c}{---} \\
+\quad Interaction Q$\times$\cgfour{} & \multicolumn{1}{c}{---} & \val{striso_win_int_e} \val{striso_win_int_e_ci} & \val{striso_win_int_n} \val{striso_win_int_n_ci} \\
+\quad DESI-transp.\ Old$\times$\cgfour{} & \val{striso_desi_ref_n} & \val{striso_desi_ref_int_e} \val{striso_desi_ref_int_e_ci} & \multicolumn{1}{c}{---} \\
+\bottomrule
+\end{tabular}
+\tablefoot{All models adjust for $\log\Rij$, $\log\max(R_{\rm BGG},1\kpc)$, $\log M_\star$,
+$\log N_{\rm elig}$, $\log M_{180}$, and $z$, with 95\% intervals from 3\,999 joint
+physical-host bootstrap draws (\val{striso_iso_bin_fail} singular draws). ``Clean'' requires
+$\texttt{fracflux\_r}<0.05$. DESI-transportable uses $D_n4000\ge1.6$, $R_e\ge1.85\kpc$, and
+$M_r\le-19.31$.}
+\end{table*}
+
+\subsection{Does core isolation explain satellite rounding?}
+\label{sec:structure_isolation}
+
+In ordinary \controlfour{} cores (\val{shape_quenched_n} quenched satellites in the pilot),
+SDSS ellipticity showed no dependence on $\Rij$ (\val{shape_quenched_slope} per dex,
+\val{shape_quenched_slope_ci}), but a clear inward rounding gradient with distance to the BGG
+(\val{shape_quenched_rbgg_slope} \val{shape_quenched_rbgg_slope_ci} per dex). To test whether
+core isolation itself drives rounder quenched satellites at fixed $R_{\rm BGG}$ and $\Rij$, we
+executed a single pre-registered exploratory diagnostic on all \val{striso_free_shape}
+free-shape DR9 Tractor satellites across the \val{census_cores} frozen parent hosts.
+
+Both internal positive controls pass cleanly across the full parent sample
+(Table~\ref{tab:structure}): quenched satellites are rounder
+(\val{striso_posctrl_q_minus_sf_e} \val{striso_posctrl_q_minus_sf_e_ci}) and much more
+concentrated ($n_s$ higher by \val{striso_posctrl_q_minus_sf_n}
+\val{striso_posctrl_q_minus_sf_n_ci}) than star-forming satellites at fixed mass and group
+properties, and quenched satellites become rounder closer to the BGG
+(\val{striso_all_q_rbgg_slope_e} \val{striso_all_q_rbgg_slope_e_ci} per dex of $R_{\rm BGG}$).
+
+At fixed $R_{\rm BGG}$ and $\Rij$, the estimated association of core isolation with
+quenched-satellite shape is small and consistent with zero (Fig.~\ref{fig:structure}). Across the
+\val{striso_iso_q_n} quenched satellites in \val{striso_iso_q_hosts} hosts of the isolation
+domain ($\Rij\le450\kpc$, $N_{\rm elig}\ge5$), isolated cores (``None'') differ from
+non-isolated cores by \val{striso_iso_bin_q_e} \val{striso_iso_bin_q_e_ci} in $e_{\rm Tractor}$
+(\val{striso_iso_bin_q_clean_e} \val{striso_iso_bin_q_clean_e_ci} for optically unblended
+satellites) and by \val{striso_iso_bin_q_n} \val{striso_iso_bin_q_n_ci} in S\'ersic index.
+None of the four isolation cells departs from the internal-only baseline (``00'':
+\val{striso_cell_00_vs_10_e} \val{striso_cell_00_vs_10_e_ci}; ``01'' external-only:
+\val{striso_cell_01_vs_10_e} \val{striso_cell_01_vs_10_e_ci}; ``11'' both:
+\val{striso_cell_11_vs_10_e} \val{striso_cell_11_vs_10_e_ci}), nor does the continuous
+isolation measure across all \val{striso_all_q_n} quenched parent satellites. We bound
+$\theta_{\rm nn}/\theta_G$ between 0.1 and 10 and assign the upper limit to cores with
+no recorded ratio. Per dex in this ratio, the ellipticity slope is
+\val{striso_all_q_cont_iso_e} \val{striso_all_q_cont_iso_e_ci} and the S\'ersic-index
+slope is \val{striso_all_q_cont_iso_n} \val{striso_all_q_cont_iso_n_ci}.
+These estimates provide little evidence that projected core isolation accounts for the
+rounder quenched satellites in the SDSS \cgfour{} sample.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=.70\columnwidth,height=6.2cm,axis x line*=bottom,axis y line*=left,
+  xmin=-0.16,xmax=0.14,ymin=-0.7,ymax=7.1,
+  xtick={-0.15,-0.10,-0.05,0,0.05,0.10},
+  xticklabels={$-0.15$,$-0.10$,$-0.05$,$0$,$0.05$,$0.10$},
+  ytick={0,1,2,3,4,5,6},
+  yticklabels={DESI-transp.\ Old,Star-forming,Quenched,Iso.\ vs non-iso.\ (SF),Both vs Int.\ only (Q),Ext.\ vs Int.\ only (Q),Iso.\ vs non-iso.\ (Q)},
+  xlabel={Adjusted $\Delta e_{\rm Tractor}$},
+  tick label style={font=\scriptsize},label style={font=\small}]
+\draw[densely dashed,gray] (axis cs:0,-0.7)--(axis cs:0,7.1);
+\draw[gray!45] (axis cs:-0.16,2.60)--(axis cs:0.14,2.60);
+\node[anchor=north east,font=\scriptsize\itshape,color=black!75,fill=white,inner sep=1pt] at (axis cs:0.135,7.02) {Isolation domain};
+\node[anchor=north east,font=\scriptsize\itshape,color=black!75,fill=white,inner sep=1pt] at (axis cs:0.135,2.54) {Window (\cgfour{}$-$\controlfour{})};
+\addplot+[only marks,mark=*,mark size=1.9pt,color=blue!65!black,
+  error bars/.cd,x dir=both,x explicit]
+  table[x=est,y=row,x error minus=minus,x error plus=plus,
+        restrict expr to domain={\coordindex}{0:3}] {figures/structure_isolation.dat};
+\addplot+[only marks,mark=square*,mark size=2.0pt,color=orange!80!black,
+  error bars/.cd,x dir=both,x explicit]
+  table[x=est,y=row,x error minus=minus,x error plus=plus,
+        restrict expr to domain={\coordindex}{4:6}] {figures/structure_isolation.dat};
+\end{axis}
+\end{tikzpicture}
+\caption{Exploratory DR9 Tractor ellipticity contrasts ($\Delta e_{\rm Tractor}$, negative
+values denote rounder satellites), adjusted for $\log\Rij$, $\log R_{\rm BGG}$, $\log M_\star$,
+$\log N_{\rm elig}$, $\log M_{180}$, and $z$, with 95\% host-bootstrap intervals. Top block
+(blue circles): core-isolation contrasts across the frozen parent isolation domain
+($\Rij\le450\kpc$, $N_{\rm elig}\ge5$). Bottom block (orange squares): exact-match
+\cgfour{}~$-$~\controlfour{} contrasts in the common window ($94$--$219\kpc$) for quenched
+($\log\mathrm{sSFR}<-11$), star-forming, and DESI-transportable old ($D_n4000\ge1.6$,
+$R_e\ge1.85\kpc$, $M_r\le-19.31$) satellites.}
+\label{fig:structure}
+\end{figure}
+
+\subsection{E and S0 satellites versus BGG-centric radius}
+\label{sec:structure_es0}
+
+Because Galaxy Zoo~1 combines ellipticals and lenticulars into its smooth E class, we also
+examined the deep-learning E/S0/late classification of \citet{DominguezSanchez2018}
+(supplemented by positional cross-matches to \citealt{Meert+15} and \citealt{Nair&Abraham10}).
+In the exploratory compactness-matched pilot over \val{match_pairs} \cgfour{}--\controlfour{}
+pairs, the S0 contrast is \val{match_c5_s0} percentage points \val{match_c5_s0_ci} and the E
+contrast \val{match_c5_e} points \val{match_c5_e_ci}. Within \controlfour{} alone
+(\val{gradient_satellites} satellites in \val{gradient_hosts} hosts), the S0 excess at
+$\Rij=150\kpc$ relative to $300\kpc$ (\val{gradient_base_s0} points \val{gradient_base_s0_ci})
+falls to \val{gradient_nr_s0} points \val{gradient_nr_s0_ci} once host richness and distance
+to the BGG are controlled for.
+
+The exploratory radial reanalysis across all four Paper~II samples finds that S0 fractions
+increase towards the BGG at fixed stellar mass in the large ordinary-group controls
+(\val{smr_grad_c4c_adj_s0} points \val{smr_grad_c4c_adj_s0_ci} per halving of $R_{\rm BGG}$ in
+\controlfour{}, and \val{smr_grad_c4b_adj_s0} points \val{smr_grad_c4b_adj_s0_ci} in
+Control4B), whereas in \cgfour{} the inward early-type rise is carried by E galaxies
+(\val{smr_grad_cg_adj_e} points \val{smr_grad_cg_adj_e_ci}) rather than S0s
+(\val{smr_grad_cg_adj_s0} points \val{smr_grad_cg_adj_s0_ci}). At fixed radius, stellar mass,
+and redshift over the shared radial range, \cgfour{} shows no detectable S0 excess over
+\controlfour{} (\val{smr_diff_c4c_s0} points \val{smr_diff_c4c_s0_ci}), although the 80\%
+power minimum detectable effect is \val{smr_diff_c4c_mde_s0} points; against Control4B and
+RG4, the early-type excess is driven primarily by S0s (\val{smr_diff_c4b_s0}
+\val{smr_diff_c4b_s0_ci} and \val{smr_diff_rg_s0} \val{smr_diff_rg_s0_ci} points,
+respectively). Separating E and S0 contributions at fixed core compactness therefore remains
+limited by SDSS sample size.

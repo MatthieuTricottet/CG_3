@@ -1,34 +1,76 @@
 \section{Introduction}
 \label{sec:intro}
 
-A compact group selected on the sky contains several galaxies of comparable brightness within
-a small projected area \citep{Hickson82}. Tidal features and stripped gas in individual
-systems demonstrate that close encounters occur there. Resolved H\,\textsc{i} maps, for example,
-reveal gas outside the stellar discs even when a group retains a substantial fraction of its
-expected atomic gas \citep{VerdesMontenegro+01}. The frequency of such encounters is harder
-to infer. A projected quartet can lie inside a richer halo, and galaxies at different depths
-can satisfy the compactness and velocity criteria of a group finder
-\citep{McConnachie+09,DiazGimenez+20,Zandivarez+24}.
+Compact groups (CGs) selected on the sky consist of several galaxies of comparable brightness
+concentrated within a small projected area and surrounded by an apparent isolation ring
+\citep{Hickson82,Hickson+92}. Because their apparent densities rival those of cluster cores
+while their velocity dispersions are modest, compact groups have long been regarded as prime
+sites for frequent tidal encounters, rapid gas stripping, and accelerated morphological
+transformation \citep{Mamon92,MendesDeOliveira&Hickson94}. Resolved \HI{} observations of
+individual Hickson compact groups reveal tidal plumes and intra-group neutral gas even in
+systems that retain much of their expected atomic hydrogen, motivating an evolutionary sequence
+of progressive \HI{} deficiency \citep{VerdesMontenegro+01}.
 
-Paper~I \citep{Tricottet+25} located most SDSS compact quartets within ordinary groups.
-Paper~II compared their satellites with those in cores defined by the brightest group galaxy
-(BGG) and its three nearest eligible companions. The excess of satellites in the Galaxy Zoo
-early-type class decreased substantially when the two sets of quartets were compared over
-their shared range of projected separation. This raises a separate question. At comparable
-core size, would a recent close encounter leave a signature large enough to distinguish
-satellites selected as compact-group members?
+Inferring how often such strong encounters occur across a spectroscopic compact-group catalogue
+is nevertheless difficult. Projected selection combines genuinely dense, bound quartets with
+chance alignments along the line of sight and dense cores embedded inside richer host haloes
+\citep{Mamon86,McConnachie+09,DiazGimenez&Mamon10,DiazGimenez+20,Zheng&Shen21,Taverna+23,Zandivarez+24}.
+In Paper~I \citep{Tricottet+25}, we located most low-redshift SDSS compact quartets (\cgfour)
+within ordinary groups of the \citet{Lim+17} catalogue and showed that, once the direct
+consequences of the selection criteria are accounted for, their group-scale properties closely
+resemble those of ordinary groups and their central cores. In Paper~II (Tricottet \& Mamon,
+submitted), we compared \cgfour{} galaxies against three ordinary-group controls, including
+projected cores formed by the brightest group galaxy (BGG) and its three nearest eligible
+satellites (\controlfour). Although \cgfour{} satellites are significantly more often
+early-type than ordinary-group satellites overall, restricting both samples to their common
+interval of median projected pair separation ($94\le\Rij\le219\kpc$) removes roughly 70\% of
+the excess against \controlfour{}, leaving an uncertain residual consistent with both zero and
+a modest positive offset.
 
-We use two observables with different selection effects. Spectroscopic pairs measure the
-frequency of projected neighbours with concordant velocities. A disturbance score measures
-what an observer can discern in the image. A physical encounter can change both quantities,
-but a superposed neighbour can also affect the image alone. We therefore measure the score
-response of close pairs in the same imaging data as the compact-group comparison.
-Single-dish H\,\textsc{i} catalogues provide a complementary test at the scale of the quartet,
-where one beam can include emission from several galaxies.
+This result sharpens the question addressed in the present work: \emph{how special can compact
+groups be} once they are compared with equally compact ordinary group cores? Specifically, even
+when static early-type fractions are largely shared at fixed $\Rij$, could compact-group
+selection still isolate a phase with a markedly higher rate of ongoing strong encounters,
+visible tidal disturbance, or neutral-gas depletion? Answering this question requires more than
+computing another contrast on the same small SDSS sample. Any null or weak contrast is
+interpretable only if the observable is demonstrated to respond to real close encounters in the
+same data (a \emph{positive control}), and if the comparison avoids selection bias induced by
+conditioning the parent catalogue on the compact-group label itself.
 
-Section~\ref{sec:data} gives the registered census of SDSS cores and the measurements
-available for their satellites. Section~\ref{sec:optical} gives the optical estimates from a registered
-reanalysis motivated by the pilots. The radio estimates in Sect.~\ref{sec:hi} are exploratory. Section~\ref{sec:isolation}
-examines which neighbours disqualify a core from isolation. Sections~\ref{sec:structure}
-and~\ref{sec:selection} discuss satellite structure and projection, and
-Sect.~\ref{sec:outlook} describes the proposed independent test.
+To enforce that discipline, we adopt four methodological rules throughout this study. First,
+we reconstruct a \emph{parent-first} catalogue of one core per eligible SDSS host before
+joining historical compact-group labels by exact four-member identity. Second, we pair every
+null or weak contrast with an internal positive control measured on the same imaging,
+spectroscopic, or radio data. Third, we separate pre-registered reanalyses from exploratory
+diagnostics and state explicitly which analyses motivated subsequent hypotheses. Fourth, we
+reserve tests in the independent higher-redshift DESI Bright Galaxy Survey shell
+($0.0452 < z_{\rm BGG} \le 0.0969$, \citealt{Callen+26}) for a time-stamped
+pre-registration for Paper~IV. Section~\ref{sec:outlook} describes the overlap of the
+SDSS completeness check with that shell.
+
+We combine two optical observables with distinct selection effects. Distinct spectroscopic
+close pairs quantify the incidence of nearby velocity-concordant companions, while the Galaxy
+Zoo DESI disturbance score \citep{Walmsley+23} quantifies tidal asymmetry or merger signatures
+visible in Legacy Surveys imaging \citep{Dey+19}. Because a chance optical superposition can
+elevate an image-based score without a physical encounter, we calibrate the score response both
+across two relative-velocity regimes and against appearance-matched velocity-discordant
+neighbours. As a complementary probe on the scale of the quartet, we analyse the complete
+ALFALFA~$\alpha.100$ \citep{Haynes+18} and FASHI~DR2 \citep{Zhang+26} single-dish \HI{}
+catalogues strictly separately in heliocentric velocity, incorporating local flux upper limits,
+left-censored regression, and geometry-preserving offset confusion tests. Finally, we audit
+what the projected isolation criterion selects and execute a single pre-registered exploratory
+diagnostic of quenched-satellite ellipticity and S\'ersic index versus isolation across all
+frozen parent hosts.
+
+The paper is organised as follows. Section~\ref{sec:data} presents the parent-first SDSS
+census, measurement availability, and statistical conventions. Section~\ref{sec:optical}
+presents the registered optical close-pair, disturbance-score, and matched visual-control
+analyses, together with complementary mid-infrared and spectral diagnostics.
+Section~\ref{sec:hi} presents the registered \HI{} analysis across ALFALFA and FASHI~DR2.
+Section~\ref{sec:isolation} revisits the isolation paradox of Appendix~C of Paper~II
+in the full parent and identifies the neighbours responsible for failing the isolation
+cut. Section~\ref{sec:structure} reports the exploratory structural
+diagnostics (Tractor shapes versus isolation and E/S0 radial gradients).
+Section~\ref{sec:selection} summarises toy-model tests of projection, orientation, and
+concentration scatter. Section~\ref{sec:outlook} outlines the blinded sequential replication
+designed for DESI, and Sect.~\ref{sec:conclusions} summarises our conclusions.

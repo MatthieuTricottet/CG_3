@@ -1,0 +1,8 @@
+row group label est minus plus
+6 iso Isolated_vs_noniso_Q -0.01268 0.03618 0.03474
+5 iso ExtOnly_vs_IntOnly_Q -0.00302 0.04344 0.04403
+4 iso Both_vs_IntOnly_Q -0.02429 0.02964 0.02908
+3 iso Isolated_vs_noniso_SF 0.00868 0.05785 0.05328
+2 win CG4_vs_Ctrl_Q -0.06056 0.04623 0.04504
+1 win CG4_vs_Ctrl_SF 0.02934 0.08275 0.07887
+0 win CG4_vs_Ctrl_DESI_old -0.03930 0.05213 0.05243

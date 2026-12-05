@@ -48,6 +48,20 @@ holds the frozen morphological labels used by the parent-first analyses, and
   `galSpecIndx`, MaNGA DRPall, and Legacy Surveys DR9 Tractor shapes.
   `gal_coord_key.tsv` and `quartet_coord_key.tsv` are the coordinate lists sent
   to the services.
+* `morphology_match/`: 3″ VizieR (CfA mirror) cones around the 3 857 distinct
+  galaxies of the four frozen Paper II samples, downloaded on 4 December 2026
+  by `analyses/fetch_morphology_matches.py` for R-2026-07: Meert et al. (2015,
+  J/MNRAS/446/3943/catalog, the parent sample of DS18, with its DR7 objID) and
+  Nair & Abraham (2010, J/ApJS/186/427/table2, visual T-types). `sources.json`
+  records the request and the SHA-256 of each extract.
+* `redshift_completion/`: cones of radius min(3θ_G, 60′) around the 764 frozen
+  parent cores, downloaded on 4 and 5 December 2026 for R-2026-11 and assembled
+  by `analyses/fetch_redshift_completion.py`. SDSS DR17 galaxies with r < 17.77
+  (Petrosian r and r50, SpecObj redshift); Legacy Surveys DR9 positions and
+  r-band quality flags only, without Tractor shapes or fluxes (rule 5); DESI DR1
+  positions and redshifts at z < 0.05; LAMOST DR5 galaxy spectra; NED redshifts
+  of the galaxies absent from Lim that none of these surveys measured.
+  `sources.json` records the queries and the SHA-256 of each file.
 
 Re-fetching (`python -m cg3 --include-data`) may give slightly different
 extracts if a service has changed; the committed files are the ones used for
@@ -140,3 +154,26 @@ galaxies were not used. [DR8 field definitions](https://www.legacysurvey.org/dr8
 IDs, Lim host IDs, the four matching measurements and the scores. Components
 for uncertainty resampling link pairs that share any of those hosts. The
 article figure plots each matched score difference directly.
+
+### Registered H I and structural isolation inputs (R-2026-08, R-2026-09, and R-2026-10)
+
+`external/hi_catalogs/` stores the full public ALFALFA $\alpha.100$ table
+(`alfalfa_a100.csv`, 31,502 sources, Haynes et al. 2018) and the earlier FASHI
+DR1 Table 2 snapshot (`fashi_dr1.csv`, 41,741 sources, Zhang et al. 2024),
+together with their download URLs and SHA-256 hashes in `sources.json`
+(`gemini_fetch_hi_catalogs`). Following amendment R-2026-10, `gemini_hi_cores`
+uses ALFALFA $\alpha.100$ together with the full **FASHI DR2** Table 2 stored
+in `FASHI DR2/Table2_FASHI_DR2_Extragalactic_Hi_Source_Catalog.csv` (156,411
+sources, Zhang et al. 2026) strictly separately, evaluating footprint
+membership, annulus local rms, heliocentric galaxy-anchored associations,
+offset-position beam confusion, and left-censored Tobit models, and writing
+`output/hi/parent_cores_hi.csv` and the figure tables in `paper/figures/`.
+
+`external/structure_control/` stores Legacy Surveys DR9 Tractor shapes
+(`ls_dr9_tractor_parent.csv`, 2,290/2,292 matched SDSS parent satellites at
+$z \le 0.0452$; `sources.json` records the TAP query and SHA-256 hash),
+produced by `gemini_fetch_tractor_parent`. `gemini_structure_isolation`
+(R-2026-09) evaluates the exploratory ellipticity and Sérsic isolation
+diagnostic across all 764 frozen parent cores and writes
+`output/structure/satellites_structure.csv` and
+`paper/figures/structure_isolation.dat`.

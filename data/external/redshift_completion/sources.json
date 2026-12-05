@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-05",
+  "cones": "min(3 theta_G, 60 arcmin) around the frozen core centre",
+  "files": {
+    "sdss_dr17_cones.csv": {
+      "service": "https://skyserver.sdss.org/dr17/SkyServerWS/SearchTools/SqlSearch",
+      "query": "SELECT c.gid, p.objid, p.ra, p.dec, p.petroMag_r - p.extinction_r AS r0, p.petroR50_r AS r50, s.z AS zsdss, s.zWarning AS zwarn_sdss, s.class AS cls_sdss, s.survey AS survey_sdss FROM (VALUES {values}) AS c(gid, ra, dec, rad) CROSS APPLY dbo.fGetNearbyObjEq(c.ra, c.dec, c.rad) n JOIN PhotoPrimary p ON p.objid = n.objid LEFT JOIN SpecObj s ON s.bestObjID = p.objid WHERE p.type = 3 AND p.petroMag_r - p.extinction_r < 17.77",
+      "rows": 59224,
+      "sha256": "4f744c45c4085fadbc95c30a28a742c03c17a40d71c1670ad8e334a1e1446556"
+    },
+    "ls_dr9_quality.csv": {
+      "service": "https://datalab.noirlab.edu/tap/sync",
+      "query": "SELECT {gid} AS gid, ls_id, ra, dec, fracflux_r, fracmasked_r, fracin_r, nobs_r FROM ls_dr9.tractor WHERE brick_primary = 1 AND dered_mag_r < 18.2 AND type <> 'PSF' AND type <> 'DUP' AND 't' = q3c_radial_query(ra, dec, {ra:.7f}, {dec:.7f}, {rad:.6f})",
+      "rows": 78442,
+      "sha256": "2a2d4df5d475384047b68bbb852185222067a3c5d7026dde03072b0a9935ced5"
+    },
+    "desi_dr1_redshifts.csv": {
+      "service": "https://datalab.noirlab.edu/tap/sync",
+      "query": "SELECT {gid} AS gid, targetid, mean_fiber_ra AS ra, mean_fiber_dec AS dec, z, zwarn, deltachi2, coadd_fiberstatus, survey, program FROM desi_dr1.zpix WHERE zcat_primary = 't' AND spectype = 'GALAXY' AND z > 0.003 AND z < 0.05 AND 't' = q3c_radial_query(mean_fiber_ra, mean_fiber_dec, {ra:.7f}, {dec:.7f}, {rad:.6f})",
+      "rows": 15502,
+      "sha256": "cb894b59e67a8b6c465babf52424e8901ceb32eb2fc3efab016812daf537beef"
+    },
+    "lamost_dr5_redshifts.csv": {
+      "service": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+      "query": "{\"-source\": \"V/164/dr5\", \"-out\": \"RAJ2000,DEJ2000,Class,z,e_z,snrr,ObsID\", \"Class\": \"GALAXY\", \"-out.max\": \"unlimited\", \"-sort\": \"_r\"}",
+      "rows": 6056,
+      "sha256": "27f0788c2f6fb442f139332bdf234b8606206ca16636f40dc492e6dd88ef83ee"
+    },
+    "ned_redshifts.csv": {
+      "service": "https://ned.ipac.caltech.edu/tap/sync",
+      "query": "SELECT prefname, ra, dec, z, zflag, zunc, z_bibcode, prefphytype FROM NEDTAP.objdir WHERE {cond} [CIRCLE radius 3.0 arcsec, 25 per query]",
+      "rows": 1016,
+      "sha256": "2f61b60077d422d5823cbe45719d0f8f6edab4cdc2458f2d3d3b0659a518d8e2"
+    }
+  }
+}

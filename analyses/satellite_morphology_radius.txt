@@ -1,0 +1,188 @@
+=== DS18 identification (distinct galaxies of the four samples)
+Distinct galaxies: 3857; through the DR7 bridge: 2900
+Meert+15 entries within 3": 2907 galaxies (1 with two entries); bridge and position agree for 2900/2900 galaxies identified both ways
+Separation of these confirmed matches (arcsec, 50/90/99/100 %): [0.75 1.45 1.72 1.84]
+Rescued by position at <= 1.5": 6; between 1.5 and 3" (counted, not used): 1
+Galaxies with DS18: 2906 / 3857
+Control4C BGG = most luminous Lim member of the host for 684/703 quartets
+
+Mass bins (pooled tertiles of 2936 distinct satellites): log M* < 10.09 | 10.09–10.56 | ≥ 10.56
+
+=== Coverage of satellites (rows; a galaxy may belong to several samples)
+      sample  quartets  satellites  mass ok  DS18  (rescued)  N10 only  DS18 per mass bin (%)
+         CG4        62         186      177   175          0         1  [100.0, 99.0, 97.0]
+   Control4C       703        2109     1994  1864          5        36  [96.0, 97.0, 83.0]
+   Control4B       698        2094     1991  1743          5        92  [96.0, 97.0, 76.0]
+         RG4        56         168      166   164          1         1  [99.0, 100.0, 97.0]
+
+Nair & Abraham class (rows) versus DS18 class (columns), 503 distinct satellites:
+cls    E  S0  late
+n10               
+E     63  12     0
+S0    42  86    31
+late   2  40   227
+
+=== Pooled class fractions (satellites with DS18 and valid mass)
+         CG4: n =  175  late  42.3 %  S0  38.9 %  E  18.9 %   median R =   122 kpc, median log M* = 10.17
+   Control4C: n = 1864  late  55.6 %  S0  32.8 %  E  11.6 %   median R =   231 kpc, median log M* = 10.18
+   Control4B: n = 1743  late  57.3 %  S0  28.1 %  E  14.6 %   median R =   378 kpc, median log M* = 10.41
+         RG4: n =  164  late  68.3 %  S0  27.4 %  E   4.3 %   median R =   336 kpc, median log M* = 10.07
+
+=== (a) Mass segregation: Spearman rho(log M*, log R) [host bootstrap 95 %]
+         CG4: rho = -0.120 [-0.259, +0.020]  median log M* per ring: 10.24 10.21 10.12 10.31   -  
+   Control4C: rho = -0.026 [-0.071, +0.016]  median log M* per ring: 10.19 10.24 10.20 10.17 10.16
+   Control4B: rho = +0.142 [+0.096, +0.187]  median log M* per ring: 10.40 10.45 10.44 10.44 10.58
+         RG4: rho = +0.078 [-0.059, +0.207]  median log M* per ring: 10.06 10.07 9.99 10.09 10.09
+
+=== (b) Class fractions per ring and mass bin (%, host bootstrap 95 %)
+         CG4 all masses 0-75: n= 45 L  24 S0  44 E  31 | 75-150: n= 64 L  47 S0  31 E  22 | 150-300: n= 65 L  51 S0  42 E   8 | 300-600: n=  1 L   0 S0 100 E   0 | >600: n=  0 L  - S0  - E  -
+         CG4 low        0-75: n= 15 L  47 S0  40 E  13 | 75-150: n= 21 L  81 S0  19 E   0 | 150-300: n= 31 L  77 S0  23 E   0 | 300-600: n=  0 L  - S0  - E  - | >600: n=  0 L  - S0  - E  -
+         CG4 mid        0-75: n= 18 L  17 S0  44 E  39 | 75-150: n= 28 L  32 S0  39 E  29 | 150-300: n= 23 L  22 S0  65 E  13 | 300-600: n=  1 L   0 S0 100 E   0 | >600: n=  0 L  - S0  - E  -
+         CG4 high       0-75: n= 12 L   8 S0  50 E  42 | 75-150: n= 15 L  27 S0  33 E  40 | 150-300: n= 11 L  36 S0  45 E  18 | 300-600: n=  0 L  - S0  - E  - | >600: n=  0 L  - S0  - E  -
+   Control4C all masses 0-75: n=241 L  34 S0  41 E  25 | 75-150: n=362 L  49 S0  40 E  10 | 150-300: n=544 L  56 S0  31 E  12 | 300-600: n=535 L  63 S0  30 E   7 | >600: n=182 L  71 S0  21 E   7
+   Control4C low        0-75: n=101 L  42 S0  46 E  13 | 75-150: n=140 L  62 S0  36 E   1 | 150-300: n=232 L  72 S0  25 E   3 | 300-600: n=241 L  74 S0  24 E   1 | >600: n= 81 L  81 S0  17 E   1
+   Control4C mid        0-75: n= 93 L  26 S0  46 E  28 | 75-150: n=141 L  41 S0  50 E   9 | 150-300: n=191 L  45 S0  45 E  11 | 300-600: n=188 L  58 S0  32 E  10 | >600: n= 62 L  71 S0  23 E   6
+   Control4C high       0-75: n= 47 L  34 S0  19 E  47 | 75-150: n= 81 L  42 S0  28 E  30 | 150-300: n=121 L  46 S0  21 E  32 | 300-600: n=106 L  48 S0  37 E  15 | >600: n= 39 L  51 S0  28 E  21
+   Control4B all masses 0-75: n=127 L  38 S0  37 E  25 | 75-150: n=184 L  54 S0  32 E  14 | 150-300: n=387 L  55 S0  28 E  17 | 300-600: n=602 L  61 S0  28 E  11 | >600: n=443 L  61 S0  24 E  15
+   Control4B low        0-75: n= 39 L  51 S0  38 E  10 | 75-150: n= 52 L  73 S0  23 E   4 | 150-300: n=120 L  72 S0  24 E   3 | 300-600: n=163 L  80 S0  20 E   1 | >600: n= 95 L  84 S0  15 E   1
+   Control4B mid        0-75: n= 49 L  33 S0  49 E  18 | 75-150: n= 68 L  51 S0  41 E   7 | 150-300: n=127 L  47 S0  40 E  13 | 300-600: n=219 L  62 S0  27 E  11 | >600: n=150 L  71 S0  21 E   7
+   Control4B high       0-75: n= 39 L  31 S0  21 E  49 | 75-150: n= 64 L  42 S0  30 E  28 | 150-300: n=140 L  48 S0  21 E  31 | 300-600: n=220 L  46 S0  35 E  19 | >600: n=198 L  42 S0  30 E  28
+         RG4 all masses 0-75: n= 15 L  60 S0  33 E   7 | 75-150: n= 28 L  64 S0  29 E   7 | 150-300: n= 32 L  69 S0  28 E   3 | 300-600: n= 62 L  69 S0  26 E   5 | >600: n= 27 L  74 S0  26 E   0
+         RG4 low        0-75: n=  8 L  75 S0  25 E   0 | 75-150: n= 15 L  73 S0  27 E   0 | 150-300: n= 20 L  85 S0  15 E   0 | 300-600: n= 32 L  75 S0  25 E   0 | >600: n= 14 L  71 S0  29 E   0
+         RG4 mid        0-75: n=  6 L  50 S0  50 E   0 | 75-150: n=  8 L  50 S0  50 E   0 | 150-300: n=  7 L  57 S0  43 E   0 | 300-600: n= 19 L  74 S0  16 E  11 | >600: n=  5 L 100 S0   0 E   0
+         RG4 high       0-75: n=  1 L   0 S0   0 E 100 | 75-150: n=  5 L  60 S0   0 E  40 | 150-300: n=  5 L  20 S0  60 E  20 | 300-600: n= 11 L  45 S0  45 E   9 | >600: n=  8 L  62 S0  38 E   0
+
+--- (c) Change of fraction when R is halved, points [95 % CI] — primary (DS18, PS0 > 0.5, R to the quartet BGG)
+      sample  model           n  hosts   late                  S0                    E
+         CG4  raw              175    60    -12.4 [ -18.5,   -6.4]    -0.9 [  -7.0,   +5.2]   +13.3 [  +7.2,  +19.4]
+         CG4  mass-adjusted    175    60     -9.5 [ -15.3,   -3.8]    -1.4 [  -7.2,   +4.4]   +10.9 [  +4.8,  +17.1]
+         CG4  mass bin 0        67    45    -14.6 [ -24.6,   -4.6]    +5.8 [  -3.0,  +14.5]    +8.8 [  +4.7,  +12.9]
+         CG4  mass bin 1        70    51     -3.6 [ -12.8,   +5.5]   -16.0 [ -27.6,   -4.4]   +19.6 [  +7.9,  +31.4]
+         CG4  mass bin 2        38    32    -11.9 [ -22.7,   -1.1]    +0.0 [ -10.8,  +10.8]   +11.9 [  +1.1,  +22.7]
+   Control4C  raw             1864   696     -8.6 [ -10.3,   -6.8]    +3.7 [  +2.0,   +5.4]    +4.8 [  +3.3,   +6.3]
+   Control4C  mass-adjusted   1864   696     -8.3 [ -10.0,   -6.6]    +3.6 [  +1.9,   +5.3]    +4.7 [  +3.2,   +6.2]
+   Control4C  mass bin 0       795   513     -9.7 [ -12.3,   -7.0]    +6.2 [  +3.5,   +8.8]    +3.5 [  +1.9,   +5.1]
+   Control4C  mass bin 1       675   474     -9.9 [ -12.5,   -7.2]    +4.8 [  +1.9,   +7.7]    +5.1 [  +2.3,   +7.8]
+   Control4C  mass bin 2       394   314     -3.6 [  -7.2,   +0.0]    -3.1 [  -6.3,   +0.2]    +6.7 [  +3.3,  +10.0]
+   Control4B  raw             1743   668     -4.4 [  -6.2,   -2.6]    +2.3 [  +0.6,   +4.0]    +2.1 [  +0.5,   +3.7]
+   Control4B  mass-adjusted   1743   668     -5.7 [  -7.4,   -4.0]    +2.6 [  +0.9,   +4.3]    +3.1 [  +1.6,   +4.5]
+   Control4B  mass bin 0       469   315     -7.5 [ -10.8,   -4.2]    +4.6 [  +1.4,   +7.9]    +2.9 [  +1.1,   +4.6]
+   Control4B  mass bin 1       613   426     -8.9 [ -11.9,   -6.0]    +6.4 [  +3.4,   +9.3]    +2.6 [  +0.1,   +5.0]
+   Control4B  mass bin 2       661   401     -1.1 [  -3.9,   +1.7]    -1.9 [  -4.5,   +0.7]    +3.0 [  +0.2,   +5.8]
+         RG4  raw              164    56     -4.1 [ -10.4,   +2.1]    +2.5 [  -3.8,   +8.9]    +1.6 [  -1.3,   +4.4]
+         RG4  mass-adjusted    164    56     -5.5 [ -11.5,   +0.4]    +2.1 [  -4.2,   +8.5]    +3.4 [  -0.5,   +7.3]
+         RG4  mass bin 0        89  not estimable (ValueError)
+         RG4  mass bin 1        45    34    -11.2 [ -20.0,   -2.4]   +12.9 [  +4.5,  +21.3]    -1.7 [  -4.3,   +0.9]
+         RG4  mass bin 2        30    24    -11.7 [ -25.2,   +1.9]   -10.2 [ -22.9,   +2.4]   +21.9 [ +15.9,  +27.8]
+
+--- Positive controls
+Quenched fraction (sSFR flag, independent of DS18): change when R is halved, points [95 %]
+         CG4  raw            n =  174  quenched   +8.6 [  +2.7,  +14.6]
+         CG4  mass-adjusted  n =  174  quenched   +4.9 [  -0.7,  +10.6]
+   Control4C  raw            n = 1977  quenched   +7.9 [  +6.2,   +9.6]
+   Control4C  mass-adjusted  n = 1977  quenched   +7.8 [  +6.3,   +9.2]
+   Control4B  raw            n = 1972  quenched   +3.5 [  +1.7,   +5.3]
+   Control4B  mass-adjusted  n = 1972  quenched   +6.1 [  +4.6,   +7.7]
+         RG4  raw            n =  166  quenched   +6.8 [  +0.4,  +13.3]
+         RG4  mass-adjusted  n =  166  quenched   +8.5 [  +3.2,  +13.7]
+Late-type fraction: change for +0.5 dex in M* at fixed R and z, points [95 %]
+         CG4  late  -21.0 [ -25.8,  -16.3]  S0   +2.6 [  -5.8,  +11.0]  E  +18.4 [  +9.2,  +27.6]
+   Control4C  late  -16.2 [ -18.4,  -14.1]  S0   +0.5 [  -1.8,   +2.8]  E  +15.7 [ +13.0,  +18.4]
+   Control4B  late  -19.5 [ -21.7,  -17.2]  S0   -1.2 [  -3.6,   +1.1]  E  +20.7 [ +17.5,  +23.9]
+         RG4  late  -19.6 [ -25.6,  -13.6]  S0   +4.1 [  -3.7,  +12.0]  E  +15.5 [  +6.6,  +24.4]
+
+--- (d) CG4 − control at fixed R, M* and z, points [95 % CI] — primary
+     control  support (kpc)   n_CG4 n_ctrl hosts  late                  S0                    E                     MDE(S0)  slope diff. S0
+   Control4C     46– 260     149    937   606    -5.6 [ -13.5,   +2.3]    +1.4 [  -6.8,   +9.7]    +4.2 [  -1.6,   +9.9]    11.8     -13.7 [ -25.3,   -2.1]
+   Control4B     61– 260     136    513   440   -13.5 [ -22.3,   -4.6]    +9.8 [  +1.1,  +18.6]    +3.6 [  -2.5,   +9.7]    12.5      -4.2 [ -21.3,  +13.0]
+         RG4     59– 259     139     57    97   -16.4 [ -31.1,   -1.7]   +11.9 [  -3.2,  +27.0]    +4.5 [  -5.8,  +14.8]    21.6      -3.7 [ -27.9,  +20.4]
+
+=== Declared sensitivity variants
+CG4 satellites whose host BGG is not the quartet BGG: 18 in 6 quartets
+
+--- (c) Change of fraction when R is halved, points [95 % CI] — PS0 > 0.4
+      sample  model           n  hosts   late                  S0                    E
+         CG4  raw              175    60    -12.6 [ -18.7,   -6.5]    +0.2 [  -5.7,   +6.2]   +12.4 [  +6.3,  +18.4]
+         CG4  mass-adjusted    175    60     -9.6 [ -15.4,   -3.8]    -0.1 [  -5.9,   +5.6]    +9.8 [  +4.0,  +15.5]
+   Control4C  raw             1864   696     -8.6 [ -10.3,   -6.8]    +4.5 [  +2.8,   +6.3]    +4.0 [  +2.6,   +5.4]
+   Control4C  mass-adjusted   1864   696     -8.3 [ -10.0,   -6.6]    +4.4 [  +2.7,   +6.2]    +3.9 [  +2.5,   +5.3]
+   Control4B  raw             1743   668     -4.4 [  -6.2,   -2.6]    +2.9 [  +1.2,   +4.7]    +1.5 [  -0.0,   +3.0]
+   Control4B  mass-adjusted   1743   668     -5.7 [  -7.4,   -4.0]    +3.3 [  +1.6,   +5.0]    +2.4 [  +1.0,   +3.7]
+         RG4  raw              164    56     -4.1 [ -10.3,   +2.1]    +2.4 [  -3.9,   +8.8]    +1.7 [  -1.2,   +4.6]
+         RG4  mass-adjusted    164    56     -5.8 [ -11.7,   +0.0]    +1.7 [  -4.7,   +8.0]    +4.1 [  -0.2,   +8.5]
+
+--- (d) CG4 − control at fixed R, M* and z, points [95 % CI] — PS0 > 0.4
+     control  support (kpc)   n_CG4 n_ctrl hosts  late                  S0                    E                     MDE(S0)  slope diff. S0
+   Control4C     46– 260     149    937   606    -5.6 [ -13.5,   +2.3]    +1.4 [  -7.3,  +10.1]    +4.2 [  -1.0,   +9.4]    12.4     -13.1 [ -24.5,   -1.7]
+   Control4B     61– 260     136    513   440   -13.4 [ -22.3,   -4.6]   +10.0 [  +0.8,  +19.2]    +3.5 [  -2.4,   +9.3]    13.2      -5.0 [ -22.1,  +12.2]
+         RG4     59– 259     139     57    97   -16.4 [ -31.1,   -1.7]   +13.2 [  -2.1,  +28.6]    +3.2 [  -6.5,  +12.9]    22.0      -4.3 [ -29.2,  +20.5]
+
+--- (c) Change of fraction when R is halved, points [95 % CI] — PS0 > 0.6
+      sample  model           n  hosts   late                  S0                    E
+         CG4  raw              175    60    -12.5 [ -18.5,   -6.5]    -0.6 [  -7.1,   +5.8]   +13.1 [  +6.4,  +19.9]
+         CG4  mass-adjusted    175    60     -9.5 [ -15.3,   -3.7]    -0.5 [  -6.9,   +5.9]   +10.0 [  +3.4,  +16.7]
+   Control4C  raw             1864   696     -8.6 [ -10.3,   -6.8]    +3.0 [  +1.4,   +4.6]    +5.6 [  +4.0,   +7.2]
+   Control4C  mass-adjusted   1864   696     -8.3 [ -10.0,   -6.6]    +2.9 [  +1.3,   +4.5]    +5.4 [  +3.9,   +7.0]
+   Control4B  raw             1743   668     -4.4 [  -6.2,   -2.6]    +2.3 [  +0.7,   +3.8]    +2.1 [  +0.5,   +3.8]
+   Control4B  mass-adjusted   1743   668     -5.7 [  -7.4,   -4.0]    +2.4 [  +0.9,   +4.0]    +3.3 [  +1.8,   +4.7]
+         RG4  raw              164    56     -4.1 [ -10.4,   +2.2]    +3.3 [  -2.9,   +9.5]    +0.8 [  -2.0,   +3.7]
+         RG4  mass-adjusted    164    56     -5.4 [ -11.5,   +0.6]    +3.0 [  -3.3,   +9.2]    +2.5 [  -1.1,   +6.0]
+
+--- (d) CG4 − control at fixed R, M* and z, points [95 % CI] — PS0 > 0.6
+     control  support (kpc)   n_CG4 n_ctrl hosts  late                  S0                    E                     MDE(S0)  slope diff. S0
+   Control4C     46– 260     149    937   606    -5.5 [ -13.5,   +2.4]    +1.0 [  -6.8,   +8.9]    +4.5 [  -1.8,  +10.9]    11.2      -6.8 [ -18.7,   +5.2]
+   Control4B     61– 260     136    513   440   -13.4 [ -22.3,   -4.6]    +7.8 [  -0.6,  +16.2]    +5.6 [  -1.3,  +12.5]    12.1      +1.6 [ -15.0,  +18.2]
+         RG4     59– 259     139     57    97   -16.7 [ -31.3,   -2.1]    +7.4 [  -7.6,  +22.4]    +9.3 [  -1.1,  +19.7]    21.4      +0.6 [ -23.6,  +24.9]
+
+--- (c) Change of fraction when R is halved, points [95 % CI] — DS18 + Nair & Abraham (2010)
+      sample  model           n  hosts   late                  S0                    E
+         CG4  raw              176    60    -12.7 [ -18.7,   -6.7]    -0.7 [  -6.7,   +5.3]   +13.4 [  +7.4,  +19.5]
+         CG4  mass-adjusted    176    60    -10.1 [ -15.8,   -4.5]    -1.0 [  -6.8,   +4.7]   +11.2 [  +5.1,  +17.2]
+   Control4C  raw             1900   699     -8.6 [ -10.4,   -6.9]    +4.0 [  +2.3,   +5.7]    +4.6 [  +3.1,   +6.1]
+   Control4C  mass-adjusted   1900   699     -8.4 [ -10.1,   -6.7]    +3.9 [  +2.2,   +5.6]    +4.5 [  +3.0,   +5.9]
+   Control4B  raw             1835   677     -4.2 [  -6.0,   -2.5]    +2.6 [  +0.9,   +4.2]    +1.7 [  +0.1,   +3.3]
+   Control4B  mass-adjusted   1835   677     -5.7 [  -7.4,   -4.0]    +2.8 [  +1.2,   +4.5]    +2.9 [  +1.4,   +4.3]
+         RG4  raw              165    56     -4.2 [ -10.4,   +2.1]    +2.6 [  -3.7,   +8.9]    +1.6 [  -1.2,   +4.4]
+         RG4  mass-adjusted    165    56     -5.7 [ -11.5,   +0.2]    +2.2 [  -4.1,   +8.6]    +3.4 [  -0.6,   +7.5]
+
+--- (d) CG4 − control at fixed R, M* and z, points [95 % CI] — DS18 + Nair & Abraham (2010)
+     control  support (kpc)   n_CG4 n_ctrl hosts  late                  S0                    E                     MDE(S0)  slope diff. S0
+   Control4C     46– 267     150    975   616    -5.4 [ -13.3,   +2.6]    +1.2 [  -7.1,   +9.5]    +4.2 [  -1.5,   +9.9]    11.9     -14.0 [ -25.2,   -2.7]
+   Control4B     62– 267     134    551   458   -12.9 [ -21.9,   -3.9]    +9.1 [  +0.2,  +17.9]    +3.8 [  -2.3,  +10.0]    12.7      -7.9 [ -24.3,   +8.5]
+         RG4     59– 267     140     59    97   -14.1 [ -29.4,   +1.2]    +9.8 [  -6.3,  +25.9]    +4.3 [  -6.0,  +14.7]    23.0      +0.4 [ -23.2,  +24.0]
+
+--- (c) Change of fraction when R is halved, points [95 % CI] — R / R180
+      sample  model           n  hosts   late                  S0                    E
+         CG4  raw              175    60    -12.6 [ -17.3,   -7.9]    -1.0 [  -6.1,   +4.1]   +13.6 [  +8.5,  +18.7]
+         CG4  mass-adjusted    175    60     -8.2 [ -12.6,   -3.7]    -2.4 [  -7.5,   +2.6]   +10.6 [  +5.3,  +15.9]
+   Control4C  raw             1864   696     -9.2 [ -10.8,   -7.5]    +3.5 [  +2.0,   +5.1]    +5.6 [  +4.2,   +7.0]
+   Control4C  mass-adjusted   1864   696     -8.2 [  -9.8,   -6.5]    +3.2 [  +1.6,   +4.8]    +4.9 [  +3.5,   +6.3]
+   Control4B  raw             1743   668     -5.6 [  -7.5,   -3.8]    +2.1 [  +0.4,   +3.9]    +3.5 [  +2.0,   +5.0]
+   Control4B  mass-adjusted   1743   668     -5.5 [  -7.3,   -3.7]    +2.1 [  +0.3,   +3.8]    +3.5 [  +2.0,   +4.9]
+         RG4  raw              164    56     -4.0 [ -10.3,   +2.2]    +2.8 [  -3.5,   +9.1]    +1.2 [  -1.4,   +3.8]
+         RG4  mass-adjusted    164    56     -5.0 [ -10.9,   +0.9]    +2.3 [  -4.0,   +8.6]    +2.7 [  -1.2,   +6.5]
+
+--- (d) CG4 − control at fixed R, M* and z, points [95 % CI] — R / R180
+     control  support (kpc)   n_CG4 n_ctrl hosts  late                  S0                    E                     MDE(S0)  slope diff. S0
+   Control4C     33– 627     141   1015   625    -3.3 [ -11.9,   +5.2]    -0.0 [  -8.7,   +8.7]    +3.3 [  -3.1,   +9.8]    12.5      -6.2 [ -17.5,   +5.2]
+   Control4B     44– 545     114    555   468    -8.8 [ -18.7,   +1.2]    +6.6 [  -3.5,  +16.6]    +2.2 [  -4.2,   +8.6]    14.4      -4.7 [ -21.3,  +11.9]
+         RG4     54– 303     107     51    90   -13.1 [ -28.6,   +2.5]   +12.7 [  -2.5,  +27.9]    +0.3 [ -10.1,  +10.8]    21.7      -9.5 [ -38.7,  +19.8]
+
+--- (c) Change of fraction when R is halved, points [95 % CI] — CG4 radius to the Lim host BGG
+      sample  model           n  hosts   late                  S0                    E
+         CG4  raw              175    60    -10.2 [ -15.1,   -5.3]    -1.4 [  -7.2,   +4.3]   +11.6 [  +4.0,  +19.3]
+         CG4  mass-adjusted    175    60     -6.7 [ -11.7,   -1.8]    -1.7 [  -7.5,   +4.1]    +8.5 [  +1.0,  +15.9]
+   Control4C  raw             1864   696     -8.6 [ -10.3,   -6.8]    +3.7 [  +2.0,   +5.4]    +4.8 [  +3.3,   +6.3]
+   Control4C  mass-adjusted   1864   696     -8.3 [ -10.0,   -6.6]    +3.6 [  +1.9,   +5.3]    +4.7 [  +3.2,   +6.2]
+   Control4B  raw             1743   668     -4.4 [  -6.2,   -2.6]    +2.3 [  +0.6,   +4.0]    +2.1 [  +0.5,   +3.7]
+   Control4B  mass-adjusted   1743   668     -5.7 [  -7.4,   -4.0]    +2.6 [  +0.9,   +4.3]    +3.1 [  +1.6,   +4.5]
+         RG4  raw              164    56     -4.1 [ -10.4,   +2.1]    +2.5 [  -3.8,   +8.9]    +1.6 [  -1.3,   +4.4]
+         RG4  mass-adjusted    164    56     -5.5 [ -11.5,   +0.4]    +2.1 [  -4.2,   +8.5]    +3.4 [  -0.5,   +7.3]
+
+--- (d) CG4 − control at fixed R, M* and z, points [95 % CI] — CG4 radius to the Lim host BGG
+     control  support (kpc)   n_CG4 n_ctrl hosts  late                  S0                    E                     MDE(S0)  slope diff. S0
+   Control4C     46– 716     151   1672   743    -5.2 [ -12.9,   +2.5]    +1.7 [  -6.3,   +9.7]    +3.5 [  -1.7,   +8.7]    11.4      -9.4 [ -18.3,   -0.5]
+   Control4B     61– 717     140   1373   691   -12.3 [ -20.6,   -4.0]   +10.1 [  +1.8,  +18.4]    +2.3 [  -3.1,   +7.6]    11.9      -3.3 [ -14.8,   +8.2]
+         RG4     59– 716     142    143   113   -11.8 [ -24.2,   +0.5]    +9.6 [  -2.9,  +22.1]    +2.2 [  -6.4,  +10.8]    17.9      -0.8 [ -13.5,  +11.9]
+
+Contrasts reported in the primary analysis: 69 (no multiplicity correction; exploratory).

@@ -1,47 +1,75 @@
 \section{What the isolation criterion selects}
 \label{sec:isolation}
 
-A quartet can fail a projected isolation cut because of a fifth member of its own host
-or because a galaxy in another host falls near the same line of sight. To distinguish these
-cases we centre a search disc on the smallest circle enclosing the four members in the
-local sky plane. If its angular radius is $\theta_G$, we search within $3\theta_G$ for
-non-members within three magnitudes of the brightest quartet member (from the Lim
-$r$-band luminosities) and within $1000\kms$ of the mean quartet redshift.
-We classify a neighbour as internal when its Lim host identifier equals that of the
-core, and external otherwise. This measures isolation in the redshift catalogue.
+Appendix~C of Paper~II found an apparent isolation paradox in the common separation
+interval ($94$--$219\kpc$). Most \cgfour{} quartets passed the isolation cut and their
+satellites showed a small, uncertain excess of Galaxy Zoo~1 E classifications over
+\controlfour{}. Yet within \controlfour{} itself, satellites in cores that passed the
+same cut were \emph{less} often classed E than those in cores that failed it. The isolated
+controls also occupied poorer hosts, and adjustment for richness weakened the contrast.
+Here we ask how much the historical exclusion of cores sharing a compact-group member
+contributed to that deficit.
 
-For this comparison we use the pre-specified wider domain $\Rij\le450\kpc$ and
-$N_{\rm elig}\ge5$. The latter condition gives every host the opportunity to supply
-an internal neighbour. Table~\ref{tab:neighbours} shows the census before and after
-requiring an E or S classification for at least one satellite. The E fraction first
-averages decisive satellite labels within each core, then gives each core equal weight.
-E denotes a smooth early-type class and can include lenticular galaxies.
+For every frozen parent core, we determine the smallest circle enclosing the four members on
+the local sky plane (angular radius $\theta_G$). We search the entire disc of radius
+$3\theta_G$ about its centre for any non-member in the \citet{Lim+17} catalogue within three $r$-band
+magnitudes of the brightest quartet member and within $1000\kms$ of the mean quartet redshift.
+A disqualifying neighbour is classified as internal when it shares the core's Lim host
+identifier and external otherwise. A core counts as isolated if the search finds no
+such neighbour in the redshift catalogue.
+
+We evaluate the resulting four-cell isolation matrix on the pre-specified wider domain
+$\Rij\le450\kpc$ and $N_{\rm elig}\ge5$, where the richness threshold ensures that every host
+can in principle supply an internal fifth neighbour. Table~\ref{tab:neighbours} lists the
+registered parent-first census (\val{census_iso_cores} cores, of which \val{census_iso_es} have
+at least one satellite with a decisive Galaxy Zoo~1 E or S classification) alongside the
+exploratory per-core mean satellite E fraction. As in Paper~II, the E class represents a smooth
+early-type-like population that includes lenticular galaxies.
 
 \begin{table}[t]
-\caption{Isolation census and exploratory satellite morphology.}
+\caption{Registered parent-first isolation census ($\Rij\le450\kpc$, $N_{\rm elig}\ge5$) and
+exploratory satellite morphology.}
 \label{tab:neighbours}
 \centering\small
 \begin{tabular}{@{}lrrr@{}}
 \toprule
 Neighbours in $3\theta_G$ & All cores & With E/S & Mean E fraction \\
 \midrule
-None          & \val{census_cell_00_cores} & \val{census_cell_00_with_es} & \val{cell_int0_ext0_fraction} \\
-External only & \val{census_cell_01_cores} & \val{census_cell_01_with_es} & \val{cell_int0_ext1_fraction} \\
-Internal only & \val{census_cell_10_cores} & \val{census_cell_10_with_es} & \val{cell_int1_ext0_fraction} \\
-Both          & \val{census_cell_11_cores} & \val{census_cell_11_with_es} & \val{cell_int1_ext1_fraction} \\
+None (isolated) & \val{census_cell_00_cores} & \val{census_cell_00_with_es} & \val{cell_int0_ext0_fraction} \\
+External only   & \val{census_cell_01_cores} & \val{census_cell_01_with_es} & \val{cell_int0_ext1_fraction} \\
+Internal only   & \val{census_cell_10_cores} & \val{census_cell_10_with_es} & \val{cell_int1_ext0_fraction} \\
+Both            & \val{census_cell_11_cores} & \val{census_cell_11_with_es} & \val{cell_int1_ext1_fraction} \\
 \midrule
 Total & \val{census_iso_cores} & \val{census_iso_es} & \\
 \bottomrule
 \end{tabular}
+\tablefoot{Core counts come from the registered parent census (Sect.~\ref{sec:parent}).
+Mean satellite E fractions average decisive Galaxy Zoo~1 E/S labels within each core first,
+then weight all cores equally (exploratory model).}
 \end{table}
 
-In the exploratory model, the E-fraction difference between isolated cores and cores with
-a neighbour is \val{iso_frozen_control} percentage points \val{iso_frozen_control_ci}
-within \controlfour{}, after adjustment for log separation, log eligible richness and log
-host mass. Restoring the full parent yields \val{iso_frozen_parent} points
-\val{iso_frozen_parent_ci}. Drawing the same hosts for the two estimates gives a change
-of \val{parent_minus_control_iso} points \val{parent_minus_control_iso_ci}.
-Thus the prior exclusion of compact-group members materially changes the isolation
-comparison. Within the parent, external-only minus internal-only cores give
-\val{neighbour_external_minus_internal} points \val{neighbour_external_minus_internal_ci}
-after adjustment. The small external-only cell limits the precision of this contrast.
+Using the same frozen E/S labels and adjusting for $\log\Rij$, $\log N_{\rm elig}$,
+and $\log M_{180}$, we estimate the difference in satellite E fraction between isolated
+and non-isolated cores in three nested samples. In historical \controlfour{} alone,
+\val{iso_frozen_control_isolated} of \val{iso_frozen_control_n} classified cores are
+isolated and the difference is \val{iso_frozen_control} percentage points
+\val{iso_frozen_control_ci}. Restoring cores that exactly reproduce a \cgfour{}
+quartet gives \val{iso_frozen_exact_isolated} isolated out of \val{iso_frozen_exact_n}
+and a difference of \val{iso_frozen_exact} points \val{iso_frozen_exact_ci}. Including
+all \val{iso_frozen_parent_n} eligible parent cores with a classified satellite gives
+\val{iso_frozen_parent} points \val{iso_frozen_parent_ci}. The 95\% intervals for
+these exploratory regressions use heteroscedasticity-robust (HC3) standard errors.
+
+Resampling the same hosts for the control and full-parent fits gives a shift of
+\val{parent_minus_control_iso} percentage points (95\% bootstrap interval
+\val{parent_minus_control_iso_ci}). The historical exclusion thus amplified the
+apparent deficit. The full-parent interval admits both a residual deficit and
+zero difference.
+
+Within the parent-first four-cell matrix, the \val{census_cell_01_cores} cores disqualified
+\emph{solely} by an external neighbour have the highest mean satellite E fraction
+(\val{cell_int0_ext1_fraction}). After covariate adjustment, external-only minus internal-only
+cores differ by \val{neighbour_external_minus_internal} percentage points
+\val{neighbour_external_minus_internal_ci}. The small external-only sample leaves the sign of
+this contrast uncertain. The proposed DESI test compares these two kinds of disqualifying
+neighbour in an independent volume (Sect.~\ref{sec:outlook}).

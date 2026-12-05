@@ -1,109 +1,195 @@
-\section{Disturbance and close companions}
+\section{Optical disturbance and close companions}
 \label{sec:optical}
 
 \subsection{Measuring the pair and image signatures}
+\label{sec:optical_method}
 
-The score $Y=1-p_{\rm MNo}$ from Galaxy Zoo DESI \citep{Walmsley+23} measures the
-predicted vote fraction for any disturbance or merger. Its mean can change through a
-small shift in many galaxies or a large shift in a few. We compare this image score with
-the presence of a close companion found independently by spectroscopy.
+To test whether compact-group selection isolates a higher rate of ongoing strong encounters
+than equally compact ordinary group cores, we pair two observables with distinct selection
+biases. The primary image observable is the Galaxy Zoo DESI disturbance score
+$Y=1-p_{\rm MNo}$ \citep{Walmsley+23}, which measures the predicted volunteer vote fraction for
+any tidal disturbance, merging, or close-pair interaction in Legacy Surveys imaging
+\citep{Dey+19}. Because the mean score $\langle Y\rangle$ can shift either through a mild
+change across many galaxies or through a strong signal concentrated in a small interacting
+subset, interpreting a small contrast $\Delta_Y$ requires calibrating the per-encounter
+response $A$ on the same imaging data.
 
-For each satellite we search the full Lim catalogue for a companion within one dex of its
-Lim stellar mass. Both objects must have spectroscopic redshifts for a velocity classification.
-We evaluate projected separation at the angular-diameter distance of the target and use
-$|\Delta v|=c|z_{\rm n}-z_{\rm target}|/(1+z_{\rm target})$ in the CMB frame.
-The slow class (P30) requires $r_p<30\kpc$ and $|\Delta v|\le300\kms$. The faster
-class has a companion at the same projected distance with
-$300<|\Delta v|\le1000\kms$ and no P30 companion. The reference satellites have no
-mass-compatible neighbour projected within $100\kpc$, irrespective of its redshift.
+We construct that positive control using independent spectroscopic close companions. For every
+satellite in the exact-match common-window sample, we search the full \citet{Lim+17} galaxy
+catalogue for a major neighbour within 1\,dex of its Lim stellar mass. Both target and
+neighbour must possess spectroscopic redshifts to enter a velocity-concordant class. Projected
+separations $r_p$ are evaluated at the angular-diameter distance of the target, and relative
+line-of-sight velocities are computed in the CMB frame as
+$|\Delta v|=c|z_{\rm n}-z_{\rm target}|/(1+z_{\rm target})$. We define two velocity-concordant
+regimes below $r_p<30\kpc$:
+\begin{enumerate}
+  \item a \emph{slow} close-pair class (P30) with $|\Delta v|\le300\kms$, matching typical
+        strong-interaction searches in the field and poor groups;
+  \item a \emph{faster} core-regime class with $300<|\Delta v|\le1000\kms$ and no P30
+        companion, probing the higher encounter velocities characteristic of group cores, where
+        tidal energy transfer in the impulse approximation scales steeply downward with
+        relative speed ($\propto v^{-2}$).
+\end{enumerate}
+The common isolated reference comprises satellites with no mass-compatible neighbour projected
+within $100\kpc$, irrespective of redshift. Because both searches use Lim galaxies only, they
+inherit its spectroscopic incompleteness (Sect.~\ref{sec:measurements}). Among the
+\val{opt_reference_n} reference satellites, \val{zc_ref_hidden} (\val{zc_ref_hidden_pct}) have a
+neighbour of comparable apparent magnitude ($|\Delta r|\le2.5$) within $100\kpc$ that
+is absent from Lim. Among satellites outside P30, \val{zc_p30_gain} (including
+\val{zc_p30_gain_cg4} in \cgfour{}) have a newly identified neighbour satisfying the P30
+separation and velocity cuts. For \val{zc_p30_unknown} satellites outside P30, a close
+neighbour still lacks a redshift. The completeness census used apparent magnitude as a
+proxy for stellar mass, so these counts identify candidates for reclassification. The
+frequency and score estimates below use the registered Lim-based classes.
 
-A repeated SDSS identifier in Lim~3103 led the original angular search to count one
-control satellite as its own companion. We registered a recalculation after discovering
-this during the parent census. It resolves Lim entries by SDSS identifier, retaining the
-parent-catalogue row when available and otherwise the first Lim catalogue entry, and
-requires the target and neighbour to have distinct identities. All optical contrasts
-below use this rule. This is a reanalysis of an already explored SDSS sample.
+During the parent census (Sect.~\ref{sec:parent}), our identity check revealed a duplicated
+SDSS photometric identifier in Lim~3103, which had caused the exploratory angular search to
+count one control satellite as its own companion. We registered a clean recalculation before
+re-running the optical contrasts: every Lim catalogue entry is resolved by SDSS identifier
+(retaining the parent-catalogue row when present and the first Lim row otherwise), and target
+and neighbour are required to be distinct objects. All optical results below use this
+registered pipeline.
 
-\subsection{Results in the common window}
+\subsection{Results in the common compactness window}
+\label{sec:optical_results}
 
-A P30 companion is present for \val{opt_cg_p30}/\val{opt_cg_n} compact-core satellites
-and \val{opt_control_p30}/\val{opt_control_n} controls. The adjusted CG-minus-control
-frequency difference is \val{opt_frequency} percentage points (95\% interval
-\val{opt_frequency_ci}). In those same satellites the adjusted \emph{score} difference
-is $\Delta_Y=\val{opt_score}$ points \val{opt_score_ci} (Fig.~\ref{fig:optical}).
-The linear models include log core separation, log stellar mass, log eligible richness,
-log host mass, log projected distance to the BGG (floored at $1\kpc$), and redshift.
+In the exact-match common window (\val{opt_hosts} physical hosts: \val{opt_cg_n} \cgfour{}
+satellites and \val{opt_control_n} \controlfour{} satellites with spectroscopic redshift,
+stellar mass, and GZ DESI score), a slow P30 companion is found for
+\val{opt_cg_p30}/\val{opt_cg_n} compact-core satellites and
+\val{opt_control_p30}/\val{opt_control_n} control satellites (Table~\ref{tab:optical}).
+Adjusting by ordinary least squares for $\log_{10}\Rij$, $\log_{10} M_\star$,
+$\log_{10} N_{\rm elig}$, $\log_{10} M_{180}$, $\log_{10}\max(R_{\rm BGG},1\kpc)$, and
+redshift gives an adjusted \cgfour{}~$-$~\controlfour{} excess in P30 frequency of
+\val{opt_frequency} percentage points (95\% host-bootstrap interval \val{opt_frequency_ci}).
+In the exact same satellites and covariate model, however, the adjusted difference in mean
+disturbance score is $\Delta_Y=\val{opt_score}$ points \val{opt_score_ci}
+(Fig.~\ref{fig:optical}).
 
-We estimate the score increment for each velocity class in a separate fit against the
-same \val{opt_reference_n} reference satellites, with the same covariates and a term
-for the CG label. In the slow class (\val{opt_p30_n} satellites) the increment is
-\val{opt_slow} points \val{opt_slow_ci}. Only \val{opt_fast_n} satellites populate the
-faster class (\val{opt_cg_fast} in compact quartets and \val{opt_control_fast} in
-controls). Its increment, \val{opt_fast} points \val{opt_fast_ci}, admits both a small
-negative response and a substantial positive one. All intervals are pointwise percentiles
-from 3\,999 joint draws of the \val{opt_hosts} physical hosts. All draws gave full-rank fits for all four models.
+\begin{table*}[t]
+\caption{Registered optical close-pair, disturbance-score, and visual-control contrasts in the
+exact-match common window ($94\le\Rij\le219\kpc$, \val{opt_hosts} physical hosts).}
+\label{tab:optical}
+\centering\small
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Contrast / cohort & $N_{\rm group1}$ & $N_{\rm group2}$ & Estimate [95\% CI] \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{\cgfour{} minus \controlfour{} (adjusted OLS, points)}} \\
+\quad P30 companion frequency$^{a}$ & \val{opt_cg_n} & \val{opt_control_n} & \val{opt_frequency} \val{opt_frequency_ci} \\
+\quad Disturbance score $100\,\Delta_Y$ & \val{opt_cg_n} & \val{opt_control_n} & \val{opt_score} \val{opt_score_ci} \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Velocity-class score increment vs isolated reference ($>100\kpc$, points)}} \\
+\quad Slow pairs ($|\Delta v|\le300\kms$) & \val{opt_p30_n} & \val{opt_reference_n} & \val{opt_slow} \val{opt_slow_ci} \\
+\quad Faster pairs ($300$--$1000\kms$) & \val{opt_fast_n} & \val{opt_reference_n} & \val{opt_fast} \val{opt_fast_ci} \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Appearance-matched visual control (paired difference vs $|\Delta v|>1000\kms$, points)}} \\
+\quad Slow pairs matched$^{b}$ & \val{visual_slow_pairs} & \val{visual_projected_complete} & \val{visual_slow_delta} \val{visual_slow_delta_ci} \\
+\quad Faster pairs matched$^{b}$ & \val{visual_fast_pairs} & \val{visual_projected_complete} & \val{visual_fast_delta} (1 pair) \\
+\bottomrule
+\end{tabular}
+\tablefoot{$^{a}$Raw P30 counts are \val{opt_cg_p30}/\val{opt_cg_n} in \cgfour{} and
+\val{opt_control_p30}/\val{opt_control_n} in \controlfour{}; faster-pair counts are
+\val{opt_cg_fast} and \val{opt_control_fast}; isolated-reference counts are
+\val{opt_cg_reference} and \val{opt_control_reference}. All 3\,999 joint host-bootstrap
+replications yielded full-rank fits (\val{opt_frequency_singular} singular draws).
+$^{b}$Columns list the number of matched pairs and the total pool of complete
+velocity-discordant projected controls. The slow-pair visual interval spans only
+\val{visual_slow_components} host-linked components and therefore equals the two observed
+pair differences.}
+\end{table*}
+
+To calibrate the response of $Y$ to close companions, we fit each velocity class separately
+against the same \val{opt_reference_n} isolated reference satellites, retaining all six
+covariates plus the \cgfour{} indicator. In the slow class (\val{opt_p30_n} satellites), the
+disturbance score rises by $A_{\rm slow}=\val{opt_slow}$ points \val{opt_slow_ci}, confirming
+that Galaxy Zoo DESI strongly detects close slow configurations in these exact images. By
+contrast, only \val{opt_fast_n} satellites populate the faster core-velocity class
+(\val{opt_cg_fast} in \cgfour{} and \val{opt_control_fast} in \controlfour{}). Its score
+increment, $A_{\rm fast}=\val{opt_fast}$ points \val{opt_fast_ci}, is smaller in point estimate
+and wide enough to admit both a slight negative shift and a substantial positive response. All
+3\,999 joint host-bootstrap draws produced full-rank fits for all four models.
 
 \begin{figure}[t]
 \centering
 \begin{tikzpicture}
-\begin{axis}[width=.90\columnwidth,height=5.1cm,axis x line*=bottom,axis y line*=left,
-  xmin=-10,xmax=35,ymin=-1.5,ymax=4.5,xtick={-10,0,10,20,30},ytick={-1,0,1,2,3,4},
-  yticklabels={Fast,Slow,Fast,Slow,Mean score,P30 frequency},
-  xlabel={Adjusted difference (points)},tick label style={font=\small},label style={font=\small}]
-\draw[densely dashed,gray] (axis cs:0,-1.5)--(axis cs:0,4.5);
-\draw[gray!45] (axis cs:-10,2.5)--(axis cs:35,2.5);
-\draw[gray!45] (axis cs:-10,.5)--(axis cs:35,.5);
-\addplot+[only marks,mark=*,mark size=1.6pt,color=blue!65!black,
+\begin{axis}[width=.78\columnwidth,height=6.6cm,axis x line*=bottom,axis y line*=left,
+  xmin=-12,xmax=36,ymin=-1.6,ymax=5.1,xtick={-10,0,10,20,30},ytick={-1,0,1,2,3,4},
+  yticklabels={Faster pairs,Slow pairs,Faster pairs,Slow pairs,Mean score $100\Delta_Y$,P30 frequency},
+  xlabel={Adjusted or paired difference (points)},
+  tick label style={font=\small},label style={font=\small}]
+\draw[densely dashed,gray] (axis cs:0,-1.6)--(axis cs:0,5.1);
+\draw[gray!45] (axis cs:-12,2.65)--(axis cs:36,2.65);
+\draw[gray!45] (axis cs:-12,0.55)--(axis cs:36,0.55);
+\node[anchor=north east,font=\scriptsize\itshape,color=black!75,fill=white,inner sep=1pt] at (axis cs:35.5,5.02) {\cgfour{} $-$ \controlfour{}};
+\node[anchor=north east,font=\scriptsize\itshape,color=black!75,fill=white,inner sep=1pt] at (axis cs:35.5,2.60) {Pair $-$ isolated ref.};
+\node[anchor=north east,font=\scriptsize\itshape,color=black!75,fill=white,inner sep=1pt] at (axis cs:35.5,0.48) {Pair $-$ matched proj.};
+\addplot+[only marks,mark=*,mark size=1.8pt,color=blue!65!black,
   error bars/.cd,x dir=both,x explicit]
   table[x=estimate,y=row,x error minus=minus,x error plus=plus] {figures/optical_effects.dat};
-\addplot+[only marks,mark=square,mark size=1.8pt,color=black]
+\addplot+[only marks,mark=square,mark size=2.0pt,color=black]
   table[x=difference,y=row] {figures/visual_matches.dat};
 \end{axis}
 \end{tikzpicture}
-\caption{Optical contrasts in the exact-match sample. The upper rows compare compact
-with control cores in P30 frequency (percentage points) and mean disturbance score
-($100\,\Delta_Y$). The middle rows compare velocity classes with the common reference
-free of companions within $100\kpc$. Filled circles and bars show model estimates and
-host-bootstrap 95\% intervals. Each open square in the bottom rows is one observed score
-difference against a matched velocity-discordant neighbour.}
+\caption{Registered optical contrasts in the exact-match common window ($94\le\Rij\le219\kpc$).
+Top block: \cgfour{} minus \controlfour{} in P30 companion frequency (percentage points) and
+mean Galaxy Zoo DESI disturbance score ($100\,\Delta_Y$). Middle block: score increments of
+slow ($|\Delta v|\le300\kms$) and faster ($300$--$1000\kms$) spectroscopic pairs relative to
+the isolated reference free of companions within $100\kpc$. Filled circles and error bars show
+OLS estimates and 95\% joint host-bootstrap intervals. Bottom block: individual paired score
+differences (open squares) against appearance-matched velocity-discordant projected neighbours.}
 \label{fig:optical}
 \end{figure}
 
-\subsection{Velocity-discordant neighbours as a visual control}
+\subsection{Velocity-discordant neighbours as an appearance-matched visual control}
+\label{sec:visual_control}
 
-To compare like configurations on the sky, we select satellites whose nearest
-mass-compatible discordant companion lies within $30\kpc$ and has $|\Delta v|>1000\kms$,
-excluding targets in either concordant class. We use SDSS apparent $r$-band Petrosian
-photometry for both members and the median $r$-band seeing of the target's Legacy DR8
-imaging brick \citep{Dey+19}. Within each imaging region, we match without replacement:
-the log angular separation must agree within 0.15 dex, the signed companion-minus-target
-magnitude within 0.5 mag, the log target half-light radius in units of the seeing within
-0.20 dex, and the seeing within $0.20''$. We maximise the number of matches before
-minimising the sum of squared differences scaled by these tolerances.
+A positive increment $A_{\rm slow}$ relative to isolated galaxies does not by itself separate
+genuine tidal distortion from a visual classifier reacting to the mere presence of a bright
+projected neighbour. To test transportability directly, we construct a projected control sample
+of satellites whose nearest mass-compatible neighbour within $30\kpc$ is velocity-discordant
+($|\Delta v|>1000\kms$), excluding any target belonging to either concordant class. Using SDSS
+DR16 apparent $r$-band Petrosian magnitudes and half-light radii for both target and neighbour
+together with the median $r$-band PSF FWHM of each target's Legacy Surveys DR8 imaging brick
+\citep{Dey+19}, we match physical pairs to projected controls without replacement within the
+same imaging footprint (BASS/MzLS north vs DECaLS south). Strict tolerances require agreement
+within $0.15\,$dex in angular separation, $0.5\,$mag in signed companion-minus-target apparent
+magnitude, $0.20\,$dex in target resolution $\log_{10}(R_{50,r}/\mathrm{FWHM})$, and $0.20''$
+in seeing. Among maximum-cardinality assignments, we minimise the sum of tolerance-scaled
+squared distances.
 
-All \val{visual_projected_complete} projected controls have complete photometry and
-seeing, as do the \val{visual_slow_complete} slow and \val{visual_fast_complete} faster
-candidates. Only \val{visual_slow_pairs} slow targets and \val{visual_fast_pairs} faster
-target admit matches. The mean paired score differences are \val{visual_slow_delta} and
-\val{visual_fast_delta} points, respectively. For the slow class, a bootstrap of
-\val{visual_slow_components} host-linked components gives \val{visual_slow_delta_ci}
-points. With only two components these endpoints are the two observed differences.
-The single faster match supplies no estimate of sampling uncertainty.
+All \val{visual_projected_complete} projected controls, \val{visual_slow_complete} slow
+candidates, and \val{visual_fast_complete} faster candidates have complete photometry and
+seeing metadata. Under the pre-registered tolerances without relaxation, however, only
+\val{visual_slow_pairs} slow pairs and \val{visual_fast_pairs} faster pair admit an
+appearance-matched projected control (Table~\ref{tab:optical}, bottom block of
+Fig.~\ref{fig:optical}). The two slow matches both sit above their projected counterparts
+(mean difference \val{visual_slow_delta} points, individual values \val{visual_slow_delta_ci}
+across \val{visual_slow_components} host-linked components), consistent with a genuine physical
+disturbance contribution on top of visual superposition, whereas the single faster match gives
+\val{visual_fast_delta} points and supplies no sampling-uncertainty estimate.
 
-If the baseline score and the increment $A$ for a signature-bearing satellite apply in
-both arms after adjustment, a mixture model gives $\Delta_Y=A(f_{\rm CG}-f_{\rm ctrl})$.
-The data resolve the score increment for slow pairs relative to the reference, but lack
-the matched configurations needed to calibrate it in the faster regime. We therefore
-report the separate frequency and score contrasts. The physical excess fraction remains
-unconstrained by this conversion.
+Under a simple two-state mixture model where a fraction $f$ of satellites carries a
+signature-bearing increment $A$ over an identical baseline in both arms after covariate
+adjustment, $\Delta_Y = A(f_{\rm CG}-f_{\rm ctrl})$. While our exploratory pilot inverted
+$\Delta_Y/A_{\rm slow}$ into a conditional 95\% upper bound of \val{parent_bound} on the
+excess fraction of slow-pair-like satellites (Appendix~\ref{app:pilots}), the registered
+velocity-sliced and visual-control diagnostics show that the current SDSS data lack the
+matched support needed to verify $A>0$ beyond visual superposition in the faster
+$300$--$1000\kms$ regime. Following our pre-registered decision rule, we therefore report the
+spectroscopic companion frequency and the image disturbance score separately rather than
+claiming an unconditional bound on the physical interacting fraction.
 
-\subsection{Complementary observables}
+\subsection{Complementary mid-infrared and spectral-clock observables}
+\label{sec:optical_complementary}
 
-In the historical window sample the adjusted compact-minus-control difference in deblended
-unWISE $W2-W3$ colour is \val{unwise_colour} mag \val{unwise_colour_ci} among detections.
-The percentage of $W2$-selected satellites with a measured colour in the interval
-$1.5\le W2-W3<3.0$ differs by \val{unwise_canyon} points \val{unwise_canyon_ci}.
-A separate pilot weighting satellites by core separation and richness finds a difference
-in H$\delta_A$ absorption of \val{clock_all_hda_rijn}\,\AA{}
-\val{clock_all_hda_rijn_ci}. These estimates describe differences in the observables
-directly. Their response per encounter has yet to be established.
+Exploratory measurements on the historical common-window sample point in the same direction.
+Using simultaneously deblended unWISE forced photometry from Legacy Surveys DR9 Tractor, the
+adjusted \cgfour{}~$-$~\controlfour{} difference in $W2-W3$ colour among $S/N\ge2$ detections
+is \val{unwise_colour}\,mag \val{unwise_colour_ci}, and the fraction of satellites lying in the
+mid-infrared transition canyon ($1.5\le W2-W3<3.0$) differs by \val{unwise_canyon} percentage
+points \val{unwise_canyon_ci}. Similarly, weighting satellites by core separation and richness
+yields a difference in the post-starburst-sensitive Balmer absorption index H$\delta_A$ of
+\val{clock_all_hda_rijn}\,\AA{} \val{clock_all_hda_rijn_ci}. None of these tracers exhibits a
+large excess in compact quartets beyond equally compact ordinary cores, although—unlike the
+Galaxy Zoo DESI score—their per-encounter response in this sample has not yet been calibrated.

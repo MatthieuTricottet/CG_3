@@ -1,38 +1,227 @@
 \section{Neutral hydrogen in group cores}
 \label{sec:hi}
 
-We search for catalogue H\,\textsc{i} emission within $90''$ of each of the four optical
-positions. A candidate must have a tabulated H\,\textsc{i} mass and a heliocentric
-line velocity within $300\kms$ of $c z_{\rm obs}$ for that member. In the parent census
-each distinct radio identifier contributes once per core, even if several members fall
-within its search radius. Such an association leaves the optical emitter ambiguous.
-A position on the query list establishes that a cone was requested. A sensitivity map
-would also be needed to interpret an empty cone as a flux upper limit.
+\subsection{Survey footprints, local flux limits, and beam-confusion model}
+\label{sec:hi_method}
 
-The exploratory window comparison used the historical \cgfour{} and \controlfour{}
-quartets. In the approximate ALFALFA sky footprint, at least one source is associated
-with \val{radio_alf_zobs_detected_cg4}/\val{radio_alf_zobs_quartets_cg4} compact quartets
-and \val{radio_alf_zobs_detected_control}/\val{radio_alf_zobs_quartets_control} controls.
-The adjusted difference in detection probability is \val{radio_alf_zobs_contrast}
-percentage points \val{radio_alf_zobs_contrast_ci}. For FASHI DR1 we restrict the comparison
-to $\delta\ge30^\circ$ with at least five catalogue sources in the surrounding
-$0.2^\circ$--$2^\circ$ annulus. The counts are
-\val{radio_fas_zobs_detected_cg4}/\val{radio_fas_zobs_quartets_cg4} and
-\val{radio_fas_zobs_detected_control}/\val{radio_fas_zobs_quartets_control},
-with an adjusted difference of \val{radio_fas_zobs_contrast} points
-\val{radio_fas_zobs_contrast_ci}. The models adjust for quartet size, summed stellar mass,
-eligible richness and redshift, with errors clustered by host. Both intervals admit
-substantial differences.
+Neutral atomic hydrogen (\HI) is more extended and more easily stripped than the stellar
+body, making it a sensitive complement to optical morphology on the scale of a quartet
+\citep{VerdesMontenegro+01}. Because single-dish beams ($\sim3\farcm5$ for Arecibo/ALFALFA and
+$\sim2\farcm9$ for FAST/FASHI) are comparable to the angular size of low-redshift cores, we
+analyse the complete public ALFALFA~$\alpha.100$ (\val{hic_alf_catalog_n} sources;
+\citealt{Haynes+18}) and FASHI~DR2 (\val{hic_fas_catalog_n} sources over $\sim19\,500\,\mathrm{deg}^2$;
+\citealt{Zhang+26}) catalogues \emph{strictly separately} on all \val{census_cores} frozen
+parent cores, without mixing FASHI~DR1 \citep{Zhang+24} and DR2.
 
-The composition of a quartet affects its chance of entering a blind source catalogue.
-Across core sizes, the ALFALFA detection probability rises by \val{hi_alfalfa_sf_fsf}
-points per unit increase in the star-forming fraction of members with measured specific
-star formation rates ($\log_{10}(\mathrm{sSFR}/\mathrm{yr}^{-1})\ge-11$).
-Larger quartets also cover more sky with their four search discs. Adjusting for both
-the star-forming fraction and the union area gives a slope per dex of $\Rij$ of
-\val{hi_alfalfa_both_slope} points \val{hi_alfalfa_both_slope_ci} in ALFALFA and
-\val{hi_fashi_both_slope} \val{hi_fashi_both_slope_ci} in the northern FASHI DR1
-subsample. These measurements concern catalogue detection. A mass-deficiency estimate
-requires an expected H\,\textsc{i} mass at fixed optical properties, local flux limits
-for unreported sources, and a model of confusion within the beam. Those inputs are
-outstanding for the planned ALFALFA and FASHI DR2 analysis.
+To avoid velocity-frame mismatches of $\sim200\kms$, we match exclusively against the
+\emph{heliocentric} optical velocities $c z_{\rm obs}$ of all four frozen members (BGG plus
+three satellites) within $90''$ and $|\Delta v|\le300\kms$ (using \texttt{Vhelio} in ALFALFA
+and \texttt{v\_opt} in FASHI~DR2). Distinct radio source identifiers are deduplicated per core
+and their integrated fluxes summed into a total observed quartet \HI{} mass $M_{\rm HI,obs}$ at
+the \citet{Planck15} luminosity distance $D_L(z_q)$. Whenever a single radio source falls
+within $90''$ and $300\kms$ of two or more members of the same core, we flag the detection as
+intra-quartet \emph{ambiguous}.
+
+Operational survey footprints and local noise levels are measured directly from the full radio
+catalogues without conditioning on core detections: a core enters the ALFALFA footprint if it
+lies within the Spring/Fall declination strips ($0^\circ\le\delta\le36^\circ$) and contains at
+least five catalogue sources in the surrounding $0.2^\circ$--$2.0^\circ$ annulus; a core enters
+the FASHI~DR2 footprint if $-14^\circ\le\delta\le66^\circ$ and the same $0.2^\circ$--$2.0^\circ$
+annulus contains at least five sources. For every footprint core, the local noise
+$\sigma_{\rm rms}$ is the median tabulated rms of the up to ten nearest annulus sources
+(medians \val{hic_alf_med_rms}\,mJy in ALFALFA and \val{hic_fas_med_rms}\,mJy in FASHI~DR2).
+For undetected cores we compute the survey-specific integrated flux upper limit for a fiducial
+$W_{50}=200\kms$ profile
+($S_{\rm lim}=5\times10^{-3}\sigma_{\rm rms}\sqrt{20\,W_{50}}\,\mathrm{Jy\,km\,s^{-1}}$ in
+ALFALFA following \citealt{Haynes+18}, and
+$4.5\times10^{-3}\sigma_{\rm rms}\sqrt{12.8\,W_{50}}\,\mathrm{Jy\,km\,s^{-1}}$ in FASHI~DR2,
+matching the exact DR2 \texttt{S\_bf}/\texttt{snr} relation at $6.4\kms$ smoothed resolution),
+giving a left-censored mass upper limit $M_{\rm HI,lim}$.
+
+We test whether compact cores are \HI-deficient \emph{at fixed optical composition} by
+computing an expected quartet mass $M_{\rm HI,exp}=\sum_i M_{{\rm HI,exp},i}$ from the xGASS
+stellar-mass and star-formation scaling relations \citep{Catinella+18} and modelling the
+left-censored residual $\Delta\log M_{\rm HI}=\log_{10}(M_{\rm HI}/M_{\rm HI,exp})$ via
+maximum-likelihood Tobit regression. Every model adjusts for the star-forming member fraction
+$f_{\rm SF}$ ($\log_{10}(\mathrm{sSFR}/\mathrm{yr}^{-1})\ge-11$), summed stellar mass
+$\log_{10} M_{\star,\rm tot}$, $\log_{10} N_{\rm elig}$, redshift $z_q$, and the exact
+tangent-plane union area $\log_{10} A_{\rm union}$ of the four $90''$ search discs. In
+parallel, we fit linear probability models for binary \HI{} detection on the exact same
+covariates. To quantify background beam confusion empirically, we rigidly shift each footprint
+quartet's four member coordinates by $0.5^\circ$ along eight equally spaced position angles
+(preserving exact relative quartet geometry and member velocities $c z_{\rm obs}$) and repeat
+the identical cross-match.
+
+\subsection{Censored gas content, detection rates, and confusion}
+\label{sec:hi_results}
+
+Table~\ref{tab:hi} and Fig.~\ref{fig:hi} summarise the registered \HI{} results across both
+surveys. Whereas ALFALFA covers \val{hic_alf_fp_all} parent cores (\val{hic_alf_det_all}
+detections, \val{hic_alf_det_rate_all}), FASHI~DR2 covers \val{hic_fas_fp_all} of the
+\val{census_cores} frozen parent cores (\val{hic_fas_det_all} detections,
+\val{hic_fas_det_rate_all}), including nearly the entire common compactness window
+(\val{hic_fas_win_cg_n} of \val{census_window_cg_cores} exact \cgfour{} cores and
+\val{hic_fas_win_ctrl_n} of \val{census_window_control_cores} \controlfour{} cores).
+Intra-quartet beam ambiguity affects \val{hic_alf_amb_frac_all} of ALFALFA detections and
+\val{hic_fas_amb_frac_all} of FASHI~DR2 detections, confirming that single-dish fluxes
+frequently blend emission from multiple quartet members. By contrast, background chance
+confusion measured from the geometry-preserving offset positions remains very small:
+\val{hic_alf_conf_all} across ALFALFA (\val{hic_alf_conf_win} in the common window) and
+\val{hic_fas_conf_all} across FASHI~DR2 (\val{hic_fas_conf_win} in the common window).
+
+\begin{table*}[t]
+\caption{Registered \HI{} analysis of the frozen SDSS parent cores in ALFALFA~$\alpha.100$ and
+FASHI~DR2 (treated strictly separately, heliocentric velocities).}
+\label{tab:hi}
+\centering\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Quantity & ALFALFA~$\alpha.100$ & FASHI~DR2 \\
+\midrule
+Footprint parent cores (all $\Rij$) & \val{hic_alf_fp_all} & \val{hic_fas_fp_all} \\
+Detected cores (rate) & \val{hic_alf_det_all} (\val{hic_alf_det_rate_all}) & \val{hic_fas_det_all} (\val{hic_fas_det_rate_all}) \\
+Ambiguous detections (share) & \val{hic_alf_amb_all} (\val{hic_alf_amb_frac_all}) & \val{hic_fas_amb_all} (\val{hic_fas_amb_frac_all}) \\
+Median local annulus rms (mJy) & \val{hic_alf_med_rms} & \val{hic_fas_med_rms} \\
+Offset-position confusion rate & \val{hic_alf_conf_all} & \val{hic_fas_conf_all} \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{All-footprint slopes (adjusted for $f_{\rm SF}$, $M_{\star,\rm tot}$, $N_{\rm elig}$, $z_q$, $A_{\rm union}$)}} \\
+\quad Positive control: Det.\ vs $f_{\rm SF}$ (pts) & \val{hic_alf_det_fsf_slope} \val{hic_alf_det_fsf_slope_ci} & \val{hic_fas_det_fsf_slope} \val{hic_fas_det_fsf_slope_ci} \\
+\quad Detection vs $\log\Rij$ (pts/dex) & \val{hic_alf_det_rij_slope} \val{hic_alf_det_rij_slope_ci} & \val{hic_fas_det_rij_slope} \val{hic_fas_det_rij_slope_ci} \\
+\quad Tobit $\Delta\log M_{\rm HI}$ vs $\log\Rij$ (dex/dex) & \val{hic_alf_tobit_rij_slope} \val{hic_alf_tobit_rij_slope_ci} & \val{hic_fas_tobit_rij_slope} \val{hic_fas_tobit_rij_slope_ci} \\
+\quad Tobit residual vs $f_{\rm SF}$ (dex/unit) & \val{hic_alf_tobit_fsf_slope} \val{hic_alf_tobit_fsf_slope_ci} & \val{hic_fas_tobit_fsf_slope} \val{hic_fas_tobit_fsf_slope_ci} \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Exact-match common window ($94\le\Rij\le219\kpc$)}} \\
+\quad \cgfour{} detections & \val{hic_alf_win_cg_det}/\val{hic_alf_win_cg_n} (\val{hic_alf_win_cg_rate}) & \val{hic_fas_win_cg_det}/\val{hic_fas_win_cg_n} (\val{hic_fas_win_cg_rate}) \\
+\quad \controlfour{} detections & \val{hic_alf_win_ctrl_det}/\val{hic_alf_win_ctrl_n} (\val{hic_alf_win_ctrl_rate}) & \val{hic_fas_win_ctrl_det}/\val{hic_fas_win_ctrl_n} (\val{hic_fas_win_ctrl_rate}) \\
+\quad Detection \cgfour{}$-$\controlfour{} (pts) & \val{hic_alf_det_cg_delta} \val{hic_alf_det_cg_delta_ci} & \val{hic_fas_det_cg_delta} \val{hic_fas_det_cg_delta_ci} \\
+\quad Tobit $\Delta\log M_{\rm HI}$ \cgfour{}$-$\controlfour{} (dex) & \val{hic_alf_tobit_cg_delta} \val{hic_alf_tobit_cg_delta_ci} & \val{hic_fas_tobit_cg_delta} \val{hic_fas_tobit_cg_delta_ci} \\
+\bottomrule
+\end{tabular}
+\tablefoot{Intervals are 95\% percentiles from 3\,999 joint physical-host bootstrap draws;
+all Tobit fits converged on every draw (\val{hic_alf_tobit_all_fail} and
+\val{hic_fas_tobit_all_fail} failures). Positive $\Delta\log M_{\rm HI}$ denotes more \HI{}
+than the xGASS optical expectation; negative values denote \HI{} deficiency.}
+\end{table*}
+
+The positive control passes decisively in both surveys: at fixed core size, mass, richness,
+redshift, and search area, the quartet \HI{} detection probability increases by
+\val{hic_alf_det_fsf_slope} percentage points \val{hic_alf_det_fsf_slope_ci} per unit increase
+in $f_{\rm SF}$ in ALFALFA and by \val{hic_fas_det_fsf_slope} points
+\val{hic_fas_det_fsf_slope_ci} in FASHI~DR2. In ALFALFA the left-censored Tobit residual
+$\Delta\log M_{\rm HI}$ shows virtually zero remaining slope on $f_{\rm SF}$
+(\val{hic_alf_tobit_fsf_slope}\,dex \val{hic_alf_tobit_fsf_slope_ci}), verifying that the
+xGASS expected-mass scaling removes the optical composition trend accurately; in the deeper
+FASHI~DR2 catalogue a residual slope on $f_{\rm SF}$ persists
+(\val{hic_fas_tobit_fsf_slope}\,dex \val{hic_fas_tobit_fsf_slope_ci}), reflecting the deeper
+sensitivity to gas-poor quenched cores relative to star-forming ones.
+
+Across all parent cores, the two independent surveys converge closely on a mild
+compactness-driven \HI{} deficit at fixed optical composition and union area: the censored
+Tobit slope of $\Delta\log M_{\rm HI}$ with $\log_{10}\Rij$ is
+\val{hic_alf_tobit_rij_slope}\,dex/dex \val{hic_alf_tobit_rij_slope_ci} in ALFALFA and
+\val{hic_fas_tobit_rij_slope}\,dex/dex \val{hic_fas_tobit_rij_slope_ci} in FASHI~DR2, with
+matching binary detection slopes (\val{hic_alf_det_rij_slope} \val{hic_alf_det_rij_slope_ci}
+and \val{hic_fas_det_rij_slope} \val{hic_fas_det_rij_slope_ci} points/dex). Denser group cores
+as a whole therefore retain slightly less atomic gas at fixed star-forming fraction than wider
+cores—mirroring the compactness-driven early-type trend established in Paper~II.
+
+In the exact-match common window ($94\le\Rij\le219\kpc$), the adjusted gas-mass contrasts in
+both surveys are consistent with zero. With FASHI~DR2's near-complete coverage
+(\val{hic_fas_win_cg_det}/\val{hic_fas_win_cg_n}
+\cgfour{} vs \val{hic_fas_win_ctrl_det}/\val{hic_fas_win_ctrl_n} \controlfour{}, with
+\val{hic_fas_win_cg_amb} and \val{hic_fas_win_ctrl_amb} ambiguous detections), the adjusted
+\cgfour{}~$-$~\controlfour{} contrast is \val{hic_fas_tobit_cg_delta}\,dex
+\val{hic_fas_tobit_cg_delta_ci} in the left-censored Tobit model and
+\val{hic_fas_det_cg_delta} points \val{hic_fas_det_cg_delta_ci} in detection probability.
+ALFALFA (\val{hic_alf_win_cg_det}/\val{hic_alf_win_cg_n} vs
+\val{hic_alf_win_ctrl_det}/\val{hic_alf_win_ctrl_n}) gives a mass contrast of
+\val{hic_alf_tobit_cg_delta}\,dex \val{hic_alf_tobit_cg_delta_ci} and a detection contrast
+of \val{hic_alf_det_cg_delta} points \val{hic_alf_det_cg_delta_ci}. Its reverse
+Kaplan--Meier medians are \val{hic_alf_km_med_cg} and \val{hic_alf_km_med_ctrl}\,dex,
+respectively. The lower endpoints of the separate 95\% mass intervals are
+\val{hic_fas_tobit_cg_delta_lo}\,dex for FASHI~DR2 and \val{hic_alf_tobit_cg_delta_lo}\,dex
+for ALFALFA. These limits depend on the catalogue-based noise estimates and the adopted
+line width for undetected cores.
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[name=panelA,width=.43\textwidth,height=5.6cm,xmode=log,log basis x=10,
+  xmin=55,xmax=620,ymin=-2,ymax=92,
+  xtick={60,94,150,219,400},xticklabels={60,94,150,219,400},
+  xlabel={Median projected pair separation $\Rij$ (kpc)},
+  ylabel={Quartet \HI{} detection rate (\%)},
+  legend style={at={(0.02,0.98)},anchor=north west,font=\scriptsize,draw=none,fill=white,fill opacity=0.85},
+  tick label style={font=\small},label style={font=\small}]
+\fill[gray!12] (axis cs:94,-2) rectangle (axis cs:219,92);
+\draw[gray!45,densely dotted] (axis cs:94,-2)--(axis cs:94,92);
+\draw[gray!45,densely dotted] (axis cs:219,-2)--(axis cs:219,92);
+% ALFALFA Control4C raw
+\addplot+[color=blue!70!black,mark=*,mark size=1.8pt,thick,
+  error bars/.cd,y dir=both,y explicit]
+  table[x=rij_med,y=det_pct,y error=det_err,
+        row sep=newline,col sep=space,
+        restrict expr to domain={\coordindex}{0:4}] {figures/hi_cores.dat};
+\addlegendentry{ALFALFA \controlfour{}}
+% ALFALFA CG4 window
+\addplot+[only marks,color=blue!70!black,mark=square*,mark size=2.6pt,
+  error bars/.cd,y dir=both,y explicit]
+  table[x=rij_med,y=det_pct,y error=det_err,
+        restrict expr to domain={\coordindex}{5:5}] {figures/hi_cores.dat};
+\addlegendentry{ALFALFA \cgfour{} (window)}
+% FASHI DR2 Control4C raw
+\addplot+[color=orange!80!black,mark=triangle*,mark size=2.1pt,thick,dashed,
+  error bars/.cd,y dir=both,y explicit]
+  table[x=rij_med,y=det_pct,y error=det_err,
+        restrict expr to domain={\coordindex}{6:10}] {figures/hi_cores.dat};
+\addlegendentry{FASHI~DR2 \controlfour{}}
+% FASHI DR2 CG4 window
+\addplot+[only marks,color=orange!80!black,mark=diamond*,mark size=2.8pt,
+  error bars/.cd,y dir=both,y explicit]
+  table[x=rij_med,y=det_pct,y error=det_err,
+        restrict expr to domain={\coordindex}{11:11}] {figures/hi_cores.dat};
+\addlegendentry{FASHI~DR2 \cgfour{} (window)}
+% Offset confusion floor
+\addplot+[color=black!60,mark=none,densely dashed,thick]
+  table[x=rij_med,y=conf_pct,restrict expr to domain={\coordindex}{6:10}] {figures/hi_cores.dat};
+\addlegendentry{Offset confusion ($\approx1$--$2\%$)}
+\node[anchor=north east,font=\scriptsize\bfseries] at (axis cs:580,88) {(a)};
+\end{axis}
+
+\begin{axis}[at={(panelA.east)},anchor=west,xshift=2.65cm,
+  width=.38\textwidth,height=5.6cm,axis x line*=bottom,axis y line*=left,
+  xmin=-0.65,xmax=0.85,ymin=0.2,ymax=5.8,
+  xtick={-0.5,0,0.5},ytick={1,3,5},
+  yticklabels={Residual $f_{\rm SF}$\\(dex/unit),$\log\Rij$ slope\\(dex/dex),\cgfour{}$-$\controlfour{}\\(dex)},
+  yticklabel style={align=right,font=\small},
+  xlabel={Left-censored Tobit $\Delta\log M_{\rm HI}$ estimate},
+  legend style={at={(0.98,0.98)},anchor=north east,font=\scriptsize,draw=none,fill=white,fill opacity=0.85},
+  tick label style={font=\small},label style={font=\small}]
+\draw[densely dashed,gray] (axis cs:0,0.2)--(axis cs:0,5.8);
+\draw[gray!40] (axis cs:-0.65,2.0)--(axis cs:0.85,2.0);
+\draw[gray!40] (axis cs:-0.65,4.0)--(axis cs:0.85,4.0);
+\addplot+[only marks,mark=*,mark size=2.2pt,color=blue!70!black,
+  error bars/.cd,x dir=both,x explicit]
+  table[x=est,y=row,x error minus=minus,x error plus=plus,
+        restrict expr to domain={\coordindex}{0:2}] {figures/hi_contrasts.dat};
+\addlegendentry{ALFALFA~$\alpha.100$}
+\addplot+[only marks,mark=triangle*,mark size=2.4pt,color=orange!80!black,
+  error bars/.cd,x dir=both,x explicit]
+  table[x=est,y=row,x error minus=minus,x error plus=plus,
+        restrict expr to domain={\coordindex}{3:5}] {figures/hi_contrasts.dat};
+\addlegendentry{FASHI~DR2}
+\node[anchor=south west,font=\scriptsize\bfseries] at (axis cs:-0.60,0.4) {(b)};
+\end{axis}
+\end{tikzpicture}
+\caption{Registered \HI{} analysis of the frozen parent cores in ALFALFA~$\alpha.100$ (blue)
+and FASHI~DR2 (orange), treated separately in heliocentric velocity. \emph{(a)} Raw quartet
+\HI{} detection rate versus median projected pair separation $\Rij$ for \controlfour{} cores
+(connected markers) with exact-match \cgfour{} cores in the common window (shaded,
+$94\le\Rij\le219\kpc$) overlaid and the geometry-preserving offset beam-confusion floor shown
+near the bottom ($\approx1$--$2\%$). Error bars show 95\% binomial intervals. \emph{(b)}
+Adjusted left-censored Tobit regression estimates and 95\% host-bootstrap intervals for the
+\cgfour{}~$-$~\controlfour{} contrast in the common window (top), the compactness slope per dex
+of $\Rij$ across all footprint cores (middle), and the residual $f_{\rm SF}$ slope after
+subtracting the xGASS optical expectation (bottom).}
+\label{fig:hi}
+\end{figure*}

@@ -1,17 +1,49 @@
 \section{Prospects for an independent test with DESI}
 \label{sec:outlook}
 
-The DESI Bright Galaxy Survey can extend the BGG luminosity and three-magnitude selection
-to $z=\val{zmax_bgs}$. At the imaging magnitude limit, complete quartets can receive
-Galaxy Zoo DESI scores over \val{gz_volume_fraction} of the additional volume. Two
-scalings from quartet densities give central projections of \val{route1_window_central}
-and \val{route2_window_central} usable non-split quartets in DR1. At that sample size,
-a stand-alone test for an ellipticity interaction of 0.05 has a projected power of only
-\val{power_dr1_n90_d05} for 90 quartets.
+The SDSS parent catalogue contains only \val{census_window_cg_cores} exact-match compact
+quartets in the common separation interval, imposing a hard statistical wall: resolving a
+modest residual of $+4$ to $+5$ percentage points in early-type fraction, a $+8$ point
+external-neighbour isolation contrast, or a $-0.05$ shift in quenched-satellite ellipticity
+requires roughly an order of magnitude more independent hosts. The Dark Energy Spectroscopic
+Instrument (DESI) Bright Galaxy Survey (BGS) provides the natural independent volume, and
+\citet{Callen+26} have already released the first Hickson-like compact-group catalogues from
+DESI~DR1.
 
-The proposed Paper~IV design follows the smooth-satellite fraction, the external-only
-isolation contrast, and the shape difference of older satellites through DR1, DR2 and
-the final survey. Repeated observations of the same host can change its membership by
-adding a fourth galaxy or revealing a fifth neighbour. That migration must enter the
-selection model. The projected sample sizes are design estimates. The independent
-galaxy properties remain blinded pending time-stamped registration.
+Matching our BGG luminosity cut and three-magnitude satellite depth extends the volume-limited
+quartet sample from the SDSS ceiling ($z=0.0452$) out to $z=\val{zmax_bgs}$, providing a
+strictly disjoint higher-redshift shell ($0.0452<z_{\rm BGG}\le\val{zmax_bgs}$). At the Legacy
+Surveys imaging limit ($r<19$), complete quartets receive Galaxy Zoo DESI classifications over
+\val{gz_volume_fraction} of this additional volume. Two independent density scalings project
+central yields of \val{route1_window_central} and \val{route2_window_central} usable non-split
+compact quartets in the common compactness window of DESI~DR1 alone. At that sample size, a
+stand-alone DR1 test for a $-0.05$ ellipticity interaction among older satellites achieves a
+statistical power of only \val{power_dr1_n90_d05} (for 90 quartets), confirming that DR1
+cannot serve as a standalone confirmatory test for subtle residuals.
+
+The draft protocol for Paper~IV proposes a sequential test spanning DESI~DR1 (calibration
+and first interim look), DR2 (second interim look), and the final survey. It proposes three
+primary contrasts, with the spending rule and test weights to be fixed before registration.
+\begin{enumerate}
+  \item the residual smooth-satellite fraction in compact quartets versus \controlfour{} cores
+        at $\Rij=150\kpc$;
+  \item the parent-first external-only versus internal-only isolation contrast
+        (Sect.~\ref{sec:isolation}); and
+  \item the old-satellite ellipticity interaction under the DESI-transportable definition
+        ($D_n4000\ge1.6$, $R_e\ge1.85\kpc$, $M_r\le-19.31$; Sect.~\ref{sec:structure}).
+\end{enumerate}
+Crucially, DESI fibre collisions below $\sim72''$ suppress close pairs and vary with tile
+overlap $N_{\rm tile}$ \citep{Callen+26}. Around our SDSS cores, DESI~DR1 already supplies
+\val{zc_desi_fill} of the known low-redshift galaxies missing from the Lim catalogue inside its
+footprint (Sect.~\ref{sec:measurements}), so the overlap of the two surveys below $z=0.0452$
+can calibrate the DESI pair losses against an independent fibre-collision pattern. Repeated passes between DR1 and subsequent data
+releases will both recover missing fourth members and reveal fifth neighbours that alter
+isolation classifications. Modelling this selection and cell-migration matrix in the
+fibre-collided DESI mocks before unblinding is therefore essential. The SDSS completeness
+check queried DESI redshifts up to $z=0.05$, overlapping the lower edge of the proposed
+shell. Its initial imaging extract included Tractor measurements for background sources
+in the cones. Those measurements were used only to check possible fragments among incoming
+low-redshift members. No Paper~IV outcome contrast has been evaluated. Alongside the DESI
+programme, our open parent-first \controlfour{} framework and
+frozen SDSS catalogue can be applied immediately to external compact-group samples such as the
+non-isolated S-PLUS systems of \citet{Montaguth+25,Montaguth+26a,Montaguth+26b}.

@@ -1,0 +1,11 @@
+{
+  "fetched_date": "2026-12-04",
+  "n_matched_total": 2290,
+  "n_newly_fetched": 1399,
+  "n_reused_wp0": 891,
+  "n_targets": 2292,
+  "registry_id": "R-2026-09",
+  "sha256": "85fc2fb1ab4705342d161f491c17b2c989d5ab3ea4d311e61ae8624c4c42c04c",
+  "table": "ls_dr9.tractor",
+  "tap_url": "https://datalab.noirlab.edu/tap/sync"
+}

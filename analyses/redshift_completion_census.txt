@@ -1,0 +1,72 @@
+A. Galaxies absent from Lim and redshifts recovered
+   clean photometric parent (SDSS r<17.77 with a clean LS DR9 counterpart): 37248 distinct galaxies around 764 cores
+   cores whose BGG is found in its cone: 757/764
+   galaxies in those cones: 37047; absent from Lim: 4773 (12.9%); at r<17.5: 9.9%
+   absent fraction against the distance to the nearest photometric neighbour:
+     [ 0, 30) arcsec:   2707 galaxies, absent 32.9%
+     [30, 55) arcsec:   3730 galaxies, absent 27.5%
+     [55, 90) arcsec:   5984 galaxies, absent 8.0%
+     [90, inf) arcsec:  24626 galaxies, absent 9.6%
+   absent galaxies: 4773; with a redshift from any source 60.3%
+     first source sdss  :  1531
+     first source desi  :   376
+     first source lamost:   348
+     first source ned   :   623
+   SDSS DR17 recoveries lie behind the cores: median z = 0.223
+   recovered at z < 0.06: 794 {'desi': 376, 'ned': 313, 'lamost': 94, 'sdss': 11}
+   possible duplicates of a Lim galaxy (< 6 arcsec, |dz| < 0.003): 7
+   cones with at least one good DESI DR1 redshift: 525/757
+   Lim galaxies re-observed by DESI DR1: 13.6%
+   low-z holes outside DESI DR1: 118, filled by DESI 0%, NED only 88
+   low-z holes inside DESI DR1: 637, filled by DESI 60%, NED only 197
+   cores inside GAMA G09/G12/G15: 16 (CG4: 3)
+
+B. Cores whose roster changes with the recovered redshifts
+   check, recomputed against frozen R_ij: median |difference| = 0.00 kpc
+   changed cores: 110/757 (14.5%); by sample {'Control4C': 107, 'unmatched': 2, 'CG4': 1}
+   median relative change of R_ij: -29.2%
+   incoming members: 123; sources {'desi': 44, 'ned': 41, 'lamost': 12, 'desi+lamost': 4, 'desi+ned': 3, 'sdss': 3, 'lamost+ned': 2, 'desi+ned+sdss': 1}
+   migration between R_ij bins (rows: frozen roster; columns: completed roster):
+   bin_new  <94  94-219  219-450  >450  All
+   bin_old                                 
+   <94        8       0        0     0    8
+   94-219    11      14        1     0   26
+   219-450    2      17       31     2   52
+   >450       0       1       13    10   24
+   All       21      32       45    12  110
+   cores below 94 kpc: 46 -> 59; window cores that move below 94 kpc: 11
+   window cores whose roster changes: 26 (CG4: 0)
+
+C. Approximate isolation of the changed cores that end below 94 kpc
+    Group    sample  rij_old  rij_new  theta_G  cone  ratio_conc  ratio_with_noz       sources
+     5217 Control4C      130       33     37.6   360        6.20            6.20          desi
+      229 Control4C      263       37     37.9   907        5.11            5.11          desi
+     1743 Control4C      130       54     61.2   528        4.90            0.62           ned
+     7386 Control4C      201       50     66.2   844        3.00            3.00          desi
+        1 Control4C       68       54    105.2   394        2.88            2.88          desi
+      526 Control4C      101       74     80.8   391        2.80            2.80           ned
+      129 Control4C      123       81    115.9   572        2.59            2.59          desi
+      225       CG4       73       62     74.2   320        2.29            2.29        lamost
+      726 Control4C       99       76     77.2   360        2.20            2.20           ned
+      641 Control4C       71       60     92.9   388        1.97            1.97           ned
+        5 Control4C       81       44     94.6   378        1.87            1.87           ned
+      576 Control4C      105       74     68.3   267        1.86            1.86          desi
+     1497 Control4C      157       66     95.4   458        1.82            1.82    lamost+ned
+     5050 Control4C      398       21     25.2   939        1.63            1.63 desi+ned+sdss
+     1754 Control4C      183       60     92.5   855        1.37            1.37   desi+lamost
+      482 Control4C       80       54     57.8   249        1.31            1.31        lamost
+     1301 Control4C       44       39     39.0   134        1.31            1.31          sdss
+      293 Control4C      205       82    187.7  1307        1.26            1.26        lamost
+      100 Control4C       90       62     83.1   276        1.20            1.20          desi
+     5500 Control4C       75       64     89.0   267        0.85            0.85           ned
+      888 Control4C      175       82    152.9  1077        0.79            0.79          desi
+   isolated (concordant neighbours only): 4/21; counting neighbours without redshift as well: 3
+
+D. Possible shreds among the incoming members
+   incoming members: 123; closer than 2 r50 to an existing member: 2; distance quantiles (5, 25, 50 %): [ 17.6  44.1 130.3] arcsec
+
+E. Window satellites with a companion absent from Lim (R-2026-05 classes, attrition only)
+   window satellites in the R-2026-05 roster: 653; observed P30: 28
+   non-P30 satellites that a recovered companion (< 30 kpc, <= 300 km/s) would make P30: 11 {'Control4C': 9, 'CG4': 2}
+   non-P30 satellites with a companion < 30 kpc still without redshift: 15 {'Control4C': 12, 'CG4': 3}
+   reference satellites: 211; with a companion absent from Lim < 100 kpc: 18 (recovered and within 1000 km/s 10, without redshift 5); < 30 kpc: 3

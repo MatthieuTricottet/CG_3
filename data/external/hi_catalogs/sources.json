@@ -1,0 +1,20 @@
+{
+  "fetched_date": "2026-12-04",
+  "files": {
+    "alfalfa_a100.csv": {
+      "bytes": 4000881,
+      "lines": 31503,
+      "reference": "Haynes et al. (2018), ApJ, 861, 49 (ALFALFA alpha.100, Codes 1 & 2)",
+      "sha256": "a029d2786d0c41098777f1c2a17d2a4c993d1654a5144618b7998a537d6bdcd6",
+      "url": "https://egg.astro.cornell.edu/alfalfa/data/a100files/a100.code12.table2.190808.csv"
+    },
+    "fashi_dr1.csv": {
+      "bytes": 9981883,
+      "lines": 41743,
+      "reference": "Zhang et al. (2024), SCPMA, 67, 219511 (FASHI DR1 Table 2)",
+      "sha256": "e0346a4bedba17630d52f364676417a0fb270777ec3bcf62d57b2efddc6712a6",
+      "url": "https://raw.githubusercontent.com/zcp521/zcp521.github.io/master/img/Table2-FASHI_extragalactic_HI_source_catalog.csv"
+    }
+  },
+  "registry_id": "R-2026-08"
+}

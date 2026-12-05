@@ -1,27 +1,42 @@
-% What the selection alone produces. Values: claude_pilote_orientation_jouet and
-% claude_analyse_orientation_split (orientation toy model), gemini_test_concentration_jouet
-% (scatter in concentration), claude_purete_compagnon (purity of a projected companion),
-% claude_verif_donnees_reelles (R_ij - sigma_v anticorrelation), claude_chiffres_cadrage (NFW radii).
 \section{What the selection alone produces}
 \label{sec:selection}
 
-Toy models of triaxial hosts populated with satellites that do not interact, observed from random
-directions, tell what the CG criteria produce by themselves. In the triaxial model, cores that pass
-the CG criteria at fixed $\Rij$ are seen slightly closer to the major axis of their halo
-($\Delta|\cos\theta| = \val{triaxial_coslos_rij}$, \val{triaxial_coslos_rij_ci}) and have a lower
-line-of-sight velocity dispersion ($\val{triaxial_sigv_rij}\kms$, \val{triaxial_sigv_rij_ci}).
-An E fraction that depends only on the 3D position of a satellite differs between CG-like and
-ordinary cores by \val{triaxial_pe_iso_rij}~points (\val{triaxial_pe_iso_rij_ci}) at fixed $\Rij$,
-and by \val{triaxial_pe_iso_rijm}~points (\val{triaxial_pe_iso_rijm_ci}) once host mass is matched
-as well. A scatter of 0.25\,dex in the concentration of the satellite distribution leaves this
-conclusion unchanged (\val{conc25_pe_iso_rijm}~points, \val{conc25_pe_iso_rijm_ci}).
+Before attributing any residual contrast between compact quartets and ordinary cores to local
+interactions, we must verify how much signal can arise purely from projection and geometric
+selection inside non-interacting dark-matter haloes. We therefore built Monte Carlo toy models
+of triaxial haloes populated with non-interacting satellites whose intrinsic morphological
+probabilities depend solely on three-dimensional halo-centric radius, observed from random
+lines of sight and subjected to Hickson-like compactness and isolation filters.
 
-Orientation does not explain the anticorrelation between $\Rij$ and the velocity dispersion of the
-quartet found in Paper~I: the toy model gives a Spearman coefficient of
-\val{triaxial_spearman_rij_sigv}, while the \controlfour{} quartets give
-\val{spearman_rij_sig4}. In the data, the anticorrelation is mostly carried by richness: at fixed
-number of eligible members, the partial coefficient falls to \val{partial_given_nelig}.
+In the triaxial model, at matched $\Rij$ and host mass, cores passing the compact-group criteria
+are seen slightly more side-on than ordinary cores ($\Delta|\cos\theta|=\val{triaxial_coslos_rijm}$,
+\val{triaxial_coslos_rijm_ci}, where $\theta$ is the angle between the line of sight and the major
+axis of the halo): isolation disfavours views along the major axis, because the other members of
+the host then project into the isolation annulus. Their line-of-sight velocity dispersion differs
+by \val{triaxial_sigv_rijm}\kms{} (\val{triaxial_sigv_rijm_ci}), and an intrinsic early-type
+fraction that depends only on 3D radius differs by \val{triaxial_pe_iso_rijm} percentage points
+(\val{triaxial_pe_iso_rijm_ci}), consistent with zero. We quote only contrasts matched in host
+mass as well: matched in $\Rij$ alone, the toy model gives compact-like cores less massive hosts,
+which the data do not support. Introducing a 0.25\,dex scatter in the concentration of the
+satellite radial profile (testing whether compact selection preferentially picks early-assembled,
+high-concentration haloes) leaves this null unchanged (\val{conc25_pe_iso_rijm} points,
+\val{conc25_pe_iso_rijm_ci}). In this model, halo triaxiality and concentration scatter therefore
+do not generate a false morphological excess once $\Rij$ and host mass are controlled. The model
+has no bound pairs, no substructure and no velocity interlopers; these require mock light cones.
 
-In the same toy hosts, \val{purity_r30_dv300} of projected companions within $30\kpc$
-and $|\Delta v|<300\kms$ lie within $60\kpc$ in three dimensions. This illustrates how
-line-of-sight depth can dilute a disturbance signal even for velocity-concordant pairs.
+Projection geometry likewise fails to explain the anticorrelation between $\Rij$ and quartet
+velocity dispersion $\sigma_4$ reported in Paper~I: the triaxial toy model produces a
+negligible Spearman coefficient of \val{triaxial_spearman_rij_sigv}, whereas the real
+\controlfour{} quartets give \val{spearman_rij_sig4}. In the SDSS data, this anticorrelation
+is primarily driven by host richness: at fixed number of eligible host members $N_{\rm elig}$,
+the partial rank correlation drops to \val{partial_given_nelig}. Richer, more massive haloes
+both have higher velocity dispersions and place their three nearest satellites at smaller
+projected radii around the BGG.
+
+Finally, the same non-interacting toy haloes quantify the three-dimensional purity of our
+spectroscopic close-pair class (Sect.~\ref{sec:optical}). Even when a companion lies within
+$r_p<30\kpc$ in projection and $|\Delta v|<300\kms$ in velocity, only \val{purity_r30_dv300}
+of such pairs lie within $60\kpc$ in three dimensions inside a group halo. Line-of-sight
+projection within the host potential therefore dilutes both the spectroscopic pair contrast
+and the mean image-disturbance response, underscoring why physical encounters must be
+calibrated empirically rather than inferred from projected separations alone.
