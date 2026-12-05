@@ -29,6 +29,16 @@ l'objet d'une nouvelle entrée qui renvoie à l'ancienne et en donne la raison.
 
 ## Entrées
 
+### R-2026-15 — Sensibilité des fréquences P30 aux redshifts encore manquants
+
+- **Inscription.** 5 décembre 2026, Codex. Audit de sensibilité de la branche optique (R-2026-12 et R-2026-14). Deux contrastes déjà définis, une seule analyse de sensibilité par contraste.
+- **Question.** Quelle plage de différences ajustées CG4 moins Control4C les redshifts encore inconnus autorisent-ils dans le catalogue photométrique gelé ? Quel spectre aurait le plus de poids dans chaque contraste ?
+- **Échantillon.** Les 653 satellites des deux bras exacts dans la fenêtre 94–219 kpc. Reprendre les coupes, les six covariables et les deux recherches complétées, avec puis sans les trois autres membres du quartet. Dans chaque recherche, seul un satellite sans compagnon lent confirmé et avec au moins un candidat photométrique éligible sans redshift peut changer de classe. Un candidat est une galaxie distincte absente de Lim, à moins de 30 kpc, sélectionnée en magnitude selon R-2026-12.
+- **Calcul.** Le coefficient OLS de l'étiquette est une somme pondérée des indicatrices P30. En laissant chaque indicatrice inconnue prendre 0 ou 1, sommer les contributions négatives pour la borne basse et les positives pour la borne haute. Ce sont des bornes au niveau satellite, éventuellement conservatrices si un même voisin intervient plusieurs fois. Recalculer les poids et les deux extrêmes à chacun des 3 999 tirages par hôte de R-2026-12 (graine 20261205). Rapporter séparément les extrêmes dans l'échantillon et l'enveloppe des percentiles 2,5 % de la borne basse et 97,5 % de la borne haute. Cette enveloppe décrit la sensibilité à l'échantillonnage et aux classifications permises.
+- **Vérifications.** Retrouver les contrastes spectroscopiques des deux analyses, ainsi que le scénario « tous les candidats » de R-2026-12. Contrôler les bornes par énumération sur données synthétiques. Le contrôle positif de la détection des configurations lentes est celui de R-2026-12.
+- **Décision et suivi.** Distinguer un signe conservé pour toutes les classifications sur l'échantillon d'un signe conservé dans l'enveloppe bootstrap. La portée est limitée aux candidats recensés. Fournir identifiants, coordonnées et influence par satellite et par candidat pour préparer un suivi spectroscopique. L'influence est la variation du coefficient si le satellite bascule vers P30, sans probabilité imputée.
+- **Producteur.** `codex_p30_sensitivity` (clés `p30s_`).
+
 ### R-2026-04 — Gel descriptif du parent SDSS (papier III, semaine 1)
 
 - **Inscrite le 4 décembre 2026 par Codex.** Le commit d'inscription précède la construction des tables. Un seul recensement descriptif, sans test de contraste.
