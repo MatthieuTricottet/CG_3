@@ -82,6 +82,13 @@ Elles ne comptent comme inscrites qu'une fois complétées, datées et commitée
 - **Contraste et covariables :** à $R_{\rm BGG}$ et $R_{ij}$ fixés.
 - **À compléter :** définition de l'isolement, inférence, producteur.
 
+### R-2026-16 — Recherche de spectres publics pour les trois voisins prioritaires
+
+- **Inscription.** 6 décembre 2026, Codex. Suivi descriptif de R-2026-15. Les trois cibles sont fixées avant consultation par leur influence absolue dans le catalogue gelé (voisins de Lim 1248, 1685 et 3859).
+- **Archives.** Chercher par position dans les spectres SDSS (DR19 et archive DR17) et DESI DR1, à moins de 3 secondes d'arc de chaque candidat. Interroger également le satellite de référence comme contrôle de position et de vitesse. Côté DESI le serveur exclut toute la coquille du papier IV, en ne retournant que les galaxies à redshift positif inférieur ou égal à 0,0452 ou supérieur à 0,0969. Collecter seulement position, identifiant, redshift et indicateurs de fiabilité. Une absence dans ce domaine est un résultat de recherche limité à l'archive et aux coupes.
+- **Attribution.** Exiger un spectre de galaxie de bonne qualité (SDSS zWarning nul ; DESI primaire, ZWARN nul, DELTACHI2 > 40 et COADD_FIBERSTATUS nul), centré sur le candidat, hors du rayon de 3 secondes d'arc du satellite. Vérifier les autres sources photométriques proches du centre de la fibre et que les mesures fiables multiples concordent sur la classe P30. Une association ambiguë ou un service indisponible ne classe pas la cible. Reconstituer le contrôle SDSS aux positions des satellites avec un écart inférieur à 300 km/s de leur redshift héliocentrique gelé.
+- **Décision.** Un redshift fiable classe le voisin selon le seuil de 300 km/s de R-2026-12. Conditionner alors les deux plages dans l'échantillon de R-2026-15 aux classifications obtenues. Si aucune cible n'est classée, garder les bornes précédentes et fournir les paramètres nécessaires au pointage. Archiver les requêtes, leurs réponses et le statut des trois cibles ; aucun nouveau contraste.
+
 ## Analyses antérieures au registre
 
 Les scripts du brainstorm (30 novembre – 4 décembre 2026) ont été lancés avant
