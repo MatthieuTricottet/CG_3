@@ -1,0 +1,19 @@
+=== 0. Positive Control: GZ1 (E/S) <-> GZ DESI (smooth/featured >= 0.8) Bridge (M_r <= -19.31) ===
+  Window M_r <= -19.31 retention: 92.3%
+  Dual-decisive satellites: N=418 | exact agreement=98.8%, kappa=0.917, P(smooth|GZ1 E)=93.8%, P(smooth|GZ1 S)=0.8%
+
+=== 1. Paper IV Contrast (i): GZ DESI smooth at 150 kpc (94-219 kpc, M_r <= -19.31) ===
+  Decisive smooth (>=0.8): N=118 (16 CG4, 102 Ctrl4C, 97 hosts, fail=23): -4.8 [-23.2, +23.5] pts
+  Continuous SFSM (N=598): +0.4 [-4.1, +5.0] pts
+
+=== 2. Paper IV Contrast (ii): Parent-first isolation in GZ DESI smooth (M_r <= -19.31) ===
+  Decisive smooth (N=228 cores, 8 ext-only, 36 iso):
+    Ext-only - Int-only (boot): -1.4 [-22.8, +28.4] pts | HC3: -1.4 [-30.8, +28.0] pts
+    Iso - Non-iso (boot):       -4.5 [-15.1, +6.3] pts
+  Continuous SFSM (N=486 cores, 20 ext-only): Ext-only - Int-only = +3.8 [-4.5, +11.7] pts
+  Binary cut discards 80.3% of window satellites (CI 5.1x wider) and 53.1% of isolation cores (CI 3.2x wider)
+
+=== 3. Paper IV Contrast (iii): Old-satellite ellipticity interaction (D_n4000>=1.6, R_e>=1.85 kpc, M_r<=-19.31) ===
+  N=533 satellites in 236 hosts (old CG4=54, old Ctrl4C=273)
+  eaxis | QxCG4 interaction: -0.084 [-0.189, +0.030] | Old CG4-Ctrl4C: -0.070 [-0.143, +0.004] (fail=0)
+  eps   | QxCG4 interaction: -0.066 [-0.157, +0.033] | Old CG4-Ctrl4C: -0.055 [-0.114, +0.005] (fail=0)
