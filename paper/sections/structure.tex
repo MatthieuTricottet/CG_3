@@ -30,12 +30,17 @@ and \val{striso_win_sf_ctrl} in \controlfour{}) show no rounding
 interaction of \val{striso_win_int_e_pm} in ellipticity and
 \val{striso_win_int_n_pm} in S\'ersic index.
 
-Two caveats temper this exploratory finding. First, the interaction weakens substantially when
-re-evaluated under the spectroscopic definition transportable to DESI ($D_n4000\ge1.6$,
-$R_e\ge1.85\kpc$, $M_r\le-19.31$; \val{striso_desi_ref_n} satellites, with
-\val{striso_desi_ref_old_cg} old \cgfour{} and \val{striso_desi_ref_old_ctrl} old
-\controlfour{} satellites): the old-satellite contrast becomes \val{striso_desi_ref_old_cg_e_pm} and the interaction drops to \val{striso_desi_ref_int_e_pm} (consistent with the pilot SDSS-shape check,
-\val{int_edev_old_diff_pm}). Second, a winner's-curse sensitivity
+Two caveats temper this exploratory finding. First, its amplitude under the spectroscopic
+definition transportable to DESI ($D_n4000\ge1.6$, $R_e\ge1.85\kpc$, $M_r\le-19.31$;
+\val{striso_desi_ref_n} satellites, with \val{striso_desi_ref_old_cg} old \cgfour{} and
+\val{striso_desi_ref_old_ctrl} old \controlfour{} satellites) depends on the model. With
+covariate slopes shared by old and young satellites, the old-satellite contrast becomes
+\val{striso_desi_ref_old_cg_e_pm} and the interaction \val{striso_desi_ref_int_e_pm}
+(consistent with the pilot SDSS-shape check, \val{int_edev_old_diff_pm}). Letting every slope
+differ between old and young satellites and adding $\log(\theta_{\rm nn}/\theta_G)$, as proposed
+for Paper~IV (Sect.~\ref{sec:outlook}), gives \val{desib_c3_eps_old_pm} and
+\val{desib_c3_eps_int_pm} on the same satellites. The three interaction intervals overlap, so
+these data do not show whether the rounding weakens under the transportable definition. Second, a winner's-curse sensitivity
 calculation conditioning on selecting a nominally significant contrast from multiple shape
 and activity definitions yields a shrunk amplitude of \val{anomaly_cond_median_pm} (positive towards rounder quenched \cgfour{} satellites).
 
@@ -66,14 +71,16 @@ Contrast (adjusted OLS) & $N_{\rm sat}$ & $\Delta e_{\rm Tractor}$ (95\% CI) & $
 \quad Quenched ($\texttt{fracflux\_r}<0.05$) & \multicolumn{1}{c}{---} & \val{striso_win_q_clean_cg_e_pm} & \multicolumn{1}{c}{---} \\
 \quad Star-forming & \val{striso_win_sf_cg}+\val{striso_win_sf_ctrl} & \val{striso_win_sf_cg_e_pm} & \multicolumn{1}{c}{---} \\
 \quad Interaction Q$\times$\cgfour{} & \multicolumn{1}{c}{---} & \val{striso_win_int_e_pm} & \val{striso_win_int_n_pm} \\
-\quad DESI-transp.\ Old$\times$\cgfour{} & \val{striso_desi_ref_n} & \val{striso_desi_ref_int_e_pm} & \multicolumn{1}{c}{---} \\
+\quad DESI-transp.\ Old$\times$\cgfour{} (shared slopes) & \val{striso_desi_ref_n} & \val{striso_desi_ref_int_e_pm} & \multicolumn{1}{c}{---} \\
+\quad DESI-transp.\ Old$\times$\cgfour{} (free slopes) & \val{desib_c3_n} & \val{desib_c3_eps_int_pm} & \multicolumn{1}{c}{---} \\
 \bottomrule
 \end{tabular}
 \tablefoot{All models adjust for $\log\Rij$, $\log\max(R_{\rm BGG},1\kpc)$, $\log M_\star$,
-$\log N_{\rm elig}$, $\log M_{180}$, and $z$, with 95\% intervals from 3\,999 joint
+$\log N_{\rm elig}$, $\log M_{180}$, and $z$, with 95\% intervals from 3999 joint
 physical-host bootstrap draws (\val{striso_iso_bin_fail} singular draws). ``Clean'' requires
 $\texttt{fracflux\_r}<0.05$. DESI-transportable uses $D_n4000\ge1.6$, $R_e\ge1.85\kpc$, and
-$M_r\le-19.31$.}
+$M_r\le-19.31$; the free-slope row lets every slope differ between old and young satellites
+and adds $\log(\theta_{\rm nn}/\theta_G)$ (R-2026-18, Table~\ref{tab:desi_baselines}).}
 \end{table*}
 
 \subsection{Does core isolation explain satellite rounding?}

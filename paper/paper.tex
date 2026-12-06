@@ -6,9 +6,12 @@
 % pipeline instead, so that the text and the code can never disagree.
 %
 % Build: python -m cg3 --paper-only   (or: latexmk -pdf paper.tex from paper/)
-% Registered work: R-2026-04 (parent census), R-2026-05/06/12 (optical pairs, redshift completion,
-% and full-parent visual control), R-2026-07 (E/S0 radius), R-2026-08/10/13 (HI cores, FASHI DR2,
-% cross-survey validation), and R-2026-09 (structure vs isolation). R-2026-11 is descriptive.
+% Registered work: R-2026-04 (parent census), R-2026-05/06/12 (optical pairs, redshift
+% completion, full-parent visual control), R-2026-07 (E/S0 radius),
+% R-2026-08/10/13 (HI cores, FASHI DR2, cross-survey validation), R-2026-09 (structure vs
+% isolation), R-2026-14 (origin of P30 excess), and R-2026-15/16 (missing redshifts).
+% R-2026-17 (GZ DESI sub-votes) and R-2026-18 (DESI-transportable SDSS baselines) were
+% committed with their results (exploratory). R-2026-11 is descriptive.
 
 \documentclass{aa}
 
@@ -50,7 +53,7 @@
 
 % Author list and affiliations to be confirmed before submission.
    \author{Matthieu Tricottet\inst{1}\thanks{ORCID: \url{https://orcid.org/0009-0008-0062-4450}}
-           \and Gary A. Mamon\inst{2}\thanks{ORCID: \url{0000-0001-8956-5953}}
+           \and Gary A. Mamon\inst{2}\thanks{ORCID: \url{https://orcid.org/0000-0001-8956-5953}}
            }
 
 
@@ -67,32 +70,36 @@
   {Small projected separations select either interacting systems or dense cores of larger
    groups. Equally compact ordinary cores test whether compact-group selection isolates
    enhanced interactions, gas stripping, or structural change.}
-  {We compare close-companion frequency, calibrated optical disturbance, and quartet
-   neutral-hydrogen (\HI) content over a common core-size interval, and test how control
-   definition shapes isolation and structural contrasts.}
-  {We form one core per SDSS host before matching compact-group labels by four-member identity.
-   In the common window ($94\le\Rij\le219\kpc$) and across all \val{census_cores} hosts, we
-   pair Galaxy Zoo DESI disturbance scores with distinct spectroscopic pairs (before and after
-   SDSS fibre-collision completion) and appearance-matched velocity-discordant neighbours. We
-   analyse ALFALFA~$\alpha.100$ and FASHI~DR2 separately in heliocentric velocity with
-   left-censored Tobit models, cross-survey validation, and DR9 Tractor shape diagnostics.}
+  {We compare close-companion frequency, optical disturbance, and quartet neutral-hydrogen (\HI)
+   content at fixed core size, and test how control definition shapes isolation and structure.}
+  {We form one core per Sloan Digital Sky Survey (SDSS) host before matching compact-group
+   labels by four-member identity. In the common window ($94\le\Rij\le219\kpc$) and across
+   \val{census_cores} hosts, we pair Galaxy Zoo DESI disturbance scores with spectroscopic
+   pairs (before and after redshift completion) and appearance-matched velocity-discordant
+   neighbours. We analyse ALFALFA~$\alpha.100$ and FASHI~DR2 separately with left-censored
+   Tobit models, cross-survey checks, and DR9 Tractor shapes.}
   {Of \val{census_cores} cores, \val{census_window} lie in the common window
-   (\val{census_window_cg_cores} \cgfour{}, \val{census_window_control_cores} \controlfour{},
-   \val{census_window_other_cores} partial). \cgfour{} satellites show an excess of slow pairs
-   ($r_p<30\kpc$, $|\Delta v|\le300\kms$) of \val{opt_frequency_pm} points
-   (\val{optc_win_freq_pm} after redshift completion), while disturbance
-   differs by \val{opt_score_pm} points. Across all \val{optc_all_hosts} hosts,
-   matched physical pairs do not exceed velocity-discordant projections in disturbance
-   (\val{optc_vis_slow_delta_pm} slow; \val{optc_vis_fast_delta_pm} faster). In \HI{}, mutual Arecibo--FAST masses agree to
-   \val{hiv_mass_diff_med}\,dex and the \cgfour{}$-$\controlfour{} contrast is null
-   (\val{hic_alf_tobit_cg_delta_pm} ALFALFA;
-   \val{hic_fas_tobit_cg_delta_pm}\,dex FASHI~DR2), while halo
-   mass attenuates the all-core compactness slope. Restoring the full parent shifts the
-   isolation E-fraction contrast from \val{iso_frozen_control} to \val{iso_frozen_parent}
-   points, and quenched \cgfour{} rounding weakens under a DESI-transportable cut.}
-  {Compact quartets have more close companions without excess image disturbance or extra \HI{}
-   deficiency beyond equally compact ordinary cores. Visual-superposition dominance prevents
-   inverting $1-p_{\rm MNo}$ into an interacting fraction, motivating a blinded DESI test.}
+   (\val{census_window_cg_cores} compact quartets, \cgfour{}; \val{census_window_control_cores}
+   ordinary cores, \controlfour{}; \val{census_window_other_cores} partial). \cgfour{}
+   satellites show an excess of slow pairs ($r_p<30\kpc$, $|\Delta v|\le300\kms$) of
+   \val{opt_frequency_pm} points (\val{optc_win_freq_pm} after completion), driven by
+   intra-quartet pairs; it stays positive across missing-redshift assignments in this sample,
+   though its bootstrap envelope includes zero. Disturbance differs by \val{opt_score_pm}
+   points, near the \val{p30o_lim_expected_dy} this excess predicts. Across
+   \val{optc_all_hosts} hosts, projections alone raise the score by \val{optc_all_proj_pm}
+   points, and matched pairs are indistinguishable from projections
+   (\val{optc_vis_slow_delta_pm} slow; \val{optc_vis_fast_delta_pm} faster points). In \HI{},
+   Arecibo--FAST masses agree to \val{hiv_mass_diff_med}\,dex and \cgfour{}$-$\controlfour{} is
+   null (\val{hic_alf_tobit_cg_delta_pm}\,dex ALFALFA; \val{hic_fas_tobit_cg_delta_pm}\,dex
+   FASHI~DR2), while halo mass attenuates the compactness slope. Restoring the full parent
+   shifts the isolation E-fraction contrast from \val{iso_frozen_control} to
+   \val{iso_frozen_parent} points; whether quenched \cgfour{} rounding persists under a
+   DESI-transportable cut is model-dependent.}
+  {The confirmed close-pair excess lies within the selected quartets; outside companions add at
+   most \val{p30o_comp_nomember_freq_hi} points. Disturbance contrasts are null, and total \HI{}
+   contrasts exclude values below \val{hic_fas_tobit_cg_delta_lo}\,dex (FASHI~DR2). Strong projection sensitivity prevents the
+   disturbance score from measuring the interacting fraction directly, motivating an
+   independent DESI test.}
 
 \keywords{galaxies: groups: general -- galaxies: interactions -- galaxies: evolution --
           galaxies: structure -- methods: statistical}

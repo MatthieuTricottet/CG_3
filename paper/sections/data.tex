@@ -17,7 +17,8 @@ catalogue.
 
 Following Paper~II, $\Rij$ denotes the \emph{median} of the six pairwise projected physical
 separations among the four core members. For each pair we multiply its angular separation by
-the angular-diameter distance at the mean CMB redshift of the quartet, adopting a flat
+the angular-diameter distance at the mean cosmic microwave background (CMB) redshift of the
+quartet, adopting a flat
 \citet{Planck15} cosmology with $\Omega_{\rm m}=0.308$ and
 $H_0=67.8\kms\,\mathrm{Mpc}^{-1}$. Throughout this work, the common compactness interval is
 $94\le\Rij\le219\kpc$ (inclusive of both endpoints), corresponding to the intersection of the
@@ -29,7 +30,8 @@ and II contains \val{census_archive_cg} non-split modified Hickson compact quart
 (\cgfour{}; \citealt{DiazGimenez+18}), whose four members lie inside a single Lim host, and
 \val{census_archive_split} split systems \citep{Zheng&Shen21}, whose members span several Lim
 hosts. Because the historical \controlfour{} catalogue excluded any candidate core sharing even
-a single member with any of the 78 compact quartets (including splits), a parent core can
+a single member with any of the \val{census_archive_cg} non-split or
+\val{census_archive_split} split compact quartets, a parent core can
 reproduce neither historical label exactly. Across all \val{census_cores} parent hosts,
 \val{census_all_cg_cores} cores reproduce a \cgfour{} quartet identically,
 \val{census_all_control_cores} reproduce a \controlfour{} quartet identically, and
@@ -70,7 +72,9 @@ galaxies with $r<17.77$ and a clean Legacy Surveys DR9 counterpart, which remove
 photometry. Of these, \val{zc_absent} have no Lim entry within $3''$. The fraction reaches
 \val{zc_absent_nn_lt30} for galaxies with a photometric neighbour within $30''$ and
 \val{zc_absent_nn_30_55} at $30$--$55''$, against \val{zc_absent_nn_gt90} beyond $90''$. Later
-spectra from SDSS DR17, DESI DR1 \citep{DESI+26}, LAMOST \citep{Cui+12,Luo+15}, and NED supply
+spectra from SDSS~DR17, DESI~DR1 \citep{DESI+26}, the Large Sky Area Multi-Object Fiber
+Spectroscopic Telescope (LAMOST; \citealt{Cui+12,Luo+15}), and the NASA/IPAC Extragalactic
+Database (NED) supply
 \val{zc_lowz_n} redshifts below $z=0.06$ for the missing galaxies, while \val{zc_absent_without_z}
 of them still lack a redshift. With the recovered redshifts, \val{zc_roster_changed} cores
 (\val{zc_roster_changed_pct}) would change composition, including \val{zc_roster_changed_cg4}
@@ -85,7 +89,7 @@ for all \val{striso_total_sats} frozen SDSS parent satellites ($z\le0.0452$), ob
 \val{striso_tractor_matched} counterparts within $3''$ and \val{striso_free_shape} free-shape
 fits. A free shape requires a \texttt{DEV}, \texttt{EXP}, or \texttt{SER} model with positive
 half-light radius and finite ellipticity $e=(e_1^2+e_2^2)^{1/2}<1$, excluding unresolved
-(\texttt{PSF}) and round-exponential (\texttt{REX}) models. We also use SDSS DR12 MPA--JHU
+point-spread function (\texttt{PSF}) and round-exponential (\texttt{REX}) models. We also use SDSS~DR12 MPA--JHU
 $D_n4000$ and H$\delta_A$ spectral indices \citep{Kauffmann+03}, SDSS Galaxy Zoo~1
 morphologies \citep{Lintott+08}, deep-learning E/S0/late classifications
 \citep{DominguezSanchez2018} supplemented by \citet{Meert+15} and \citet{Nair&Abraham10}
@@ -120,7 +124,7 @@ Cores with four archived radio cones$^{b}$ & \val{census_window_cg_radio_target_
 \end{tabular}
 \tablefoot{$^{a}$Hosts with at least one satellite having a spectroscopic redshift, stellar
 mass, and GZ DESI disturbance score. $^{b}$Availability in the frozen 30~November~2026
-extracts; Sect.~\ref{sec:hi} and Sect.~\ref{sec:structure} use the subsequent full-parent
+extracts; Sects.~\ref{sec:hi} and~\ref{sec:structure} use the subsequent full-parent
 \HI{} and DR9 Tractor cross-matches covering all \val{census_cores} hosts (including Lim~2050
 and Lim~3073).}
 \end{table}
@@ -131,7 +135,7 @@ and Lim~3073).}
 Because satellites within the same group share a dark-matter halo and group-level covariates,
 the unit of statistical independence throughout this paper is the \emph{physical Lim host}.
 For the optical pair, \HI{}, and Tractor shape regressions we report two-sided 95\%
-percentile intervals from 3\,999 host resamples, with common draws across linked models.
+percentile confidence intervals (CIs) from 3999 host resamples, with common draws across linked models.
 Every estimate is written $x^{+a}_{-b}$ (or $x\pm a$ when $a=b$), where $x-b$ and $x+a$ are
 the bounds of its 95\% interval; these offsets are therefore not one-standard-deviation
 errors.
@@ -143,9 +147,13 @@ configurations (Sect.~\ref{sec:optical}), pairs sharing any target or neighbour 
 into connected components before resampling.
 
 The analysis registry records the specifications for the parent census, optical pairs,
-projection controls, completed-redshift optical calibration, \HI{} analysis and cross-survey
+projection controls, completed-redshift optical calibration, decomposition of the
+close-companion excess, missing-redshift sensitivity bounds, \HI{} analysis and cross-survey
 validation, and Tractor shapes. The exploratory E/S0 radial analysis was specified before
-calculation and entered into version control afterwards. The redshift completeness census was
+calculation and entered into version control afterwards. The GZ DESI sub-vote decomposition
+and the DESI-transportable SDSS baselines entered version control together with their
+results, so their specifications cannot be shown to precede the calculation; both are
+exploratory. The redshift completeness census was
 documented retrospectively and is descriptive. All SDSS contrasts draw on a sample previously
 explored in Papers~I--II and in the pilots. The proposed confirmatory tests use a separate
 DESI volume (Sect.~\ref{sec:outlook}).
