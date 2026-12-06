@@ -220,9 +220,16 @@ def main() -> None:
     paths.OPTICAL_COMPLETED_ROSTER.parent.mkdir(parents=True, exist_ok=True)
     write_text_atomic(paths.OPTICAL_COMPLETED_ROSTER, s_all[roster_cols].to_csv(index=False))
     if rosters:
+        all_matched = pd.concat(rosters, ignore_index=True)
+        if "projected_neighbour_dv" in all_matched.columns:
+            dv_min = int(round(float(all_matched["projected_neighbour_dv"].min())))
+            dv_max = int(round(float(all_matched["projected_neighbour_dv"].max())))
+            values.add_count("optc_vis_proj_dv_min", dv_min)
+            values.add_count("optc_vis_proj_dv_max", dv_max)
+            print(f"  Matched discordant neighbour |Delta v| range: {dv_min}--{dv_max} km/s")
         write_text_atomic(
             paths.OPTICAL_COMPLETED_ROSTER.with_name("visual_matches_parent.csv"),
-            pd.concat(rosters, ignore_index=True).to_csv(index=False),
+            all_matched.to_csv(index=False),
         )
     values.write()
 

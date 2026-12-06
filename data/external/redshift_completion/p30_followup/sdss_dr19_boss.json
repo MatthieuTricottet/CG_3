@@ -1,0 +1,50 @@
+{
+  "service": "https://skyserver.sdss.org/dr19/SkyServerWS/SearchTools/SqlSearch",
+  "retrieved_utc": "2026-12-06T00:10:37.324277+00:00",
+  "pointings": [
+    [
+      1248,
+      "candidate",
+      "1237661418747461855",
+      206.45807812,
+      56.63308534
+    ],
+    [
+      1248,
+      "satellite",
+      "1237661418747461854",
+      206.466758275,
+      56.630409569
+    ],
+    [
+      1685,
+      "candidate",
+      "1237661950272471266",
+      226.63414511,
+      9.69703789
+    ],
+    [
+      1685,
+      "satellite",
+      "1237661950272471275",
+      226.635928689,
+      9.690803402
+    ],
+    [
+      3859,
+      "candidate",
+      "1237648704057573725",
+      223.07754985,
+      -0.2294118
+    ],
+    [
+      3859,
+      "satellite",
+      "1237648704057573731",
+      223.083197928,
+      -0.225811649
+    ]
+  ],
+  "query": "SELECT specObjID AS spectrum_id, ra, dec, z, zErr, zWarning, class FROM (SELECT specobjid, CASE WHEN fiber_ra BETWEEN 0 AND 360 THEN fiber_ra ELSE racat END AS ra, CASE WHEN fiber_dec BETWEEN -90 AND 90 THEN fiber_dec ELSE deccat END AS dec, z, z_err AS zErr, zwarning, class FROM spAll) AS boss WHERE (ra BETWEEN 206.45655791 AND 206.45959833 AND dec BETWEEN 56.63224923 AND 56.63392145 AND dbo.fDistanceArcMinEq(ra, dec, 206.45807812, 56.63308534) < 0.05) OR (ra BETWEEN 206.46523818 AND 206.46827837 AND dec BETWEEN 56.62957346 AND 56.63124568 AND dbo.fDistanceArcMinEq(ra, dec, 206.46675827, 56.63040957) < 0.05) OR (ra BETWEEN 226.63329688 AND 226.63499334 AND dec BETWEEN 9.69620178 AND 9.69787400 AND dbo.fDistanceArcMinEq(ra, dec, 226.63414511, 9.69703789) < 0.05) OR (ra BETWEEN 226.63508047 AND 226.63677690 AND dec BETWEEN 9.68996729 AND 9.69163951 AND dbo.fDistanceArcMinEq(ra, dec, 226.63592869, 9.69080340) < 0.05) OR (ra BETWEEN 223.07671373 AND 223.07838597 AND dec BETWEEN -0.23024791 AND -0.22857569 AND dbo.fDistanceArcMinEq(ra, dec, 223.07754985, -0.22941180) < 0.05) OR (ra BETWEEN 223.08236181 AND 223.08403405 AND dec BETWEEN -0.22664776 AND -0.22497554 AND dbo.fDistanceArcMinEq(ra, dec, 223.08319793, -0.22581165) < 0.05)",
+  "response_csv": "#Table1\nspectrum_id,ra,dec,z,zErr,zWarning,class\n"
+}

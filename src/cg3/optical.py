@@ -80,3 +80,38 @@ def bootstrap_effect(frame, outcome, columns, host_index, draws):
     b = np.full(len(draws), np.nan)
     b[valid] = np.linalg.solve(lhs[valid], (draws[valid] @ rhs)[:, :, None])[:, 1, 0]
     return coeff[1], b
+
+
+def host_contrast_weights(frame, columns, host_index, draws):
+    """OLS response weights for the first predictor in each physical-host resample.
+
+    Multiplying a row of weights by any response vector gives that draw's
+    adjusted coefficient. Singular draws have NaN weights.
+    """
+    design = np.column_stack((np.ones(len(frame)), frame[columns].to_numpy(dtype=float)))
+    host = host_index.get_indexer(frame["Group"])
+    if (host < 0).any():
+        raise ValueError("A satellite host is missing from the resampling index")
+    contrast = np.zeros(design.shape[1])
+    contrast[1] = 1
+    weights = np.full((len(draws), len(frame)), np.nan)
+    for i, draw in enumerate(draws):
+        root_weight = np.sqrt(draw[host])
+        weighted_design = root_weight[:, None] * design
+        # Solve X_w.T w = e for its minimum-norm solution using SVD.
+        dual, _, rank, _ = np.linalg.lstsq(weighted_design.T, contrast, rcond=None)
+        if rank == design.shape[1]:
+            weights[i] = root_weight * dual
+    return weights
+
+
+def classification_bounds(weights, confirmed, unknown):
+    """Extrema of each weighted contrast when flagged binary responses can flip to one."""
+    confirmed = np.asarray(confirmed, dtype=bool)
+    unknown = np.asarray(unknown, dtype=bool)
+    if (confirmed & unknown).any():
+        raise ValueError("A confirmed satellite cannot have an uncertain P30 classification")
+    baseline = weights @ confirmed
+    possible = weights[:, unknown]
+    return (baseline + np.minimum(possible, 0).sum(axis=1),
+            baseline + np.maximum(possible, 0).sum(axis=1))

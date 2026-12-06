@@ -77,8 +77,9 @@ def test_completed_roster_exclusion_skips_core_members_only_below_30_kpc():
         "ra": [150.0 + 10 * arcsec, 150.0, 150.0 + 30 * arcsec], "dec": [2.0, 2.0, 2.0],
         "zcmb": [0.0300, 0.0300, 0.0301], "zsrc": [1, 1, 1], "log_mass": [10.5, 10.4, 10.3]})
     phot = pd.DataFrame({"ra": lim.ra, "dec": lim.dec, "r0": [16.0, 16.2, 16.5], "r50": [3.0, 3.0, 3.0]})
-    absent = pd.DataFrame({"objid": pd.Series([], dtype=str), "ra": [], "dec": [], "r0": [], "r50": [],
-                           "z_new": [], "z_new_src": pd.Series([], dtype=str)})
+    absent = pd.DataFrame({"objid": ["20", "21"], "ra": [150.0 + 12 * arcsec, 150.0 + 22 * arcsec],
+                           "dec": [2.0, 2.0], "r0": [16.4, 17.0], "r50": [3.0, 3.0],
+                           "z_new": [np.nan, np.nan], "z_new_src": ["", ""]})
     cores = pd.DataFrame({"Group": [10], "RA_c": [150.0], "Dec_c": [2.0], "theta_G_arcsec": [100.0]})
     targets = pd.DataFrame({"Group": [10], "objid": ["2"], "Id": [2], "RA": [150.0], "Dec": [2.0],
                             "z": [0.03], "zobs": [0.03], "da_kpc": [1.27e5], "log_mass": [10.4]})
@@ -86,4 +87,8 @@ def test_completed_roster_exclusion_skips_core_members_only_below_30_kpc():
     assert base.p30_comp and base.slow_objid == "1" and base.slow_host_key == "LIM:10"
     cut = completed_companion_roster(targets, lim, phot, absent, cores, exclude={"2": {"1"}}).iloc[0]
     assert cut.p30_comp and cut.slow_objid == "9"
+    assert base.slow_objids == ("1", "9") and cut.slow_objids == ("9",)
+    assert base.noz30_objids == ("20", "21") and not base.noz30_only
+    no_known = completed_companion_roster(targets, lim, phot, absent, cores, exclude={"2": {"1", "9"}}).iloc[0]
+    assert no_known.noz30_only and no_known.noz30_objids == base.noz30_objids
     assert cut.ref_clean == base.ref_clean and cut.cov100 == base.cov100

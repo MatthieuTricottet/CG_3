@@ -1,0 +1,50 @@
+{
+  "service": "https://datalab.noirlab.edu/query/query",
+  "retrieved_utc": "2026-12-06T00:11:47.154324+00:00",
+  "pointings": [
+    [
+      1248,
+      "candidate",
+      "1237661418747461855",
+      206.45807812,
+      56.63308534
+    ],
+    [
+      1248,
+      "satellite",
+      "1237661418747461854",
+      206.466758275,
+      56.630409569
+    ],
+    [
+      1685,
+      "candidate",
+      "1237661950272471266",
+      226.63414511,
+      9.69703789
+    ],
+    [
+      1685,
+      "satellite",
+      "1237661950272471275",
+      226.635928689,
+      9.690803402
+    ],
+    [
+      3859,
+      "candidate",
+      "1237648704057573725",
+      223.07754985,
+      -0.2294118
+    ],
+    [
+      3859,
+      "satellite",
+      "1237648704057573731",
+      223.083197928,
+      -0.225811649
+    ]
+  ],
+  "query": "SELECT targetid AS spectrum_id, mean_fiber_ra AS ra, mean_fiber_dec AS dec, z, zerr, zwarn, deltachi2, coadd_fiberstatus FROM desi_dr1.zpix WHERE zcat_primary = 't' AND spectype = 'GALAXY' AND z > 0 AND (z <= 0.0452 OR z > 0.0969) AND 't' = q3c_radial_query(mean_fiber_ra, mean_fiber_dec, 206.45807812, 56.63308534, 0.00083333333333) UNION ALL SELECT targetid AS spectrum_id, mean_fiber_ra AS ra, mean_fiber_dec AS dec, z, zerr, zwarn, deltachi2, coadd_fiberstatus FROM desi_dr1.zpix WHERE zcat_primary = 't' AND spectype = 'GALAXY' AND z > 0 AND (z <= 0.0452 OR z > 0.0969) AND 't' = q3c_radial_query(mean_fiber_ra, mean_fiber_dec, 206.46675827, 56.63040957, 0.00083333333333) UNION ALL SELECT targetid AS spectrum_id, mean_fiber_ra AS ra, mean_fiber_dec AS dec, z, zerr, zwarn, deltachi2, coadd_fiberstatus FROM desi_dr1.zpix WHERE zcat_primary = 't' AND spectype = 'GALAXY' AND z > 0 AND (z <= 0.0452 OR z > 0.0969) AND 't' = q3c_radial_query(mean_fiber_ra, mean_fiber_dec, 226.63414511, 9.69703789, 0.00083333333333) UNION ALL SELECT targetid AS spectrum_id, mean_fiber_ra AS ra, mean_fiber_dec AS dec, z, zerr, zwarn, deltachi2, coadd_fiberstatus FROM desi_dr1.zpix WHERE zcat_primary = 't' AND spectype = 'GALAXY' AND z > 0 AND (z <= 0.0452 OR z > 0.0969) AND 't' = q3c_radial_query(mean_fiber_ra, mean_fiber_dec, 226.63592869, 9.69080340, 0.00083333333333) UNION ALL SELECT targetid AS spectrum_id, mean_fiber_ra AS ra, mean_fiber_dec AS dec, z, zerr, zwarn, deltachi2, coadd_fiberstatus FROM desi_dr1.zpix WHERE zcat_primary = 't' AND spectype = 'GALAXY' AND z > 0 AND (z <= 0.0452 OR z > 0.0969) AND 't' = q3c_radial_query(mean_fiber_ra, mean_fiber_dec, 223.07754985, -0.22941180, 0.00083333333333) UNION ALL SELECT targetid AS spectrum_id, mean_fiber_ra AS ra, mean_fiber_dec AS dec, z, zerr, zwarn, deltachi2, coadd_fiberstatus FROM desi_dr1.zpix WHERE zcat_primary = 't' AND spectype = 'GALAXY' AND z > 0 AND (z <= 0.0452 OR z > 0.0969) AND 't' = q3c_radial_query(mean_fiber_ra, mean_fiber_dec, 223.08319793, -0.22581165, 0.00083333333333)",
+  "response_csv": "spectrum_id,ra,dec,z,zerr,zwarn,deltachi2,coadd_fiberstatus\n39633345943962953,206.4667844005,56.63040012987246,0.03482217761856916,1.305280664362273e-05,0,10106.73851525527,0\n39628023112143385,226.635926204634,9.690811559724438,0.04454178063355579,8.546810287433131e-06,0,2175.329668345861,0\n39627782430394051,223.0831475279823,-0.2257846924718772,0.04445978284781723,4.505252957966509e-06,0,2831.9725625664,0\n"
+}

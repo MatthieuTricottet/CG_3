@@ -115,9 +115,9 @@ def completed_companion_roster(
 
         excluded = frozenset() if exclude is None else frozenset(exclude.get(target.objid, ()))
         lim_has_100 = False
-        slow_cands: list[tuple[float, str, float, float, str, str]] = []
-        fast_cands: list[tuple[float, str, float, float, str, str]] = []
-        proj_cands: list[tuple[float, str, float, float, str, str]] = []
+        slow_cands: list[tuple[float, str, float, float, str, str, float]] = []
+        fast_cands: list[tuple[float, str, float, float, str, str, float]] = []
+        proj_cands: list[tuple[float, str, float, float, str, str, float]] = []
 
         if len(lim_mass_ok) > 0:
             chord = np.linalg.norm(lim_xyz[lim_mass_ok] - lim_xyz[i_lim], axis=1)
@@ -141,6 +141,7 @@ def completed_companion_roster(
                         float(lim_r0[idx_c]),
                         f"LIM:{int(lim_host[idx_c])}",
                         "lim",
+                        float(dv),
                     )
                     if dv <= 300.0:
                         slow_cands.append(rec)
@@ -151,7 +152,7 @@ def completed_companion_roster(
 
         # 2. Absent clean photometric neighbours within 100 kpc and |Delta r0| <= 2.5
         phot_has_100 = False
-        noz30_count = 0
+        noz30_objids = []
         if abs_tree is not None and np.isfinite(target.target_r0):
             cand_abs = np.asarray(abs_tree.query_ball_point(lim_xyz[i_lim], max_chord), dtype=int)
             if len(cand_abs) > 0:
@@ -168,7 +169,7 @@ def completed_companion_roster(
                             continue
                         z_a = abs_z[idx_a]
                         if not np.isfinite(z_a):
-                            noz30_count += 1
+                            noz30_objids.append(str(abs_objid[idx_a]))
                             continue
                         dv = abs(float(velocity_offset_kms(z_a, target.zobs)))
                         rec = (
@@ -178,6 +179,7 @@ def completed_companion_roster(
                             float(abs_r0[idx_a]),
                             f"BG:{abs_objid[idx_a]}",
                             str(abs_src[idx_a]),
+                            float(dv),
                         )
                         if dv <= 300.0:
                             slow_cands.append(rec)
@@ -194,7 +196,7 @@ def completed_companion_roster(
         fast = (not p30) and (len(fast_cands) > 0)
         proj = (not p30) and (not fast) and (len(proj_cands) > 0)
         ref_clean = bool(cov100[k]) and (not lim_has_100) and (not phot_has_100)
-        noz30_only = (not p30) and (noz30_count > 0)
+        noz30_only = (not p30) and bool(noz30_objids)
 
         row = {
             "objid": target.objid,
@@ -202,6 +204,8 @@ def completed_companion_roster(
             "target_r50": target.target_r50,
             "cov100": bool(cov100[k]),
             "p30_comp": p30,
+            "slow_objids": tuple(c[1] for c in slow_cands),
+            "noz30_objids": tuple(sorted(noz30_objids)),
             "fast_comp": fast,
             "proj_comp": proj,
             "ref_clean": ref_clean,
@@ -212,18 +216,20 @@ def completed_companion_roster(
         }
         for label, cands in (("slow", slow_cands), ("fast", fast_cands), ("projected", proj_cands)):
             if cands:
-                rp_v, nid, th_v, nr0, hkey, nsrc = cands[0]
+                rp_v, nid, th_v, nr0, hkey, nsrc, dv_v = cands[0]
                 row[f"{label}_objid"] = nid
                 row[f"{label}_theta"] = th_v
                 row[f"{label}_r0"] = nr0
                 row[f"{label}_host_key"] = hkey
                 row[f"{label}_src"] = nsrc
+                row[f"{label}_dv"] = dv_v
             else:
                 row[f"{label}_objid"] = None
                 row[f"{label}_theta"] = np.nan
                 row[f"{label}_r0"] = np.nan
                 row[f"{label}_host_key"] = None
                 row[f"{label}_src"] = None
+                row[f"{label}_dv"] = np.nan
         rows.append(row)
     return pd.DataFrame(rows)
 
@@ -277,4 +283,7 @@ def build_appearance_cohort(frame: pd.DataFrame, flag: str, label: str) -> pd.Da
         *CALIPERS.index,
         "disturbance",
     ]
+    if f"{label}_dv" in d.columns:
+        d["neighbour_dv"] = d[f"{label}_dv"]
+        cols.append("neighbour_dv")
     return d[cols].replace([np.inf, -np.inf], np.nan).dropna().sort_values("objid").reset_index(drop=True)
