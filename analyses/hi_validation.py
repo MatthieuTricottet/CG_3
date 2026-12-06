@@ -181,6 +181,8 @@ def main() -> None:
     rng = np.random.default_rng(SEED)
     draws = rng.multinomial(len(all_hosts), np.full(len(all_hosts), 1.0 / len(all_hosts)), size=N_BOOT)
 
+    n_models = 0
+    w50_cg_shifts: list[float] = []
     for survey, tag in (("alfalfa", "alf"), ("fashi_dr2", "fas")):
         df = hi[(hi.survey == survey) & hi.in_footprint].copy().reset_index(drop=True)
         # Recompute shifted delta_log_mhi for W50 = 150 and W50 = 300 km/s (only undetected cores shift!)
@@ -194,6 +196,18 @@ def main() -> None:
         df_win_unamb = df_win[~(df_win.detected & df_win.has_ambiguous)].copy()
         df_ctrl = df[df["sample"].eq("Control4C")].copy()
 
+        # Exact baseline W50 = 200 km/s CG4-Control4C contrast for computing W50 shift bounds
+        w_base = df_win[["delta_log_mhi", "detected", "is_cg", "log_rij", *base_covs]].dropna()
+        X_wbase = np.column_stack([np.ones(len(w_base)), w_base[["is_cg", "log_rij", *base_covs]].to_numpy(dtype=float)])
+        beta_wbase, _, ok_wb = fit_tobit_left(
+            w_base["delta_log_mhi"].to_numpy(dtype=float),
+            w_base["detected"].to_numpy(dtype=bool),
+            X_wbase,
+        )
+        if not ok_wb:
+            raise RuntimeError(f"Baseline window Tobit fit failed ({survey})")
+        base_cg_est = float(beta_wbase[1])
+
         print(f"\n--- {survey} ---")
         specs = [
             ("w150_rij", df, "delta_w150", ["log_rij", *base_covs]),
@@ -206,12 +220,38 @@ def main() -> None:
             ("unamb_cg", df_win_unamb, "delta_log_mhi", ["is_cg", "log_rij", *base_covs]),
             ("ctrl_rij", df_ctrl, "delta_log_mhi", ["log_rij", *base_covs]),
         ]
+        n_models += len(specs)
+        survey_w50_shifts: list[float] = []
         for sname, sub, ycol, preds in specs:
             est, lo, hi_v, fail = host_bootstrap_tobit(sub, ycol, "detected", preds, draws, all_hosts)
             values.add_estimate(f"hiv_{tag}_{sname}", est, lo, hi_v, 2)
             values.add_count(f"hiv_{tag}_{sname}_fail", fail)
             print(f"  {sname:10s}: {est:+.2f} [{lo:+.2f}, {hi_v:+.2f}] dex (fail={fail})")
+            if sname in ("w150_cg", "w300_cg"):
+                survey_w50_shifts.append(abs(est - base_cg_est))
+        max_survey_shift = max(survey_w50_shifts)
+        w50_cg_shifts.append(max_survey_shift)
+        values.add(f"hiv_{tag}_w50_max_cg_shift", max_survey_shift, 2, note="max |Delta_CG(W50) - Delta_CG(200)| (dex)")
+        print(f"  Max W50 shift in CG4-Control4C ({survey}): {max_survey_shift:.4f} dex")
 
+        # Share of the all-footprint log Rij slope removed by adding log M180: ratio of the two
+        # point estimates on the same cores (descriptive; no interval is attached to the ratio).
+        both = df[["delta_log_mhi", "detected", "Group", "log_rij", *base_covs, "logM180"]].dropna()
+        y_b, det_b = both["delta_log_mhi"].to_numpy(dtype=float), both["detected"].to_numpy(dtype=bool)
+        slopes = []
+        for preds in (["log_rij", *base_covs], ["log_rij", *base_covs, "logM180"]):
+            X_b = np.column_stack([np.ones(len(both)), both[preds].to_numpy(dtype=float)])
+            beta_b, _, ok_b = fit_tobit_left(y_b, det_b, X_b)
+            if not ok_b:
+                raise RuntimeError(f"Tobit fit failed for the M180 attenuation ({survey})")
+            slopes.append(float(beta_b[1]))
+        atten = 1.0 - slopes[1] / slopes[0]
+        values.add_percent(f"hiv_{tag}_m180_atten", atten, 0)
+        print(f"  M180 attenuation of the log Rij slope (N={len(both)}): "
+              f"{slopes[0]:+.3f} -> {slopes[1]:+.3f} dex/dex ({atten:.1%})")
+
+    values.add_count("hiv_n_models", n_models)
+    values.add("hiv_w50_max_cg_shift", max(w50_cg_shifts), 2, note="max |Delta_CG(W50) - Delta_CG(200)| across both surveys (dex)")
     values.write()
 
 
