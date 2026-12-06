@@ -1,0 +1,19 @@
+=== R-2026-05 roster (Lim only), common window ===
+  CG4      : 103 satellites, P30  8 (nearest companion: core 8, host 0, other 0); P30 without core members 0
+  Control4C: 550 satellites, P30 20 (nearest companion: core 15, host 5, other 0); P30 without core members 5
+  baseline P30 contrast reproduced: +6.11 points (opt_frequency)
+  without core members: -0.67 [-2.00, +0.37] points (0 singular draws)
+
+=== R-2026-12 roster (completed redshifts), common window ===
+  CG4      : 103 satellites, P30 10 (nearest companion: core 8, host 0, other 2); P30 without core members 2
+  Control4C: 550 satellites, P30 28 (nearest companion: core 15, host 5, other 8); P30 without core members 13
+  baseline P30 contrast reproduced: +7.11 points (optc_win_freq)
+  without core members: +0.33 [-2.34, +3.70] points (0 singular draws)
+
+=== Triaxial toy model (selection only) ===
+  p30_core: window level 4.7% (CG-like 7.3%), CG-like - all at matched R_ij and M: +1.13 [+0.58, +1.68] points
+  p30_host: window level 4.9% (CG-like 7.3%), CG-like - all at matched R_ij and M: +0.88 [+0.30, +1.48] points
+
+=== Disturbance contrast implied by the P30 excess (point estimates) ===
+  lim: A_slow = +20.82 pts x excess +6.11 pts -> expected Delta_Y = +1.27 pts
+  comp: A_slow = +14.64 pts x excess +7.11 pts -> expected Delta_Y = +1.04 pts

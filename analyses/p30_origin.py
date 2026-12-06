@@ -147,6 +147,20 @@ def main() -> None:
 
     print("\n=== Triaxial toy model (selection only) ===")
     toy_part(values)
+
+    # Disturbance contrast that the P30 excess alone would produce if each extra slow-pair
+    # satellite carried the calibrated slow-pair increment: A_slow x (f_CG - f_ctrl).
+    # Product of two archived point estimates; no interval is attached.
+    print("\n=== Disturbance contrast implied by the P30 excess (point estimates) ===")
+    for tag, producer, freq_key, slope_key in (
+        ("lim", "codex_optical_pairs", "opt_frequency", "opt_slow"),
+        ("comp", "gemini_optical_completed", "optc_win_freq", "optc_win_slow"),
+    ):
+        freq = registered_raw(producer, freq_key)
+        slope = registered_raw(producer, slope_key)
+        expected = slope * freq / 100.0
+        values.add(f"p30o_{tag}_expected_dy", expected, 1, signed=True)
+        print(f"  {tag}: A_slow = {slope:+.2f} pts x excess {freq:+.2f} pts -> expected Delta_Y = {expected:+.2f} pts")
     values.write()
 
 
