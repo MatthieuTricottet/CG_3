@@ -116,9 +116,21 @@ def test_reverse_kaplan_meier_median():
     # Uncensored values [1, 2, 3, 4, 5] -> median is 3.
     med, _, _ = reverse_kaplan_meier_median(np.array([1.0, 2.0, 3.0, 4.0, 5.0]), np.ones(5, dtype=bool))
     assert np.isclose(med, 3.0)
-    # Half left-censored below -0.5, half detected above 0.0 -> median near lowest detected or NaN if >50% censored.
+    # 2/5 left-censored below lowest detection -> 0.4 < 0.5 remaining tail, median is 0.1.
     med2, _, _ = reverse_kaplan_meier_median(np.array([-1.0, -0.8, 0.1, 0.4, 0.9]), np.array([False, False, True, True, True]))
     assert np.isclose(med2, 0.1)
+    # 3/4 left-censored at 0 and 1 detection at 1 -> 0.75 >= 0.5 remaining tail, median unidentifiable.
+    med3, _, _ = reverse_kaplan_meier_median(np.array([0.0, 0.0, 0.0, 1.0]), np.array([False, False, False, True]))
+    assert np.isnan(med3)
+    # 2/4 left-censored at 0 and 2 detections above -> 0.50 remaining tail, median unidentifiable.
+    med4, _, _ = reverse_kaplan_meier_median(np.array([0.0, 0.0, 1.0, 2.0]), np.array([False, False, True, True]))
+    assert np.isnan(med4)
+    # Tie between censoring and detection at 0.0: censored point remains at risk at t = 0.
+    med_tie, _, curve_tie = reverse_kaplan_meier_median(
+        np.array([0.0, 0.0, 1.0, 2.0]), np.array([False, True, True, True])
+    )
+    assert np.isclose(med_tie, 0.0)
+    assert np.isclose(curve_tie.loc[curve_tie["value"] == 0.0, "cdf"].iloc[0], 0.5)
 
 
 def test_footprint_and_offset_confusion():

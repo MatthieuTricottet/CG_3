@@ -26,17 +26,18 @@ follows:
         a positive difference in the observed sample, although the envelope across host
         resamples includes zero. Other members of the same quartet account for the excess
         measured with known redshifts. Excluding them gives \val{p30o_lim_nomember_freq_pm} points
-        (\val{p30o_comp_nomember_freq_pm} with completed redshifts), which limits the excess
-        of slow companions from outside the quartet to \val{p30o_lim_nomember_freq_hi} and
-        \val{p30o_comp_nomember_freq_hi} points (upper ends of the 95\% intervals;
-        \val{p30s_external_boot_high} if the unresolved candidates may take any velocity),
-        while selection alone produces \val{p30o_toy_p30_core_pm} points in a toy model
-        without bound pairs. Their mean Galaxy Zoo DESI disturbance score differs from
-        \controlfour{} by \val{opt_score_pm} points, as expected: weighted by the calibrated
-        slow-pair increment, the companion excess alone predicts only
-        \val{p30o_lim_expected_dy} points, so this contrast could not have revealed it. Across all \val{optc_all_hosts} parent hosts
-        (\val{optc_all_n} satellites), $1-p_{\rm MNo}$ rises above the photometrically purified
-        isolated reference for slow pairs (\val{optc_all_slow_pm} points),
+        (\val{p30o_comp_nomember_freq_pm} with completed redshifts). For external companions
+        the upper endpoint is \val{p30o_comp_nomember_freq_hi} points with known redshifts.
+        The envelope allowing all classifications of the remaining candidates reaches
+        \val{p30s_external_boot_high} points. These estimates hold membership fixed. All
+        \val{zc_window_changed} original window cores whose membership would change with
+        the recovered redshifts are controls, motivating a repeat after rebuilding the parent.
+        The mean Galaxy Zoo DESI disturbance score differs by \val{opt_score_pm} points
+        between the samples. Multiplying the Lim-only slow-pair excess by the measured
+        score increment gives \val{p30o_lim_expected_dy} points, within that interval.
+        Across all \val{optc_all_hosts} parent hosts
+        (\val{optc_all_n} satellites), $1-p_{\rm MNo}$ rises above the reference with no
+        catalogued neighbour for slow pairs (\val{optc_all_slow_pm} points),
         faster pairs (\val{optc_all_fast_pm} points), and already for pure
         velocity-discordant projections (\val{optc_all_proj_pm} points).
         When matched strictly in angular separation, flux ratio, resolution, and seeing across
@@ -74,9 +75,10 @@ follows:
         $W_{50}\in\{150,300\}\kms$ and remaining consistent with zero under halo-mass
         adjustment and exclusion of ambiguous detections. Contrasts below
         \val{hic_alf_tobit_cg_delta_lo}\,dex (ALFALFA) and \val{hic_fas_tobit_cg_delta_lo}\,dex
-        (FASHI~DR2) lie outside the 95\% intervals, which bounds any quartet-specific \HI{}
-        deficit. Across all cores, tighter pairs show
-        lower \HI{} content at fixed optical composition (\val{hic_alf_tobit_rij_slope} and
+        (FASHI~DR2) lie outside the 95\% intervals under the single-source censoring model.
+        The corresponding bound on total quartet gas mass depends on recovery of flux
+        distributed among partially detected members. Across all cores, tighter pairs show
+        lower catalogue-based \HI{} content at fixed optical composition (\val{hic_alf_tobit_rij_slope} and
         \val{hic_fas_tobit_rij_slope}\,dex/dex), but controlling for host halo mass $M_{180}$
         attenuates this gradient by \val{hiv_alf_m180_atten} and \val{hiv_fas_m180_atten}
         (\val{hiv_alf_m180_rij_pm} and \val{hiv_fas_m180_rij_pm}\,dex/dex), consistent with a
@@ -105,6 +107,7 @@ follows:
         agreement between GZ1 and GZ DESI (\val{desib_bridge_agree},
         $\kappa=\val{desib_bridge_kappa}$), but shows that a binary 0.8 GZ DESI threshold
         discards \val{desib_c1_drop} of window satellites and \val{desib_c2_drop} of isolation
-        cores, favouring continuous
-        \texttt{SFSM} for the blinded sequential test across DESI~DR1, DR2, and the final survey.
+        cores. A continuous \texttt{SFSM} response retains more systems and measures a
+        different quantity. The choice of response and its minimum effect of interest
+        remain open in the draft DESI protocol.
 \end{enumerate}

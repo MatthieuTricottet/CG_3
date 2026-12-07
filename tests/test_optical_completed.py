@@ -92,3 +92,58 @@ def test_completed_roster_exclusion_skips_core_members_only_below_30_kpc():
     no_known = completed_companion_roster(targets, lim, phot, absent, cores, exclude={"2": {"1", "9"}}).iloc[0]
     assert no_known.noz30_only and no_known.noz30_objids == base.noz30_objids
     assert cut.ref_clean == base.ref_clean and cut.cov100 == base.cov100
+
+
+def test_screened_reference_tracks_missing_magnitude_and_depth_limit():
+    """Distinguish a fully screened reference from missing target_r0 or faint targets (r0 > 15.27)."""
+    from cg3.optical_completed import COMPANION_DMAG, completed_companion_roster
+
+    arcsec = 1 / 3600
+    lim = pd.DataFrame({
+        "Id": [1, 2, 3],
+        "objid": ["1", "2", "3"],
+        "lim_host": [10, 11, 12],
+        "ra": [150.0, 155.0, 160.0],
+        "dec": [2.0, 2.0, 2.0],
+        "zcmb": [0.03, 0.03, 0.03],
+        "zsrc": [1, 1, 1],
+        "log_mass": [10.4, 10.4, 10.4],
+    })
+    # Target 1: bright (r0=14.5 <= 15.27), Target 2: missing phot match, Target 3: faint (r0=16.0 > 15.27)
+    phot = pd.DataFrame({
+        "ra": [150.0, 160.0],
+        "dec": [2.0, 2.0],
+        "r0": [14.5, 16.0],
+        "r50": [3.0, 3.0],
+    })
+    # Absent neighbour 15" from Target 2 (missing r0) cannot be screened when target_r0 is NaN
+    absent = pd.DataFrame({
+        "objid": ["99"],
+        "ra": [155.0 + 15 * arcsec],
+        "dec": [2.0],
+        "r0": [16.5],
+        "r50": [3.0],
+        "z_new": [np.nan],
+        "z_new_src": [""],
+    })
+    cores = pd.DataFrame({
+        "Group": [10, 11, 12],
+        "RA_c": [150.0, 155.0, 160.0],
+        "Dec_c": [2.0, 2.0, 2.0],
+        "theta_G_arcsec": [300.0, 300.0, 300.0],
+    })
+    targets = pd.DataFrame({
+        "Group": [10, 11, 12],
+        "objid": ["1", "2", "3"],
+        "Id": [1, 2, 3],
+        "RA": [150.0, 155.0, 160.0],
+        "Dec": [2.0, 2.0, 2.0],
+        "z": [0.03, 0.03, 0.03],
+        "zobs": [0.03, 0.03, 0.03],
+        "da_kpc": [1.27e5, 1.27e5, 1.27e5],
+        "log_mass": [10.4, 10.4, 10.4],
+    })
+    res = completed_companion_roster(targets, lim, phot, absent, cores).set_index("objid")
+    assert bool(res.loc["1", "ref_clean"]) and res.loc["1", "target_r0"] <= 17.77 - COMPANION_DMAG
+    assert bool(res.loc["2", "ref_clean"]) and pd.isna(res.loc["2", "target_r0"])
+    assert bool(res.loc["3", "ref_clean"]) and res.loc["3", "target_r0"] > 17.77 - COMPANION_DMAG

@@ -57,11 +57,12 @@ model including $\log(\theta_{\rm nn}/\theta_G)$ across \val{desib_c3_n} satelli
 old \controlfour{}) gives an interaction of \val{desib_c3_eaxis_int_pm} in axis ellipticity
 $e_{\rm axis}=1-b/a=2\varepsilon/(1+\varepsilon)$ and \val{desib_c3_eps_int_pm} in Tractor
 distortion $\varepsilon$, against \val{striso_desi_ref_int_e_pm} on the same satellites when
-the covariate slopes are shared by old and young satellites (Sect.~\ref{sec:structure}). This calibration directly informs the Paper~IV pre-registration:
-continuous \texttt{SFSM} (or a lower calibrated threshold) should replace the 0.8 binary cut
-for Tests~(i) and~(ii) before unblinding. This change requires restating their minimal effects
-of interest and power in \texttt{SFSM} units, and the weak SDSS baseline of Contrast~(i)
-(\val{desib_c1_sfsm_150_pm} points) should inform its weight in the multiplicity procedure.
+the covariate slopes are shared by old and young satellites (Sect.~\ref{sec:structure}).
+The binary response measures the fraction classed smooth among decisive classifications.
+The continuous response measures the mean predicted smooth vote among all scored satellites.
+Both the population and the response change, so the interval widths alone cannot establish
+a gain in power for the same effect. For Tests~(i) and~(ii), the draft leaves the choice of
+response open. Its minimum effect of interest and power calculation must use the chosen scale.
 Contrast~(iii) likewise needs an explicit ellipticity convention: on the same satellites the
 interaction is \val{desib_c3_eaxis_int} in $e_{\rm axis}$ and \val{desib_c3_eps_int} in
 $\varepsilon$.
@@ -99,8 +100,10 @@ overlap $N_{\rm tile}$ \citep{Callen+26}. Around our SDSS cores, DESI~DR1 alread
 footprint (Sect.~\ref{sec:measurements}), so the overlap of the two surveys below $z=0.0452$
 can calibrate the DESI pair losses against an independent fibre-collision pattern. Repeated passes between DR1 and subsequent data
 releases will both recover missing fourth members and reveal fifth neighbours that alter
-isolation classifications. Modelling this selection and cell-migration matrix in the
-fibre-collided DESI mocks before unblinding is therefore essential. The SDSS completeness
+isolation classifications. A joint simulation of the three releases should track the same
+hosts through membership and label changes and apply the planned stopping and multiplicity
+rules to all three outcomes. This would test familywise error and power under repeated
+measurement before unblinding. The SDSS completeness
 check queried DESI redshifts up to $z=0.05$, overlapping the lower edge of the proposed
 shell. Its initial imaging extract included Tractor measurements for background sources
 in the cones. Those measurements were used only to check possible fragments among incoming

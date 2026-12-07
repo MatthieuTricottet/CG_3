@@ -433,11 +433,12 @@ def reverse_kaplan_meier_median(values: np.ndarray, detected: np.ndarray) -> tup
         points.append((-float(t), cdf_val))
 
     curve = pd.DataFrame(points, columns=["value", "cdf"]).sort_values("value").reset_index(drop=True)
-    # Median is the smallest value where CDF >= 0.5 (note: CDF = P(Y <= y) = S(-y)).
+    # Median is only identifiable if strictly less than half the mass remains in the censored tail
+    # below the lowest detection (surv = P(Y < y_min) < 0.5).
     above = curve[curve["cdf"] >= 0.5]
-    median = float(above["value"].iloc[0]) if not above.empty else np.nan
+    median = float(above["value"].iloc[0]) if (not above.empty and surv < 0.5) else np.nan
     at_zero_df = curve[curve["value"] <= 0.0]
-    cdf_at_zero = float(at_zero_df["cdf"].iloc[-1]) if not at_zero_df.empty else 0.0
+    cdf_at_zero = float(at_zero_df["cdf"].iloc[-1]) if not at_zero_df.empty else float(surv)
     return median, cdf_at_zero, curve
 
 

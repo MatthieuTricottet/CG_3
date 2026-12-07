@@ -23,6 +23,7 @@ from cg3 import paths
 from cg3.latex_values import ValueStore, write_text_atomic
 from cg3.optical import bootstrap_effect, canonical_galaxies
 from cg3.optical_completed import (
+    COMPANION_DMAG,
     build_appearance_cohort,
     completed_companion_roster,
     component_interval_keys,
@@ -120,6 +121,11 @@ def main() -> None:
     values.add_count("optc_win_proj_n", int(w.proj_comp.sum()))
     values.add_count("optc_win_ref_n", int(w.ref_clean.sum()))
     values.add_count("optc_win_noz30_n", int(w.noz30_only.sum()))
+    # The frozen SDSS DR17 photometric query selects extinction-corrected r < 17.77.
+    for domain, sample in (("win", w), ("all", s_all)):
+        ref_mag = sample.loc[sample.ref_clean, "target_r0"]
+        values.add_count(f"optc_{domain}_ref_missing_mag", int(ref_mag.isna().sum()))
+        values.add_count(f"optc_{domain}_ref_faint", int((ref_mag > 17.77 - COMPANION_DMAG).sum()))
 
     print("=== Part A: Common compactness window (94-219 kpc, exact CG4 vs Control4C) ===")
     print(f"Satellites: {len(w)} ({w.is_cg.sum():.0f} CG4, {(1-w.is_cg).sum():.0f} Control4C) in {len(w_hosts)} hosts")

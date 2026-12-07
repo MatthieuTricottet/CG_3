@@ -1,0 +1,67 @@
+# Audit scientifique des papiers III et IV
+
+**6 décembre 2026 · Révision auditée `cef1e5e`.** Le papier III met en évidence un excès de compagnons proches et lents chez les satellites des quartets compacts (CG4), relativement aux cœurs ordinaires de même taille projetée (Control4C). Les redshifts connus situent cet excès à l’intérieur des quartets sélectionnés. Les deux inférences physiques les plus exigeantes restent la fréquence des interactions réelles et la limite sur le déficit total d’hydrogène neutre. Elles demandent chacune un étalonnage de la mesure. [Manuscrit](../paper/paper.tex) · [Conclusions](../paper/sections/conclusions.tex)
+
+## Compagnons proches et sélection des quartets
+
+Le parent gelé comprend 764 hôtes. Dans la fenêtre commune de 94 à 219 kpc, 103 satellites CG4 et 550 satellites Control4C ont les mesures nécessaires. Après ajout des redshifts disponibles, 10 satellites de 9 hôtes CG4 et 28 satellites de 24 hôtes témoins ont un compagnon à moins de 30 kpc avec un écart de vitesse inférieur ou égal à 300 km/s. Les proportions brutes sont de 9,71 % et 5,09 %, soit +4,62 points. L’excès **ajusté** vaut +7,11 points de pourcentage, avec un intervalle à 95 % de [+0,95 ; +13,84]. Après exclusion des compagnons appartenant au quartet, il reste +0,33 [−2,34 ; +3,70] points. Le contraste compte les satellites ayant au moins un compagnon. En dédoublonnant les deux sens de chaque association confirmée, on trouve 9 paires distinctes côté CG4 et 26 côté témoin. Une paire peut contribuer pour deux satellites, et un satellite peut avoir deux compagnons. [Recensement](../analyses/p30_origin.txt) · [Estimations ajustées](../paper/values/gemini_optical_completed.tex)
+
+Les 15 candidats photométriques sans redshift donnent un deuxième niveau d’incertitude. Pour le contraste total, les affectations extrêmes vont de +4,83 à +9,99 points sur l’échantillon observé. L’enveloppe des percentiles du bootstrap par hôte va de −1,38 à +17,00. Pour les seuls compagnons extérieurs, ces deux plages valent respectivement [−1,95 ; +3,21] et [−5,02 ; +7,55]. Le « at most » du résumé doit donc préciser que +3,70 concerne les redshifts connus. Les trois cibles spectroscopiques les plus informatives réduiraient la largeur de la première plage d’environ 56 %. La recherche ciblée SDSS et DESI inscrite au registre a déjà été effectuée dans son domaine autorisé, sans spectre attribuable à ces trois voisins. L’incertitude d’échantillonnage subsisterait après un suivi. [Sensibilité et cibles](../analyses/p30_sensitivity.txt) · [Recherche de spectres](registre_analyses.md) · [Résumé](../paper/paper.tex)
+
+**Premier test à préenregistrer.** Le catalogue enrichi changerait la composition de 110 des 757 cœurs vérifiables. Les 26 cœurs initialement dans la fenêtre dont la composition changerait sont tous des Control4C, et 11 passeraient sous 94 kpc. À l’inverse, 18 cœurs provenant de rayons supérieurs entreraient dans la fenêtre. Reconstituer le parent avant d’y joindre l’étiquette historique, conserver les correspondances partielles comme telles et documenter les mesures manquantes chez les entrants. Réestimer ensuite le même contraste, avec et sans compagnons membres du nouveau quartet. Donner les dénominateurs par bras, le nombre de paires distinctes et l’influence du retrait de chaque hôte CG4. Cette sensibilité conserve la question scientifique tout en testant une sélection qui touche directement les témoins. [Matrice des migrations](../analyses/redshift_completion_census.txt)
+
+## Isolement photométrique et signatures d’interaction
+
+La référence isolée utilisée pour étalonner les votes Galaxy Zoo accepte des cibles dont la magnitude manque. La recherche de voisins photométriques supplémentaires est alors sautée et son indicateur reste faux. Cela concerne **8 des 905 références** du parent optique et **2 des 194** dans la fenêtre. En outre, le catalogue complémentaire s’arrête à une magnitude corrigée r₀ de 17,77. Pour 601 références du parent, dont 140 dans la fenêtre, la cible est plus faible que r₀ = 15,27 et le catalogue ne couvre qu’une partie des 2,5 magnitudes du côté faible. Ces comptes mesurent la couverture de la recherche. Le nombre de compagnons manqués reste inconnu. La restriction porte sur la comparaison aux références isolées. Les paires spectroscopiques déjà identifiées se comptent directement. [Construction de la référence](../src/cg3/optical_completed.py) · [Limite de la requête](../analyses/fetch_redshift_completion.py)
+
+Le test de régression immédiat doit distinguer une cible observée sans voisin, une magnitude absente et une profondeur insuffisante. Pour la sensibilité scientifique, documenter d’abord combien de cibles restent dans chaque bras avec une couverture photométrique commune, puis réestimer les élévations du score par rapport à cette référence.
+
+Le contrôle positif existant montre que le vote « fusion » augmente de +15,09 points pour les paires lentes et de +8,94 pour les superpositions discordantes en vitesse, par rapport à la référence isolée. À géométrie apparente comparable, les votes de perturbation majeure ou mineure donnent +2,67 [−5,46 ; +11,64] points pour les paires lentes comparées aux projections, sur 15 appariements formant 13 composantes indépendantes pour le rééchantillonnage. Ces données restent compatibles avec une réponse physique appréciable. Le test discriminant serait d’ajouter, à l’aveugle et sur des images réservées, le même compagnon apparent avec et sans queues de marée de brillance de surface connue. On pourrait alors mesurer l’amplitude morphologique détectable à séparation, rapport de flux et résolution fixés. Pour relier le résultat à une fréquence de rencontres, il faudrait aussi des historiques orbitaux en simulation. Le modèle géométrique actuel compare les analogues CG à l’ensemble repondéré qui les inclut. [Sous-votes et contrôles](../analyses/gz_subvotes.txt) · [Comparaison simulée](../brainstorm/claude_tests/pilote_orientation_jouet.py)
+
+## Hydrogène neutre à l’échelle du quartet
+
+Les contrôles existants couvrent la récupération d’une pente Tobit sous censure synthétique, les associations radio ambiguës, les positions décalées, la largeur de raie supposée et l’accord entre relevés. Pour les 260 doubles détections, la différence de masse logarithmique FAST moins Arecibo vaut −0,036 dex en médiane et la dispersion robuste de 0,184 dex. Parmi les 38 cœurs détectés seulement par FAST dans l’empreinte commune, 23 sont sous la limite Arecibo calculée et 15 au-dessus. Dans la fenêtre FASHI DR2, 20 des 37 CG4 et 101 des 195 témoins sont détectés. Le contraste de masse ajusté vaut −0,02 [−0,33 ; +0,24] dex avec le modèle publié. [Comparaison des relevés](../paper/sections/hi.tex) · [Valeurs de validation](../paper/values/gemini_hi_validation.tex)
+
+**Priorité avant d’interpréter −0,33 dex comme borne physique.** Pour une détection, le code additionne les flux des sources cataloguées associées au quartet. Sans détection, il censure la somme au seuil calculé pour une source de largeur 200 km/s. La conséquence sur la différence CG4–Control4C dépend du mélange des sources dans le faisceau et de la répartition du gaz entre membres. La complétude d’ALFALFA dépend elle-même du flux et de la largeur de raie. [Calcul de la censure](../analyses/hi_cores.py) · [Somme des sources](../src/cg3/hi.py) · [Haynes et al., section 6](https://egg.astro.cornell.edu/alfalfa/pubs/a40_110825.pdf)
+
+Un essai synthétique fait passer trois répartitions de flux par la fonction d’association du projet. Les quatre membres occupent les sommets d’un carré d’environ six minutes d’arc de côté et ont la même vitesse. On suppose les sources résolues et un seuil de détection individuel idéal égal à 1. Le vrai flux total vaut 3,2 dans les trois cas.
+
+| Flux des quatre membres, en unités de seuil | Sources détectées | Flux retenu par le modèle du quartet |
+| --- | ---: | --- |
+| 3,2 + 0 + 0 + 0 | 1 | 3,2 |
+| 1,4 + 0,6 + 0,6 + 0,6 | 1 | 1,4 |
+| 0,8 + 0,8 + 0,8 + 0,8 | 0 | limite supérieure de 1 |
+
+La dernière ligne suffit à montrer que la couverture de la masse totale ne découle pas de la limite individuelle. La deuxième montre que l’écart peut aussi toucher les quartets détectés.
+
+Injecter des quartets de masse totale connue aux séparations angulaires et en vitesse des deux bras, faire varier le partage du gaz, les largeurs de raie et le bruit, puis repasser par la détection et l’association propres à chaque relevé. Mesurer le biais et la couverture de l’intervalle à 95 % pour un contraste nul et pour un déficit imposé proche de −0,3 dex. Si les cubes sont indisponibles, un modèle direct de la détection par source permet déjà de tester les scénarios séparés, confondus et partiellement détectés. La borne doit rester explicitement conditionnelle au modèle de catalogue d’ici à cet étalonnage.
+
+## Morphologie, isolement des cœurs et papier IV
+
+Le rétablissement du parent complet fait passer le contraste de fraction elliptique entre satellites de cœurs isolés et non isolés de −16,72 à −6,47 [−14,95 ; +2,02] points. C’est une démonstration de la sensibilité au choix des témoins. Pour la forme des satellites âgés, sur les mêmes 533 satellites, l’interaction âge × CG4 mesurée avec l’ellipticité Tractor passe de −0,025 à −0,066 quand les pentes et l’ajustement pour l’isolement changent. Le registre classe les sous-votes et les références SDSS du papier IV comme exploratoires, leur inscription et leur exécution ayant été commitées ensemble. [Isolement](../paper/sections/isolation.tex) · [Structure](../paper/sections/structure.tex) · [Registre](registre_analyses.md)
+
+L’accord GZ1–GZ DESI de 98,8 % porte sur les 418 classifications décisives dans les deux catalogues. Dans la fenêtre avec la coupe en luminosité, la définition binaire ne conserve que 118 satellites, dont 16 CG4, et donne −4,8 [−23,2 ; +23,5] points. Le score lisse continu en conserve 598 et donne +0,4 [−4,1 ; +5,0]. Le passage au continu change à la fois la population et la quantité mesurée. Avant d’ouvrir la tranche DESI indépendante, fixer la quantité principale et l’effet minimal d’intérêt dans ses propres unités. Simuler ensuite les trois parutions DESI avec les mêmes hôtes partiellement réobservés, les membres reclassés et les trois critères corrélés. Vérifier que la fréquence d’au moins un faux positif reste au risque familial prévu de 2,5 % sous le nul global et sous des configurations où certains effets sont réels. Mesurer aussi la puissance aux effets fixés, avec les véritables règles d’arrêt et de redistribution du risque. [Références SDSS](../analyses/desi_baselines.txt) · [Plan séquentiel du papier IV](preenregistrement_papier_IV_brouillon.md)
+
+## Vérifications numériques et tests de régression
+
+- Dans le dépôt avec ses sorties locales, les 189 tests passent. Dans une archive propre de la même révision, 188 passent et un échoue. Le test d’existence de toutes les entrées réclame un catalogue intermédiaire avant sa génération. Un lancement ciblé de `gemini_gz_subvotes --paper` sur archive propre peut même rendre le code 0 après avoir sauté l’analyse et compilé les valeurs versionnées. Après génération des intermédiaires, les 189 tests passent aussi dans cette copie. Un test d’intégration doit vérifier qu’une analyse expressément demandée est exécutée ou que la commande renvoie un code d’échec exploitable en intégration continue. [Test d’existence](../tests/test_producers.py) · [Gestion des analyses sautées](../src/cg3/main.py)
+- Sur une archive propre et avec le même environnement Python, la commande standard `python -m cg3 --paper` exécute ses 26 analyses sans échec ni omission et compile le manuscrit. Les 10 catalogues CSV produits sont identiques octet pour octet à ceux du dépôt de travail. Après exécution, les 31 fichiers de valeurs et les 7 fichiers de données des figures concordent aussi avec la révision auditée. Une exécution séparée de l’analyse lente sur l’origine des paires reproduit son rapport et son fragment à l’identique. Ce contrôle utilise les catalogues gelés et les fragments versionnés des autres modèles lents.
+- Le Kaplan–Meier inversé renvoie une médiane de 1 pour trois valeurs censurées au seuil 0 (valeur réelle ≤ 0) et une détection à 1. La médiane est seulement bornée par 0 dans cet exemple. Ajouter un test de médiane non identifiable et un test avec égalité entre censure et détection. Dans les quatre bras relevé × classe de la fenêtre publiée, la probabilité restant dans la queue censurée est inférieure à 0,5 (entre 0,10 et 0,44). Ce cas limite ne remet donc pas en cause ces quatre médianes. [Implémentation](../src/cg3/hi.py) · [Tests H I](../tests/test_hi.py)
+
+Les décomptes de références et de paires se reproduisent depuis la racine du dépôt avec l’environnement Python du projet.
+
+```python
+from analyses.optical_completed import load_full_parent_sample
+
+satellites = load_full_parent_sample()
+window = satellites[satellites.in_window & satellites["sample"].isin(["CG4", "Control4C"])]
+for group in [satellites, window]:
+    mag = group.loc[group.ref_clean, "target_r0"]
+    print(len(mag), mag.isna().sum(), (mag > 15.27).sum())
+
+for arm, group in window.groupby("sample"):
+    pairs = {frozenset((row.objid, neighbour))
+             for row in group.itertuples() for neighbour in row.slow_objids}
+    positive = group[group.p30_comp]
+    print(arm, len(positive), positive.Group.nunique(), len(pairs))
+```

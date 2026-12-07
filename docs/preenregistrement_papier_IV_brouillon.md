@@ -1,8 +1,8 @@
 # Pré-enregistrement — Papier IV : réplication sur DESI des contrastes de cœurs de groupes
 
-**Brouillon v0 du 4 décembre 2026, rédigé par Claude (Anthropic, Claude Opus 5.5) à la demande de Matthieu. Non déposé.**
+**Brouillon v0.1 du 7 décembre 2026. Décisions des auteurs en attente avant dépôt.**
 
-Ce texte fixe, avant tout accès aux mesures de galaxies DESI, les hypothèses, les échantillons, les variables, les modèles et les règles de décision de la réplication sur DESI. Il découle du brainstorm (`brainstorm.md`, sections du 30 novembre et du 4 décembre). Les calculs de conception sont dans [`claude_tests/tour4_preenregistrement_plan.py`](claude_tests/tour4_preenregistrement_plan.py) et [`claude_tests/tour4_callen_desi.py`](claude_tests/tour4_callen_desi.py). **À FIXER** signale une décision qui revient à Matthieu et Gary ; la valeur indiquée est la proposition par défaut. « cupcake » signale une estimation.
+Ce projet décrit la réplication indépendante prévue sur DESI. **À FIXER** signale un choix de Matthieu Tricottet et Gary Mamon avant le dépôt. Les projections d’effectifs sont indicatives. [Discussions de conception](../brainstorm/brainstorm.md) · [Calcul séquentiel](../brainstorm/claude_tests/tour4_preenregistrement_plan.py) · [Effectifs projetés](../brainstorm/claude_tests/tour4_callen_desi.py)
 
 ## 0. Résumé
 
@@ -18,9 +18,11 @@ Tous portent sur des hôtes indépendants du SDSS ($0{,}0452<z_{\rm BGG}\le0{,}0
 | Point | Contenu |
 |---|---|
 | Auteurs prévus | M. Tricottet, G. A. Mamon. Collaborateurs éventuels, à confirmer : A. R. Callen, E. Díaz-Giménez, A. Zandivarez. |
-| Horodatage | **À FIXER.** Défaut : dépôt sur OSF sous embargo, plus courriel à Gary avec l'empreinte SHA-256 du fichier. Autre option : dépôt git daté (CG_3 n'est pas encore un dépôt git). |
+| Horodatage | **À FIXER.** Défaut : dépôt sur OSF sous embargo, plus courriel à Gary avec l'empreinte SHA-256 du fichier. Autre option proposée : archivage horodaté de la révision Git retenue. |
 | Condition | Le dépôt précède tout téléchargement de mesures de galaxies DESI (formes Tractor, scores GZ DESI, $D_n4000$, masses) pour des membres de cœurs de groupes à $0{,}0452<z\le0{,}0969$. |
 | Autorisé avant dépôt | Le décompte sur les seules tables de groupes (N, z, M₁, ⟨R_ij⟩, `COV_FLAG`) de Callen et al. et du catalogue d'hôtes. Le test de dégradation d'images et les calculs de référence sur le SDSS (§ 9). |
+
+Le contrôle de complétude du papier III a interrogé les redshifts DESI jusqu’à 0,05, ce qui recoupe le bas de la tranche prévue. Le premier extrait d’imagerie comprenait des sources de fond dans les cônes SDSS. Les mesures Tractor ont servi à vérifier des fragments photométriques autour de membres à bas redshift. Aucun contraste du papier IV dans la tranche indépendante n’a été évalué. Ces accès antérieurs sont à consigner dans l’attestation au dépôt. [Périmètre du contrôle de complétude](../paper/sections/outlook.tex)
 
 Attestation à compléter par Matthieu au moment du dépôt :
 - [ ] Aucun membre de l'équipe, humain ou IA, n'a téléchargé ni consulté de mesures de forme, de morphologie ou d'activité de galaxies DESI appartenant à des cœurs de groupes dans le volume de l'étude.
@@ -37,6 +39,10 @@ Attestation à compléter par Matthieu au moment du dépôt :
 
 Corrigée de la sélection (l'anomalie (iii) a été retenue parce qu'elle franchissait 2σ), l'estimation médiane-sans-biais de (iii) vaut au plus 47 à 62 % de l'estimation naïve, et son intervalle à 95 % inclut zéro. Les amplitudes SDSS ne servent donc pas de cibles. Les effets minimaux d'intérêt du § 3 sont des choix scientifiques.
 
+### Étalonnage sur le parent SDSS gelé
+
+Sur 418 satellites classés de façon décisive par GZ1 et GZ DESI, les deux classifications concordent dans 98,8 % des cas. Dans la fenêtre du test (i), la coupe binaire garde 118 satellites, dont 16 CG4, et donne −4,8 [−23,2 ; +23,5] points. La moyenne du score lisse continu (`SFSM`) sur les 598 satellites mesurés donne +0,4 [−4,1 ; +5,0] points. Pour (ii), 8 cœurs « externe seul » entrent dans le modèle binaire, contre 20 dans le modèle continu. Pour (iii), le modèle à pentes libres donne −0,084 [−0,189 ; +0,030] en ellipticité d’axes et −0,066 [−0,157 ; +0,033] en distorsion Tractor sur les mêmes 533 satellites. Ces références SDSS sont exploratoires. [Résultats et intervalles à 95 %](../analyses/desi_baselines.txt) · [Statut de l’analyse R-2026-18](registre_analyses.md)
+
 ## 3. Hypothèses et effets minimaux d'intérêt (EMI)
 
 | Test | Hypothèse alternative (unilatérale) | EMI | Justification de l'EMI |
@@ -45,7 +51,7 @@ Corrigée de la sélection (l'anomalie (iii) a été retenue parce qu'elle franc
 | (ii) | Parmi les cœurs parents non isolés, la fraction de satellites lisses est plus élevée quand tous les voisins disqualifiants appartiennent à un autre halo que quand ils appartiennent tous au même halo | **+8 points** | Environ 60 % de l'estimation exploratoire SDSS |
 | (iii) | L'écart d'ellipticité CG4 − `Control4C` est plus négatif (satellites plus ronds) chez les satellites âgés que chez les satellites jeunes | **−0,05** | Environ la moitié de l'estimation naïve SDSS, après correction de sélection |
 
-**À FIXER :** les trois EMI.
+**À FIXER avant dépôt.** Pour (i) et (ii), choisir entre la proportion de satellites lisses parmi les classifications décisives et le score lisse moyen parmi les satellites mesurés. Pour (ii), la moyenne est d’abord calculée par cœur. Le tableau propose des EMI pour les réponses binaires. Une réponse continue demande une EMI en points de score moyen, son modèle et un nouveau calcul de puissance. Pour (iii), fixer l’EMI dans la convention d’ellipticité choisie.
 
 ## 4. Données
 
@@ -91,6 +97,8 @@ Corrigée de la sélection (l'anomalie (iii) a été retenue parce qu'elle franc
 | (ii) | Moindres carrés au niveau cœur : `y ~ interne * externe + log R_ij + log N_élig + log M_h + N_tile` | Contraste « externe seul » − « interne seul » | HC3 |
 | (iii) | Moindres carrés au niveau satellite : `e ~ Q * (CG4 + log R_ij + log M★ + log N_élig + log M_h + log R_BGG + z + log θ_nn + N_tile)`, toutes pentes libres selon Q | Coefficient `Q:CG4` | Groupées par hôte |
 
+Le tableau donne les modèles proposés pour les réponses binaires de (i) et (ii). Si le continu est retenu, spécifier avant dépôt la régression du score satellite à 150 kpc pour (i) et celle du score moyen par cœur pour (ii), en gardant les hôtes comme unités indépendantes.
+
 Chaque statistique est divisée par son erreur type pour donner $z_k$, orienté pour que l'hypothèse alternative corresponde à $z_k>0$.
 
 ## 8. Plan séquentiel, multiplicité et règles de décision
@@ -124,8 +132,10 @@ Les estimations finales sont données avec leur version médiane-sans-biais (ord
 3. **Amendements permis**, datés et motivés dans le journal ci-dessous avant le dévoilement : définitions de mesure, coupes de qualité, corrections d'erreurs. **Interdits :** changer les hypothèses, les variables de réponse, les directions, les EMI, les covariables principales ou les poids α.
 4. **Calibrations préalables**, qui n'utilisent aucune mesure DESI de cœur, à inscrire au registre (`registre_analyses.md`) :
    - test de dégradation des images SDSS à z = 0,09, pour fixer le seuil en $R_e$ et le bruit de mesure ;
-   - valeurs de référence SDSS sous les définitions transportables du § 6 (classe lisse GZ DESI, $D_n4000$, coupe en $R_e$) ;
+   - étalonnage exploratoire effectué sur le parent SDSS gelé pour les trois contrastes, résumé au § 2 ;
    - si Córdoba donne accès aux mocks fullMC et MCfc, la chaîne complète sur ces mocks : dilution des étiquettes par les collisions et migration entre cases d'isolement.
+
+**Validation du plan séquentiel à réaliser avant dépôt.** Simuler DR1, DR2 et le relevé final en conservant l’identité des hôtes réobservés. À chaque parution, reconstruire membres, taille, étiquette CG4 et classe d’isolement, puis réajuster les trois modèles sur les hôtes éligibles. Appliquer les règles proposées de dépense, de redistribution et de futilité aux trois statistiques corrélées. Sous le nul global et sous des configurations où certains effets sont réels, estimer la probabilité de rejeter au moins une hypothèse vraie, avec son incertitude Monte-Carlo, et la comparer au risque familial de 2,5 %. Aux EMI retenus, rapporter la puissance et les probabilités d’arrêt par parution. Documenter comment traiter une information estimée qui diminue entre deux parutions avant de fixer les frontières.
 
 ## 10. Analyses de sensibilité déclarées (non confirmatoires)
 
@@ -136,7 +146,7 @@ Les estimations finales sont données avec leur version médiane-sans-biais (ord
 - Coupe en taille angulaire au lieu de physique ; modèles `REX` inclus avec e = 0.
 - Coupe BGG décalée de ±0,15 mag (correction d'évolution des papiers I–II).
 - (i) sans σ_v, et avec $\log N_{\rm élig}$ en plus.
-- (i) avec la fraction *smooth* continue.
+- Pour (i) et (ii), consigner au dépôt la définition morphologique secondaire une fois la réponse principale choisie.
 - CG4 identifiés avec $V_{\rm lim}=1\,000$ km/s, si l'algorithme est relancé.
 
 ## 11. Analyses secondaires et descriptives (non confirmatoires)
@@ -149,7 +159,7 @@ Les estimations finales sont données avec leur version médiane-sans-biais (ord
 
 ## 12. Puissance attendue (indicative)
 
-Effectifs supposés (cupcake) : 80, 200 et 440 CG4 dans la fenêtre pour DR1, DR2 et le relevé final ; 45, 112 et 250 cœurs « externe seul ». Le premier tour du brainstorm donnait au relevé final ×7 à ×14 le SDSS, soit 330 à 660 CG4 dans la fenêtre : la puissance finale peut s'écarter nettement du tableau dans les deux sens. Puissance cumulée à l'EMI avec la dépense HSD γ = −2 et des poids égaux :
+Les projections ci-dessous correspondent aux réponses et aux EMI binaires initialement proposés pour (i) et (ii). Un changement de réponse exige de les recalculer. Effectifs supposés : 80, 200 et 440 CG4 dans la fenêtre pour DR1, DR2 et le relevé final ; 45, 112 et 250 cœurs « externe seul ». Le premier tour du brainstorm donnait au relevé final ×7 à ×14 le SDSS, soit 330 à 660 CG4 dans la fenêtre : la puissance finale peut s'écarter nettement du tableau dans les deux sens. Puissance cumulée à l'EMI avec la dépense HSD γ = −2 et des poids égaux :
 
 | Test | Effectif pour 80 % (une seule analyse, α/3) | A1 (DR1) | A2 (DR2) | A3 (final) |
 |---|---:|---:|---:|---:|
@@ -164,7 +174,7 @@ A1 sert donc surtout à la futilité et à la calibration. Le test (iii) reste s
 | Décision | Défaut proposé |
 |---|---|
 | Lieu et mode d'horodatage | OSF sous embargo et courriel à Gary avec l'empreinte |
-| Réponse du test (i) | Classe lisse GZ DESI, qui regroupe les elliptiques et une partie des S0 sans structure. Le tour 2 proposait la fraction S0 seule, la synthèse un contraste E/S0. Aucun classifieur S0 commun aux deux relevés n'est encore validé. |
+| Réponses des tests (i) et (ii) | Choix ouvert entre classe lisse parmi les cas décisifs et score moyen `SFSM`. Fixer population, modèle et EMI avant dépôt (§§ 2, 3 et 7). |
 | EMI | +5 points, +8 points, −0,05 |
 | Famille de dépense | Hwang–Shih–DeCani, γ = −2 |
 | Poids de Holm | Égaux (1/3) |
@@ -178,3 +188,4 @@ A1 sert donc surtout à la futilité et à la calibration. Le test (iii) reste s
 | Version | Date | Auteur | Changement |
 |---|---|---|---|
 | v0 | 4 décembre 2026 | Claude | Premier brouillon |
+| v0.1 | 7 décembre 2026 | Codex | Références SDSS, choix de la réponse morphologique et de ses unités, validation séquentielle proposée et historique des accès. |

@@ -49,7 +49,7 @@
 \begin{document}
 
 \title{How special can compact groups be?}
-\subtitle{Calibrated limits on close encounters, atomic gas, and isolation in SDSS group cores}
+\subtitle{Close encounters, atomic gas, and isolation in SDSS group cores}
 
 % Author list and affiliations to be confirmed before submission.
    \author{Matthieu Tricottet\inst{1}\thanks{ORCID: \url{https://orcid.org/0009-0008-0062-4450}}
@@ -77,29 +77,27 @@
    \val{census_cores} hosts, we pair Galaxy Zoo DESI disturbance scores with spectroscopic
    pairs (before and after redshift completion) and appearance-matched velocity-discordant
    neighbours. We analyse ALFALFA~$\alpha.100$ and FASHI~DR2 separately with left-censored
-   Tobit models, cross-survey checks, and DR9 Tractor shapes.}
+   Tobit models, and measure satellite shapes with DR9 Tractor.}
   {Of \val{census_cores} cores, \val{census_window} lie in the common window
    (\val{census_window_cg_cores} compact quartets, \cgfour{}; \val{census_window_control_cores}
    ordinary cores, \controlfour{}; \val{census_window_other_cores} partial). \cgfour{}
-   satellites show an excess of slow pairs ($r_p<30\kpc$, $|\Delta v|\le300\kms$) of
-   \val{opt_frequency_pm} points (\val{optc_win_freq_pm} after completion), driven by
-   intra-quartet pairs; it stays positive across missing-redshift assignments in this sample,
-   though its bootstrap envelope includes zero. Disturbance differs by \val{opt_score_pm}
-   points, near the \val{p30o_lim_expected_dy} this excess predicts. Across
-   \val{optc_all_hosts} hosts, projections alone raise the score by \val{optc_all_proj_pm}
-   points, and matched pairs are indistinguishable from projections
-   (\val{optc_vis_slow_delta_pm} slow; \val{optc_vis_fast_delta_pm} faster points). In \HI{},
-   Arecibo--FAST masses agree to \val{hiv_mass_diff_med}\,dex and \cgfour{}$-$\controlfour{} is
-   null (\val{hic_alf_tobit_cg_delta_pm}\,dex ALFALFA; \val{hic_fas_tobit_cg_delta_pm}\,dex
-   FASHI~DR2), while halo mass attenuates the compactness slope. Restoring the full parent
-   shifts the isolation E-fraction contrast from \val{iso_frozen_control} to
-   \val{iso_frozen_parent} points; whether quenched \cgfour{} rounding persists under a
-   DESI-transportable cut is model-dependent.}
-  {The confirmed close-pair excess lies within the selected quartets; outside companions add at
-   most \val{p30o_comp_nomember_freq_hi} points. Disturbance contrasts are null, and total \HI{}
-   contrasts exclude values below \val{hic_fas_tobit_cg_delta_lo}\,dex (FASHI~DR2). Strong projection sensitivity prevents the
-   disturbance score from measuring the interacting fraction directly, motivating an
-   independent DESI test.}
+   satellites show an adjusted excess of slow companions ($r_p<30\kpc$, $|\Delta v|\le300\kms$)
+   of \val{optc_win_freq_pm} points after completion, but \val{p30o_comp_nomember_freq_pm}
+   points excluding quartet members (95\% upper end \val{p30o_comp_nomember_freq_hi} points
+   with known redshifts; \val{p30s_external_boot_high} across all missing-redshift
+   assignments). Disturbance differs by \val{opt_score_pm} points. Across \val{optc_all_hosts}
+   hosts, projections score \val{optc_all_proj_pm} points above the screened reference, and
+   matched slow pairs differ by \val{optc_vis_slow_delta_pm} points. Catalogue-based \HI{}
+   contrasts are null (\val{hic_alf_tobit_cg_delta_pm}\,dex ALFALFA;
+   \val{hic_fas_tobit_cg_delta_pm}\,dex FASHI~DR2), while halo mass attenuates the compactness
+   slope. Restoring the full parent shifts the isolation E-fraction contrast from
+   \val{iso_frozen_control} to \val{iso_frozen_parent} points; whether quenched \cgfour{}
+   rounding persists under a DESI-transportable cut is model-dependent.}
+  {Quartet members account for the confirmed close-pair excess, and projection sensitivity
+   limits disturbance scores as an interaction tracer. The FASHI~DR2 lower endpoint
+   (\val{hic_fas_tobit_cg_delta_lo}\,dex) assumes a single-source detection limit; bounding
+   total gas loss requires calibrating multi-member flux recovery. Larger DESI samples are
+   needed to resolve residual contrasts.}
 
 \keywords{galaxies: groups: general -- galaxies: interactions -- galaxies: evolution --
           galaxies: structure -- methods: statistical}

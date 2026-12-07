@@ -106,8 +106,14 @@ def test_missing_inputs(tmp_path):
 
 
 def test_every_registered_input_exists():
+    """Every static (non-generated) input exists on disk even in a clean checkout."""
+    output_root = paths.OUTPUT_DIR.resolve()
     for producer in PRODUCERS:
-        assert missing_inputs(producer) == [], producer.name
+        missing_static = [
+            p for p in missing_inputs(producer)
+            if not p.resolve().is_relative_to(output_root)
+        ]
+        assert missing_static == [], (producer.name, missing_static)
 
 
 def test_authors_constant_covers_registry():

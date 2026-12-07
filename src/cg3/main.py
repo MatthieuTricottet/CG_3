@@ -128,6 +128,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         print(summarize(results))
         if any(r.status not in (OK, SKIPPED) for r in results):
             status = EXIT_PRODUCERS
+        elif args.only and any(r.status == SKIPPED for r in results):
+            skipped = [r.name for r in results if r.status == SKIPPED]
+            print(f"error: requested producer(s) skipped due to missing inputs: {', '.join(skipped)}")
+            status = EXIT_PRODUCERS
 
     refresh_index()
     for orphan in orphan_fragments():

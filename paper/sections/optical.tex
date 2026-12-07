@@ -86,16 +86,16 @@ Contrast / cohort & $N_{\rm group1}$ & $N_{\rm group2}$ & Estimate (95\% CI) \\
 \quad Visual control: faster pairs matched$^{b}$ & \val{visual_fast_pairs} & \val{visual_projected_complete} & \val{visual_fast_delta} (\val{visual_fast_pairs} pair) \\
 \quad P30 without other core members$^{e}$ (\cgfour{}$-$\controlfour{}) & \val{p30o_lim_cg_n} & \val{p30o_lim_ctrl_n} & \val{p30o_lim_nomember_freq_pm} \\
 \midrule
-\multicolumn{4}{@{}l}{\textit{Common window, redshift-completed \& photometrically purified reference (R-2026-12, points)}} \\
+\multicolumn{4}{@{}l}{\textit{Common window, redshift-completed \& photometrically screened reference (R-2026-12, points)}} \\
 \quad P30 companion frequency$^{c}$ (\cgfour{}$-$\controlfour{}) & \val{optc_win_cg_n} & \val{optc_win_ctrl_n} & \val{optc_win_freq_pm} \\
 \quad P30 + unmeasured $<30\kpc$ photometric pairs & \val{optc_win_cg_n} & \val{optc_win_ctrl_n} & \val{optc_win_freq_allphot_pm} \\
 \quad P30 without other core members$^{e}$ (\cgfour{}$-$\controlfour{}) & \val{p30o_comp_cg_n} & \val{p30o_comp_ctrl_n} & \val{p30o_comp_nomember_freq_pm} \\
-\quad Slow pairs vs purified isolated ref. & \val{optc_win_p30_n} & \val{optc_win_ref_n} & \val{optc_win_slow_pm} \\
-\quad Faster pairs vs purified isolated ref. & \val{optc_win_fast_n} & \val{optc_win_ref_n} & \val{optc_win_fast_pm} \\
+\quad Slow pairs vs screened reference & \val{optc_win_p30_n} & \val{optc_win_ref_n} & \val{optc_win_slow_pm} \\
+\quad Faster pairs vs screened reference & \val{optc_win_fast_n} & \val{optc_win_ref_n} & \val{optc_win_fast_pm} \\
 \midrule
 \multicolumn{4}{@{}l}{\textit{Full parent calibration across \val{optc_all_hosts} hosts (\val{optc_all_n} satellites; R-2026-12, points)}} \\
-\quad Slow pairs vs purified isolated ref. & \val{optc_all_p30_n} & \val{optc_all_ref_n} & \val{optc_all_slow_pm} \\
-\quad Faster pairs vs purified isolated ref. & \val{optc_all_fast_n} & \val{optc_all_ref_n} & \val{optc_all_fast_pm} \\
+\quad Slow pairs vs screened reference & \val{optc_all_p30_n} & \val{optc_all_ref_n} & \val{optc_all_slow_pm} \\
+\quad Faster pairs vs screened reference & \val{optc_all_fast_n} & \val{optc_all_ref_n} & \val{optc_all_fast_pm} \\
 \quad Velocity-discordant projections ($|\Delta v|>1000\kms$) vs ref. & \val{optc_all_proj_n} & \val{optc_all_ref_n} & \val{optc_all_proj_pm} \\
 \quad Visual control: slow pairs matched$^{d}$ (\val{optc_vis_slow_comp} comp.) & \val{optc_vis_slow_pairs} & \val{optc_vis_projected_complete} & \val{optc_vis_slow_delta_pm} \\
 \quad Visual control: faster pairs matched$^{d}$ (\val{optc_vis_fast_comp} comp.) & \val{optc_vis_fast_pairs} & \val{optc_vis_projected_complete} & \val{optc_vis_fast_delta_pm} \\
@@ -174,7 +174,7 @@ null does not argue against it.
   tick label style={font=\small},label style={font=\small}]
 \draw[densely dashed,gray] (axis cs:0,-0.65)--(axis cs:0,4.75);
 \draw[gray!45] (axis cs:-16,1.52)--(axis cs:28,1.52);
-\node[anchor=north east,font=\scriptsize\itshape,color=black!75,fill=white,inner sep=1pt] at (axis cs:27.2,4.68) {Pair $-$ purified isolated ref.};
+\node[anchor=north east,font=\scriptsize\itshape,color=black!75,fill=white,inner sep=1pt] at (axis cs:27.2,4.68) {Pair $-$ screened reference};
 \node[anchor=north east,font=\scriptsize\itshape,color=black!75,fill=white,inner sep=1pt] at (axis cs:27.2,1.45) {Pair $-$ appearance-matched proj.};
 \addplot+[only marks,mark=*,mark size=2.0pt,color=blue!70!black,
   error bars/.cd,x dir=both,x explicit]
@@ -192,11 +192,11 @@ common window ($94\le\Rij\le219\kpc$, \val{opt_hosts} hosts): \cgfour{} minus \c
 in P30 companion frequency and mean Galaxy Zoo DESI disturbance score ($100\,\Delta_Y$, top),
 and score increments of slow ($|\Delta v|\le300\kms$) and faster ($300$--$1000\kms$) pairs
 relative to isolated references (bottom), comparing the Lim-only classes (blue circles,
-R-2026-05) with the redshift-completed classes and photometrically purified reference (orange
+R-2026-05) with the redshift-completed classes and photometrically screened reference (orange
 triangles, R-2026-12). \emph{(b)} Full-parent calibration across all \val{optc_all_hosts}
 primary-complete hosts (\val{optc_all_n} satellites, R-2026-12): adjusted score increments of
 slow pairs, faster pairs, and velocity-discordant projections ($|\Delta v|>1000\kms$) above
-the purified isolated reference (top, blue circles), and paired differences between physical
+the screened reference (top, blue circles), and paired differences between physical
 pairs and appearance-matched velocity-discordant controls under the exact R-2026-06 calipers
 (\val{optc_vis_slow_pairs} slow pairs in \val{optc_vis_slow_comp} components;
 \val{optc_vis_fast_pairs} faster pairs in \val{optc_vis_fast_comp} components; bottom, orange
@@ -243,16 +243,21 @@ adjusted \cgfour{}~$-$~\controlfour{} P30 excess to \val{optc_win_freq_pm} perce
 (Fig.~\ref{fig:optical}a). Classifying all \val{optc_win_noz30_n} remaining candidates as
 slow companions gives \val{optc_win_freq_allphot_pm} points. Section~\ref{sec:p30_origin}
 examines what happens if only some have concordant velocities.
-Purifying the $>100\kpc$ isolated reference photometrically
-(\val{optc_win_ref_n} satellites free of any Lim or clean photometric neighbour within
-$100\kpc$) yields $A_{\rm slow}=\val{optc_win_slow_pm}$ points and
-$A_{\rm fast}=\val{optc_win_fast_pm}$ points.
+The \val{optc_win_ref_n} satellites with no eligible neighbour identified within
+$100\kpc$ give $A_{\rm slow}=\val{optc_win_slow_pm}$ and
+$A_{\rm fast}=\val{optc_win_fast_pm}$ points. The supplementary photometric search
+requires a target magnitude, which is missing for \val{optc_win_ref_missing_mag} of
+these references. A further \val{optc_win_ref_faint} have $r_0>15.27$, where the
+$r_0<17.77$ catalogue cuts into the faint side of the $|\Delta r_0|\le2.5$ neighbour
+range. Across the full parent the corresponding counts are \val{optc_all_ref_missing_mag}
+and \val{optc_all_ref_faint} of \val{optc_all_ref_n} references. Undetected neighbours
+could therefore affect the calibration against isolation.
 
 Extending this calibration to all \val{optc_all_n} primary-complete satellites across all
 \val{optc_all_hosts} frozen parent hosts enlarges the pair cohorts roughly threefold to
 \val{optc_all_p30_n} slow pairs, \val{optc_all_fast_n} faster pairs, \val{optc_all_proj_n}
-velocity-discordant projections ($|\Delta v|>1000\kms$), and \val{optc_all_ref_n} purified
-isolated references (Fig.~\ref{fig:optical}b). Against the purified isolated reference, the
+velocity-discordant projections ($|\Delta v|>1000\kms$), and \val{optc_all_ref_n} screened
+reference satellites (Fig.~\ref{fig:optical}b). Against the screened reference, the
 disturbance score rises by \val{optc_all_slow_pm} points for slow pairs,
 \val{optc_all_fast_pm} points for faster pairs, and already by
 \val{optc_all_proj_pm} points for pure velocity-discordant projections.
@@ -269,9 +274,10 @@ disturbance difference is consistent with zero in \emph{both} velocity regimes:
 \val{optc_vis_fast_delta_pm} points for faster pairs
 (\val{optc_vis_fast_mean_phys} vs \val{optc_vis_fast_mean_proj} points). These intervals are as
 wide as the slow-pair increment itself ($A_{\rm slow}=\val{optc_all_slow_pm}$ points across the
-parent), so the matched comparison cannot tell a physical response from a purely visual one:
-physical pairs and projections of the same apparent geometry are indistinguishable at this
-precision, which does not show that they respond equally.
+parent). At this precision the data allow a physical contribution to the score even
+after matching apparent geometry. Injecting tidal tails of known surface brightness
+into images with the same apparent companion, then scoring both versions blind,
+would measure the sensitivity to such features at fixed seeing and separation.
 
 An exploratory sub-vote decomposition of the same frozen cohorts (R-2026-17) shows which
 votes carry this response. Writing
@@ -283,7 +289,7 @@ per galaxy, and the two sub-vote contrasts add up to the composite ones only app
 (\val{gzsv_ctrl_vis_slow_sum} vs \val{gzsv_ctrl_vis_slow_ref} points for slow matched pairs,
 \val{gzsv_ctrl_vis_fast_sum} vs \val{gzsv_ctrl_vis_fast_ref} for faster pairs, and
 \val{gzsv_ctrl_win_sum} vs \val{gzsv_ctrl_win_ref} in the common window). Across all
-\val{optc_all_hosts} parent hosts relative to the purified isolated reference, almost the entire
+\val{optc_all_hosts} parent hosts relative to the screened reference, almost the entire
 close-pair elevation is carried by \texttt{MM} alone (\val{gzsv_all_slow_mm_pm} points for slow
 pairs, \val{gzsv_all_fast_mm_pm} for faster pairs, and already \val{gzsv_all_proj_mm_pm} points
 for pure velocity-discordant projections), whereas \texttt{MMaD+MMiD} shows no positive response
@@ -357,18 +363,18 @@ for non-members. For companions outside the quartet, the limit therefore loosens
 candidates may take any velocity. The positive total excess survives every classification of the catalogued
 candidates in this sample. Its sign in the host population remains uncertain.
 
-In the triaxial toy model of Sect.~\ref{sec:selection}, which contains no bound pairs, ordinary
-cores have a slow pair between core members for \val{p30o_toy_p30_core_level_all} of their
-satellites, within a factor of two of the \controlfour{} value. Selection alone gives
+In the triaxial toy model of Sect.~\ref{sec:selection}, which contains no bound pairs,
+\val{p30o_toy_p30_core_level_all} of satellites in the full model sample have a slow
+companion inside their core, within a factor of two of the \controlfour{} value. Selection alone gives
 compact-like cores an excess of \val{p30o_toy_p30_core_pm} points over all cores at matched
-$\Rij$ and host mass. Chance alignments inside the host therefore reproduce only part of the
-observed difference between \cgfour{} and \controlfour{} satellites. The model has neither bound
-pairs nor interactions, so it cannot tell whether the remainder comes from quartets that
-contain a physical pair, which the compactness criterion would favour, or from encounters that
-are more frequent in compact groups. A mock light cone with known three-dimensional positions
+$\Rij$ and host mass. The reweighted comparison sample includes the compact-like cores.
+The model thus illustrates how selection can produce an excess. Quantifying its share of
+the observed contrast requires disjoint mock samples selected like \cgfour{} and
+\controlfour{}. A mock light cone with known three-dimensional positions
 would allow the same quartet selection and P30 cuts to be applied in projection. Measuring
 the true separations of the selected pairs in each arm would then test how much of the
-intra-quartet excess survives in three dimensions \citep{DiazGimenez&Mamon10}.
+intra-quartet excess survives in three dimensions \citep{DiazGimenez&Mamon10}. Orbital
+histories would further distinguish recent close passages from present-day proximity.
 
 \subsection{Complementary mid-infrared and spectral-clock observables}
 \label{sec:optical_complementary}

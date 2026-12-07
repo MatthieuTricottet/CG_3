@@ -94,6 +94,14 @@ def test_main_reports_producer_failure(monkeypatch, mocked_pipeline):
     assert cli.main(["--only", "codex_audit_plan"]) == cli.EXIT_PRODUCERS
 
 
+def test_main_only_fails_when_requested_producer_is_skipped(monkeypatch, mocked_pipeline):
+    monkeypatch.setattr(
+        cli, "run_producer", lambda producer, timeout=None: RunResult(producer.name, SKIPPED, reason="missing inputs")
+    )
+    assert cli.main(["--only", "gemini_gz_subvotes"]) == cli.EXIT_PRODUCERS
+    assert cli.main(["--only", "gemini_gz_subvotes", "--paper"]) == cli.EXIT_PRODUCERS
+
+
 def test_main_refuses_to_compile_with_undefined_values(monkeypatch, mocked_pipeline):
     monkeypatch.setattr(cli, "check_values", lambda: ValueCheck(undefined={"k": ["s.tex"]}))
     assert cli.main(["--paper-only"]) == cli.EXIT_PRODUCERS
