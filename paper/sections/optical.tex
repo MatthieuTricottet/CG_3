@@ -39,8 +39,13 @@ is absent from Lim. Among satellites outside P30, \val{zc_p30_gain} (including
 \val{zc_p30_gain_cg4} in \cgfour{}) have a newly identified neighbour satisfying the P30
 separation and velocity cuts. For \val{zc_p30_unknown} satellites outside P30, a close
 neighbour still lacks a redshift. The completeness census used apparent magnitude as a
-proxy for stellar mass, so these counts identify candidates for reclassification. The
-frequency and score estimates below use the registered Lim-based classes.
+proxy for stellar mass, so these counts identify candidates for reclassification. It also
+converted angles with the heliocentric redshift, whereas the classes use the angular-diameter
+distance at the CMB-frame redshift. With the latter, one candidate companion lies just beyond
+$30\kpc$ and the neighbours of one reference satellite just beyond $100\kpc$, so the
+completed classes of Sect.~\ref{sec:visual_control} gain \val{optc_win_p30_new_n} P30 satellites and
+keep \val{optc_win_ref_n} references. The frequency and score estimates below use the
+registered Lim-based classes.
 
 During the parent census (Sect.~\ref{sec:parent}), our identity check revealed a duplicated
 SDSS photometric identifier in Lim~3103, which had caused the exploratory angular search to
@@ -313,9 +318,10 @@ interaction signal above chance projection in SDSS group cores.
 This full-parent calibration explains why a two-state mixture inversion
 ($\Delta_Y = A[f_{\rm CG}-f_{\rm ctrl}]$; conditional pilot upper bound \val{parent_bound},
 Appendix~\ref{app:pilots}) cannot be interpreted as a clean physical bound on ongoing tidal
-interactions. Inside group haloes, only \val{purity_r30_dv300} of $<30\kpc$,
+interactions. In our non-interacting toy haloes, only \val{purity_r30_dv300} of $<30\kpc$,
 $|\Delta v|\le300\kms$ pairs lie within $60\kpc$ in three dimensions
-(Sect.~\ref{sec:selection}), and at small angular separations the Galaxy Zoo DESI
+(Sect.~\ref{sec:selection}); bound pairs, absent from that model, would raise this fraction
+in real groups. At small angular separations the Galaxy Zoo DESI
 $1-p_{\rm MNo}$ score already rises for chance background projections
 (\val{optc_all_proj_pm} points), and the matched comparison cannot separate that response from
 the response to spectroscopically concordant neighbours of the same apparent geometry. Following our

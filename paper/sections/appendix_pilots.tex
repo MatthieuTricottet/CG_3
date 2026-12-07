@@ -50,14 +50,14 @@ corresponding optical, \HI{}, and Tractor-shape pilots.
 \renewcommand{\arraystretch}{1.3}% room for the interval offsets
 \begin{tabular}{lll}
 \toprule
-Script (author) & Quantity & Value \\
+Script (model) & Quantity & Value \\
 \midrule
 \texttt{chiffres\_cadrage} (Claude) & $r_{1000c}$ of a $\log M_{200c} = 13.21$ host (kpc) & \val{nfw_m1321_r1000c_kpc} \\
 \texttt{pilote\_orientation\_jouet} (Claude) & $\Delta f_E$ at fixed $\Rij$ and mass, triaxial hosts (points) & \val{triaxial_pe_iso_rijm_pm} \\
 \texttt{analyse\_orientation\_split} (Claude) & Spearman$(\Rij, \sigma_v)$, triaxial hosts & \val{triaxial_spearman_rij_sigv} \\
 \texttt{purete\_compagnon} (Claude) & Purity of a companion $<30\kpc$, $|\Delta v| < 300\kms$ & \val{purity_r30_dv300} \\
 \texttt{verif\_donnees\_reelles} (Claude) & Spearman$(\Rij, \sigma_4)$ of \controlfour{} quartets & \val{spearman_rij_sig4} \\
-\texttt{tour2\_controle\_positif} (Claude) & Close-pair amplitude of $1 - p_{\rm MNo}$ (points) & \val{pert_p30_pm} \\
+\texttt{tour2\_controle\_positif} (Claude) & Close-pair amplitude of $1 - p_{\rm MNo}$ (points)$^a$ & \val{pert_p30_pm} \\
 \texttt{tour2\_effectifs\_gama\_desi} (Claude) & External-only cores expected in five GAMA fields & \val{gamafive_cell_low}--\val{gamafive_cell_high} \\
 \texttt{tour3\_derniere\_passe} (Claude) & \HI{} slope with composition and geometry, ALFALFA & \val{hi_alfalfa_both_slope_pm} \\
 \texttt{tour4\_callen\_desi} (Claude) & Power of a DR1 test, 90 quartets, $\delta = 0.05$ & \val{power_dr1_n90_d05} \\
@@ -71,4 +71,8 @@ Script (author) & Quantity & Value \\
 \texttt{test\_concentration\_jouet} (Gemini) & $\Delta f_E$ with $\sigma_{\log c} = 0.25$ (points) & \val{conc25_pe_iso_rijm_pm} \\
 \bottomrule
 \end{tabular}
+\tablefoot{$^{a}$All \val{pairs_galaxies} galaxies of the four Paper~II samples
+(\val{n_p30} slow pairs against \val{n_iso} isolated galaxies), adjusted for stellar mass,
+redshift, and BGG status. This sample differs from that of $A_{\rm slow}$ in
+Table~\ref{tab:optical}; the two estimates agree after rounding by coincidence.}
 \end{table}
