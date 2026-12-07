@@ -192,7 +192,7 @@ def cell_audit(d):
         delta = np.average(yes.original_label, weights=a) - np.average(no.original_label, weights=w)
         print(label, "isolés et témoins pondérés", a.sum(), (w > 0).sum(),
               "hors support avec poids positif", ((w > 0)&~in_box).sum(), "écart", round(100*delta, 2))
-        VALUES.add(f"cells_{tag}_delta", delta, 2, signed=True, scale=100, note="points, Gemini cell reweighting")
+        VALUES.add(f"cells_{tag}_delta", delta, 1, signed=True, scale=100, note="points, Gemini cell reweighting")
         VALUES.add_count(f"cells_{tag}_controls", int((w > 0).sum()))
         VALUES.add_count(f"cells_{tag}_outside", int(((w > 0) & ~in_box).sum()))
 
@@ -214,7 +214,7 @@ def isolation(groups):
             prefix = f"iso_{LABEL_KEYS[kind]}_{SAMPLE_KEYS[label]}"
             VALUES.add_count(f"{prefix}_isolated", int(v.iso.sum()))
             VALUES.add_count(f"{prefix}_n", len(v))
-            VALUES.add_estimate(prefix, *linear_contrast(fit, {"iso": 1}), 2, scale=100, note="points")
+            VALUES.add_estimate(prefix, *linear_contrast(fit, {"iso": 1}), 1, scale=100, note="points")
     v = d.dropna(subset=["frozen_label"])
     neighbours = v.groupby(["internal", "external"]).frozen_label.agg(["size", "mean"])
     print("Voisins dans le parent", neighbours)
@@ -226,11 +226,11 @@ def isolation(groups):
         cov_type="HC3", use_t=True)
     for term in ["internal", "external", "internal:external"]:
         print(term, np.round(100*linear_contrast(fit, {term: 1}), 2))
-        VALUES.add_estimate(f"neighbour_{term.replace(':', '_')}", *linear_contrast(fit, {term: 1}), 2, scale=100)
+        VALUES.add_estimate(f"neighbour_{term.replace(':', '_')}", *linear_contrast(fit, {term: 1}), 1, scale=100)
     print("Externe seul moins interne seul", np.round(100*linear_contrast(
         fit, {"external": 1, "internal": -1}), 2))
     VALUES.add_estimate("neighbour_external_minus_internal",
-                        *linear_contrast(fit, {"external": 1, "internal": -1}), 2, scale=100, note="points")
+                        *linear_contrast(fit, {"external": 1, "internal": -1}), 1, scale=100, note="points")
     print("Géométrie admissible, puis nombre de satellites classés",
           len(d), d.n_classified.value_counts().sort_index().to_dict())
     VALUES.add_count("geometry_admissible", len(d))
@@ -241,7 +241,7 @@ def isolation(groups):
         fit = smf.ols("frozen_label ~ iso + lr + ln + logM180", data).fit(cov_type="HC3", use_t=True)
         print("Trois étiquettes requises", label, data.iso.sum(), len(data),
               np.round(100*linear_contrast(fit, {"iso": 1}), 2))
-        VALUES.add_estimate(f"three_labels_{SAMPLE_KEYS[label]}", *linear_contrast(fit, {"iso": 1}), 2, scale=100)
+        VALUES.add_estimate(f"three_labels_{SAMPLE_KEYS[label]}", *linear_contrast(fit, {"iso": 1}), 1, scale=100)
 
     # Les deux estimations d'isolement partagent des hôtes. Tirer une fois chaque
     # échantillon parent et en extraire son sous-échantillon témoin à chaque tirage.
@@ -257,7 +257,7 @@ def isolation(groups):
     draws = [change(rng.integers(len(v), size=len(v))) for _ in range(3999)]
     print("Variation parent moins 4C (mêmes tirages d'hôtes)",
           np.round(100*np.r_[point, np.quantile(draws, [.025, .975])], 2))
-    VALUES.add_estimate("parent_minus_control_iso", point, *np.quantile(draws, [.025, .975]), 2, scale=100,
+    VALUES.add_estimate("parent_minus_control_iso", point, *np.quantile(draws, [.025, .975]), 1, scale=100,
                         note="points, same host draws")
 
 

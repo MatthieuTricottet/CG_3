@@ -695,8 +695,9 @@ def main():
             print(f"  {desc:38s} [R_ij    ] {sc*e1:+7.3f} [{sc*l1:+7.3f};{sc*h1:+7.3f}]"
                   f" | [R_ij+Nel] {sc*e2:+7.3f} [{sc*l2:+7.3f};{sc*h2:+7.3f}]")
             prefix = f"clock_{subset_keys[sub_name]}_{column_keys[col]}"
-            record(f"{prefix}_rij", e1, l1, h1, scale=sc, note=desc)
-            record(f"{prefix}_rijn", e2, l2, h2, scale=sc)
+            dec = 2 if column_keys[col] == "hda" else 3  # H delta_A in angstrom: two decimals
+            record(f"{prefix}_rij", e1, l1, h1, decimals=dec, scale=sc, note=desc)
+            record(f"{prefix}_rijn", e2, l2, h2, decimals=dec, scale=sc)
 
     # Régime < 94 kpc : comparaison directe brute (effectifs petits)
     cg_t = sat_cg[sat_cg["rij"] < 94.0]

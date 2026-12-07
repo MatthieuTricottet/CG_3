@@ -6,7 +6,8 @@
 
 Neutral atomic hydrogen (\HI) is more extended and more easily stripped than the stellar
 body, making it a sensitive complement to optical morphology on the scale of a quartet
-\citep{VerdesMontenegro+01}. Because single-dish beams ($\sim3\farcm5$ for Arecibo/ALFALFA and
+\citep{VerdesMontenegro+01,Jones+23}. Single-dish fluxes of compact groups also include
+diffuse intragroup gas \citep{Borthakur+10}. Because single-dish beams ($\sim3\farcm5$ for Arecibo/ALFALFA and
 $\sim2\farcm9$ for FAST/FASHI) are comparable to the angular size of low-redshift cores, we
 analyse the complete public ALFALFA~$\alpha.100$ (\val{hic_alf_catalog_n} sources;
 \citealt{Haynes+18}) and FASHI~DR2 (\val{hic_fas_catalog_n} sources over $\sim19\,500\,\mathrm{deg}^2$;
@@ -67,7 +68,7 @@ detections, \val{hic_alf_det_rate_all}), FASHI~DR2 covers \val{hic_fas_fp_all} o
 (\val{hic_fas_win_cg_n} of \val{census_window_cg_cores} exact \cgfour{} cores and
 \val{hic_fas_win_ctrl_n} of \val{census_window_control_cores} \controlfour{} cores).
 Intra-quartet beam ambiguity affects \val{hic_alf_amb_frac_all} of ALFALFA detections and
-\val{hic_fas_amb_frac_all} of FASHI~DR2 detections, confirming that single-dish fluxes
+\val{hic_fas_amb_frac_all} of FASHI~DR2 detections: single-dish fluxes
 frequently blend emission from multiple quartet members. By contrast, background chance
 confusion measured from the geometry-preserving offset positions remains very small:
 \val{hic_alf_conf_all} across ALFALFA (\val{hic_alf_conf_win} in the common window) and
@@ -101,7 +102,7 @@ Offset-position confusion rate & \val{hic_alf_conf_all} & \val{hic_fas_conf_all}
 \quad Detection \cgfour{}$-$\controlfour{} (pts) & \val{hic_alf_det_cg_delta_pm} & \val{hic_fas_det_cg_delta_pm} \\
 \quad Tobit $\Delta\log M_{\rm HI}$ \cgfour{}$-$\controlfour{} (dex) & \val{hic_alf_tobit_cg_delta_pm} & \val{hic_fas_tobit_cg_delta_pm} \\
 \midrule
-\multicolumn{3}{@{}l}{\textit{Tobit sensitivity audit (R-2026-13; dex/dex for $\log\Rij$, dex for \cgfour{}$-$\controlfour{})}} \\
+\multicolumn{3}{@{}l}{\textit{Tobit sensitivity audit (dex/dex for $\log\Rij$, dex for \cgfour{}$-$\controlfour{})}} \\
 \quad $W_{50}=150\kms$: $\log\Rij$ / \cgfour{}$-$\controlfour{} & \val{hiv_alf_w150_rij} / \val{hiv_alf_w150_cg} & \val{hiv_fas_w150_rij} / \val{hiv_fas_w150_cg} \\
 \quad $W_{50}=300\kms$: $\log\Rij$ / \cgfour{}$-$\controlfour{} & \val{hiv_alf_w300_rij} / \val{hiv_alf_w300_cg} & \val{hiv_fas_w300_rij} / \val{hiv_fas_w300_cg} \\
 \quad Adding $\log M_{180}$: $\log\Rij$ / \cgfour{}$-$\controlfour{} & \val{hiv_alf_m180_rij_pm} / \val{hiv_alf_m180_cg} & \val{hiv_fas_m180_rij_pm} / \val{hiv_fas_m180_cg} \\
@@ -115,7 +116,7 @@ all Tobit fits converged on every draw (\val{hic_alf_tobit_all_fail} and
 than the xGASS optical expectation; negative values denote \HI{} deficiency.}
 \end{table*}
 
-The positive control passes decisively in both surveys: at fixed core size, mass, richness,
+The positive control passes in both surveys: at fixed core size, mass, richness,
 redshift, and search area, the quartet \HI{} detection probability increases by
 \val{hic_alf_det_fsf_slope_pm} percentage points per unit increase
 in $f_{\rm SF}$ in ALFALFA and by \val{hic_fas_det_fsf_slope_pm} points in FASHI~DR2. In ALFALFA the left-censored Tobit residual
@@ -164,7 +165,7 @@ detection and association separately for each survey.
 Because \val{hiv_ov_cores} frozen parent cores lie inside the operational footprint of
 \emph{both} ALFALFA~$\alpha.100$ and the deeper FASHI~DR2 survey, we can validate our
 galaxy-anchored flux sums and catalogue-based censoring limits directly across two independent
-telescopes (R-2026-13). Across the \val{hiv_ov_both_det} mutually detected cores
+telescopes. Across the \val{hiv_ov_both_det} mutually detected cores
 (\val{hiv_ov_both_det_unamb} unambiguous in both surveys), catalogue-based masses agree
 closely: the median offset $\log_{10} M_{\rm HI,obs}^{\rm FASHI}-\log_{10} M_{\rm HI,obs}^{\rm ALFALFA}$
 is \val{hiv_mass_diff_med}\,dex with robust scatter $\sigma_{\rm MAD}=\val{hiv_mass_diff_mad}$\,dex
@@ -181,8 +182,8 @@ of \val{hiv_lim_ratio_med}\,dex (interquartile range [\val{hiv_lim_ratio_q25},
 This comparison tests its scale for sources recovered by FAST. Recovery of the summed flux
 of several faint members remains uncalibrated.
 
-The pre-specified Tobit sensitivity suite (Table~\ref{tab:hi}; zero convergence failures across
-all \val{hiv_n_models} models and 3999 host-bootstrap draws) establishes two robust results and one important
+The registered Tobit sensitivity suite (Table~\ref{tab:hi}; zero convergence failures across
+all \val{hiv_n_models} models and 3999 host-bootstrap draws) gives two stable results and one
 physical caveat. First, varying the fiducial line width for undetected cores across
 $W_{50}\in\{150,300\}\kms$ shifts the \cgfour{}$-$\controlfour{} contrast by at most \val{hiv_w50_max_cg_shift}\,dex
 (FASHI~DR2: \val{hiv_fas_w150_cg_pm} and \val{hiv_fas_w300_cg_pm}\,dex; ALFALFA: \val{hiv_alf_w150_cg_pm} and

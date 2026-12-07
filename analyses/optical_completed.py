@@ -145,7 +145,7 @@ def main() -> None:
         est, boot = bootstrap_effect(frame, y, preds, w_hosts, w_draws)
         lo, hi = np.nanquantile(boot, [0.025, 0.975])
         fail = int(np.isnan(boot).sum())
-        values.add_estimate(f"optc_{name}", est, lo, hi, 2, scale=100.0)
+        values.add_estimate(f"optc_{name}", est, lo, hi, 1, scale=100.0)
         values.add_count(f"optc_{name}_singular", fail)
         print(f"  {name:18s}: {est*100:+6.2f} [{lo*100:+6.2f}, {hi*100:+6.2f}] pts (singular={fail})")
         if fig_y is not None:
@@ -176,7 +176,7 @@ def main() -> None:
         est, boot = bootstrap_effect(frame, y, preds, a_hosts, a_draws)
         lo, hi = np.nanquantile(boot, [0.025, 0.975])
         fail = int(np.isnan(boot).sum())
-        values.add_estimate(f"optc_{name}", est, lo, hi, 2, scale=100.0)
+        values.add_estimate(f"optc_{name}", est, lo, hi, 1, scale=100.0)
         values.add_count(f"optc_{name}_singular", fail)
         print(f"  {name:18s}: {est*100:+6.2f} [{lo*100:+6.2f}, {hi*100:+6.2f}] pts (singular={fail})")
         fig_rows.append((name, fig_y, est * 100, (est - lo) * 100, (hi - est) * 100))
@@ -198,10 +198,10 @@ def main() -> None:
         values.add_count(f"optc_vis_{label}_pairs", len(matched))
         values.add_count(f"optc_vis_{label}_comp", n_comp)
         if n_comp >= 2:
-            values.add_estimate(f"optc_vis_{label}_delta", diff, lo, hi, 2, scale=100.0)
+            values.add_estimate(f"optc_vis_{label}_delta", diff, lo, hi, 1, scale=100.0)
             fig_rows.append((f"vis_{label}", fig_y, diff * 100, (diff - lo) * 100, (hi - diff) * 100))
         elif n_comp == 1:
-            values.add(f"optc_vis_{label}_delta", diff, 2, signed=True, scale=100.0)
+            values.add(f"optc_vis_{label}_delta", diff, 1, signed=True, scale=100.0)
         if len(matched) > 0:
             mean_phys = float(matched.physical_disturbance.mean())
             mean_proj = float(matched.projected_disturbance.mean())

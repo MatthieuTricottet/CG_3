@@ -9,7 +9,10 @@ sites for frequent tidal encounters, rapid gas stripping, and accelerated morpho
 transformation \citep{Mamon92,MendesDeOliveira&Hickson94}. Resolved \HI{} observations of
 individual Hickson compact groups reveal tidal plumes and intra-group neutral gas even in
 systems that retain much of their expected atomic hydrogen, motivating an evolutionary sequence
-of progressive \HI{} deficiency \citep{VerdesMontenegro+01}.
+of progressive \HI{} deficiency \citep{VerdesMontenegro+01}. Single-dish observations add a
+diffuse intragroup component that interferometers miss \citep{Borthakur+10}, and a recent
+compilation finds only weak support for \HI{} deficiency as a proxy for the evolutionary
+phase \citep{Jones+23}.
 
 Inferring how often such strong encounters occur across a spectroscopic compact-group catalogue
 is nevertheless difficult. Projected selection combines genuinely dense, bound quartets with
@@ -43,8 +46,9 @@ To enforce that discipline, we adopt four methodological rules throughout this s
 we reconstruct a \emph{parent-first} catalogue of one core per eligible SDSS host before
 joining historical compact-group labels by exact four-member identity. Second, we pair every
 null or weak contrast with an internal positive control measured on the same imaging,
-spectroscopic, or radio data. Third, we separate pre-registered reanalyses from exploratory
-diagnostics and state explicitly which analyses motivated subsequent hypotheses. Fourth, we
+spectroscopic, or radio data. Third, we record each analysis in a registry, state whether its
+specification entered version control before its results, and state explicitly which analyses
+motivated subsequent hypotheses. Fourth, we
 reserve tests in the independent higher-redshift Dark Energy Spectroscopic Instrument (DESI)
 Bright Galaxy Survey (BGS) shell ($0.0452 < z_{\rm BGG} \le 0.0969$, \citealt{Callen+26}) for a
 time-stamped
@@ -63,19 +67,20 @@ ALFALFA~$\alpha.100$ (Arecibo Legacy Fast ALFA; \citealt{Haynes+18}) and FASHI~D
 Sky \HI{} Survey; \citealt{Zhang+26}) single-dish \HI{}
 catalogues strictly separately in heliocentric velocity, incorporating local flux upper limits,
 left-censored regression, and geometry-preserving offset confusion tests. Finally, we audit
-what the projected isolation criterion selects and execute a single pre-registered exploratory
+what the projected isolation criterion selects and execute a single registered exploratory
 diagnostic of quenched-satellite ellipticity and S\'ersic index versus isolation across all
 frozen parent hosts.
 
 The paper is organised as follows. Section~\ref{sec:data} presents the parent-first SDSS
 census, measurement availability, and statistical conventions. Section~\ref{sec:optical}
 presents the registered optical close-pair, disturbance-score, and matched visual-control
-analyses, together with complementary mid-infrared and spectral diagnostics.
+analyses.
 Section~\ref{sec:hi} presents the registered \HI{} analysis across ALFALFA and FASHI~DR2.
 Section~\ref{sec:isolation} revisits the isolation paradox of Appendix~C of Paper~II
 in the full parent and identifies the neighbours responsible for failing the isolation
 cut. Section~\ref{sec:structure} reports the exploratory structural
-diagnostics (Tractor shapes versus isolation and E/S0 radial gradients).
+diagnostics of Tractor shapes versus isolation.
 Section~\ref{sec:selection} summarises toy-model tests of projection, orientation, and
 concentration scatter. Section~\ref{sec:outlook} outlines the blinded sequential replication
 designed for DESI, and Sect.~\ref{sec:conclusions} summarises our conclusions.
+Appendix~\ref{app:exploratory} collects further exploratory diagnostics.

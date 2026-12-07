@@ -61,7 +61,7 @@ def main():
         estimate, boot = bootstrap_effect(frame, y, predictors, hosts, weights)
         lo, hi = np.nanquantile(boot, [.025, .975])
         failed = np.isnan(boot).sum()
-        values.add_estimate(f"opt_{name}", estimate, lo, hi, 2, scale=100)
+        values.add_estimate(f"opt_{name}", estimate, lo, hi, 1, scale=100)
         values.add_count(f"opt_{name}_singular", failed)
         print(f"{name}: {estimate*100:+.2f} [{lo*100:+.2f}, {hi*100:+.2f}] points; {failed} singular draws")
         results.append((name, estimate*100, (estimate-lo)*100, (hi-estimate)*100))

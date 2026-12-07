@@ -59,9 +59,9 @@ def additivity_control(values: ValueStore, tag: str, y_est: float, mm_est: float
         raise ValueError(f"{tag}: composite contrast {100 * y_est:.6f} pts, R-2026-12 has {expected}")
     total = mm_est + dist_est
     gap = total - y_est
-    values.add(f"gzsv_ctrl_{tag}_sum", total, 2, signed=True, scale=100.0)
-    values.add(f"gzsv_ctrl_{tag}_ref", y_est, 2, signed=True, scale=100.0)
-    values.add(f"gzsv_ctrl_{tag}_gap", gap, 2, signed=True, scale=100.0)
+    values.add(f"gzsv_ctrl_{tag}_sum", total, 1, signed=True, scale=100.0)
+    values.add(f"gzsv_ctrl_{tag}_ref", y_est, 1, signed=True, scale=100.0)
+    values.add(f"gzsv_ctrl_{tag}_gap", gap, 1, signed=True, scale=100.0)
     print(f"  control {tag:8s}: MM + dist = {100 * total:+.2f} pts vs R-2026-12 {100 * y_est:+.2f} pts "
           f"(gap {100 * gap:+.2f} pts, from per-galaxy rounding residuals)")
 
@@ -147,7 +147,7 @@ def main() -> None:
         est, boot = bootstrap_effect(w, col, ["is_cg", *covariates], w_hosts, w_draws)
         lo, hi = np.nanquantile(boot, [0.025, 0.975])
         win_est[tag] = est
-        values.add_estimate(f"gzsv_win_cg_{tag}", est, lo, hi, 2, scale=100.0)
+        values.add_estimate(f"gzsv_win_cg_{tag}", est, lo, hi, 1, scale=100.0)
         print(f"  win CG4-Ctrl {tag:5s}: {est*100:+6.2f} [{lo*100:+6.2f}, {hi*100:+6.2f}] pts")
     y_win, _ = bootstrap_effect(w, "disturbance", ["is_cg", *covariates], w_hosts, w_draws)
     additivity_control(values, "win", y_win, win_est["mm"], win_est["dist"])
@@ -163,7 +163,7 @@ def main() -> None:
         for tag, col in outcomes:
             est, boot = bootstrap_effect(sub, col, [flag, "is_cg", *covariates], a_hosts, a_draws)
             lo, hi = np.nanquantile(boot, [0.025, 0.975])
-            values.add_estimate(f"gzsv_all_{cname}_{tag}", est, lo, hi, 2, scale=100.0)
+            values.add_estimate(f"gzsv_all_{cname}_{tag}", est, lo, hi, 1, scale=100.0)
             print(f"  all {cname:4s} {tag:5s}: {est*100:+6.2f} [{lo*100:+6.2f}, {hi*100:+6.2f}] pts")
 
     # ------------------------------------------------------------------ 3. Exact R-2026-12 matched pairs
@@ -189,7 +189,7 @@ def main() -> None:
                 continue
             mean_phys = float(pair_df["physical_disturbance"].mean())
             mean_proj = float(pair_df["projected_disturbance"].mean())
-            values.add_estimate(f"gzsv_vis_{vclass}_{tag}", diff, lo, hi, 2, scale=100.0)
+            values.add_estimate(f"gzsv_vis_{vclass}_{tag}", diff, lo, hi, 1, scale=100.0)
             values.add(f"gzsv_vis_{vclass}_{tag}_phys", mean_phys, 1, scale=100.0)
             values.add(f"gzsv_vis_{vclass}_{tag}_proj", mean_proj, 1, scale=100.0)
             print(f"  vis {vclass:4s} {tag:5s} (N={len(m)}, comp={n_comp}): "

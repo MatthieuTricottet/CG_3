@@ -1,114 +1,65 @@
 \section{Conclusions}
 \label{sec:conclusions}
 
-Building on Papers~I and II, we asked how special SDSS compact quartets can be once they are
-compared against equally compact ordinary group cores using calibrated interaction tracers,
-neutral atomic hydrogen, and a parent-first isolation framework. Our main conclusions are as
-follows:
+Building on Papers~I and II, we compared SDSS compact quartets with equally compact ordinary
+group cores, using a parent-first census of \val{census_cores} hosts, calibrated interaction
+tracers, and neutral atomic hydrogen. Our main conclusions are as follows:
 
 \begin{enumerate}
-  \item \emph{Parent-first SDSS census.} Reconstructing one projected core per eligible host
-        before joining compact-group labels freezes \val{census_cores} physical hosts
-        (\val{census_satellites} satellites), including \val{census_window} cores in the common
-        compactness interval ($94\le\Rij\le219\kpc$). Exact four-member identifier matching
-        recovers \val{census_window_cg_cores} \cgfour{} quartets,
-        \val{census_window_control_cores} \controlfour{} controls, and
-        \val{census_window_other_cores} partial three-member overlaps (Lim~2050 and Lim~3073).
-        This construction also retains cores that the historical control excluded because
-        one or more members belonged to a compact quartet.
-
-  \item \emph{Close companions and calibrated optical disturbance.} Using distinct
-        spectroscopic neighbours in the exact-match common window, \cgfour{} satellites show an
+  \item \emph{Compact quartets contain more slow pairs among their own members.} In the common
+        window ($94\le\Rij\le219\kpc$; \val{census_window_cg_cores} \cgfour{} and
+        \val{census_window_control_cores} \controlfour{} cores), \cgfour{} satellites have an
         adjusted excess of slow close companions ($r_p<30\kpc$, $|\Delta v|\le300\kms$) of
-        \val{opt_frequency_pm} percentage points, which strengthens to
-        \val{optc_win_freq_pm} points after adding spectroscopic companions
-        missed by SDSS fibre collisions. Every assignment of the remaining redshifts gives
-        a positive difference in the observed sample, although the envelope across host
-        resamples includes zero. Other members of the same quartet account for the excess
-        measured with known redshifts. Excluding them gives \val{p30o_lim_nomember_freq_pm} points
-        (\val{p30o_comp_nomember_freq_pm} with completed redshifts). For external companions
-        the upper endpoint is \val{p30o_comp_nomember_freq_hi} points with known redshifts.
-        The envelope allowing all classifications of the remaining candidates reaches
-        \val{p30s_external_boot_high} points. These estimates hold membership fixed. All
-        \val{zc_window_changed} original window cores whose membership would change with
-        the recovered redshifts are controls, motivating a repeat after rebuilding the parent.
-        The mean Galaxy Zoo DESI disturbance score differs by \val{opt_score_pm} points
-        between the samples. Multiplying the Lim-only slow-pair excess by the measured
-        score increment gives \val{p30o_lim_expected_dy} points, within that interval.
-        Across all \val{optc_all_hosts} parent hosts
-        (\val{optc_all_n} satellites), $1-p_{\rm MNo}$ rises above the reference with no
-        catalogued neighbour for slow pairs (\val{optc_all_slow_pm} points),
-        faster pairs (\val{optc_all_fast_pm} points), and already for pure
-        velocity-discordant projections (\val{optc_all_proj_pm} points).
-        When matched strictly in angular separation, flux ratio, resolution, and seeing across
-        all hosts, physical pairs and velocity-discordant controls differ by
-        \val{optc_vis_slow_delta_pm} points over \val{optc_vis_slow_pairs} slow pairs and
-        \val{optc_vis_fast_delta_pm} points over \val{optc_vis_fast_pairs} faster pairs. These
-        intervals are as wide as the slow-pair increment, so the test cannot separate a
-        physical response from a visual one; with the response to projections, this is why
-        $\Delta_Y/A$ cannot be inverted into a physical interacting fraction.
-        Decomposing $1-p_{\rm MNo}$ shows that the merging vote (\texttt{MM}) carries nearly
-        all of the close-pair elevation (\val{gzsv_all_slow_mm_pm} slow;
-        \val{gzsv_all_proj_mm_pm} projected), and excluding \texttt{MM} still leaves
-        \texttt{MMaD+MMiD} consistent with zero against matched projections
-        (\val{gzsv_vis_slow_dist_pm} slow; \val{gzsv_vis_fast_dist_pm} faster), although the
-        vote fractions sum to one, so the sub-votes are not independent.
-        Complementary unWISE mid-infrared colours and H$\delta_A$ indices show no excess.
+        \val{optc_win_freq_pm} percentage points once companions missed by fibre collisions are
+        added. The excess lies inside the quartets: slow pairs between core members involve
+        \val{p30o_lim_cg_core_level} of \cgfour{} satellites and
+        \val{p30o_lim_ctrl_core_level} of \controlfour{} satellites, whereas companions from
+        outside the core differ by \val{p30o_comp_nomember_freq_pm} points (upper end
+        \val{p30s_external_boot_high} points over all classifications of the candidates that
+        still lack a redshift). A non-interacting toy model attributes
+        \val{p30o_toy_p30_core_pm} points to selection alone, below the observed point estimate
+        but within its interval. Whether compact quartets contain more physically close,
+        interacting pairs than their selection predicts is therefore open; mock light cones
+        selected like both samples can settle it.
 
-  \item \emph{Neutral atomic hydrogen.} Analysing the complete ALFALFA~$\alpha.100$ and
-        FASHI~DR2 catalogues separately in heliocentric velocity (\val{hic_alf_fp_all} and
-        \val{hic_fas_fp_all} parent cores) yields strong positive controls with optical
-        star-forming fraction (\val{hic_alf_det_fsf_slope} and \val{hic_fas_det_fsf_slope}
-        percentage points per unit $f_{\rm SF}$), negligible background beam confusion from
-        geometry-preserving offset sky positions (\val{hic_alf_conf_all} and
-        \val{hic_fas_conf_all}), and intra-quartet multi-member ambiguity for
-        \val{hic_alf_amb_frac_all} and \val{hic_fas_amb_frac_all} of detections.
-        Across the \val{hiv_ov_cores} shared-footprint cores, mutual detections agree to
-        \val{hiv_mass_diff_med}\,dex ($\rho=\val{hiv_mass_rho}$), and \val{hiv_lim_below_pct}
-        of \val{hiv_ov_alf_undet_fas_det} ALFALFA non-detections newly detected by FASHI~DR2
-        sit below our catalogue-based ALFALFA upper limit (median \val{hiv_lim_ratio_med}\,dex).
-        In the common window the \cgfour{}$-$\controlfour{} contrasts are
-        \val{hic_alf_tobit_cg_delta_pm}\,dex in ALFALFA and
-        \val{hic_fas_tobit_cg_delta_pm}\,dex across
-        \val{hic_fas_win_cg_n} \cgfour{} and \val{hic_fas_win_ctrl_n} \controlfour{} cores in
-        FASHI~DR2, shifting by at most \val{hiv_w50_max_cg_shift}\,dex across
-        $W_{50}\in\{150,300\}\kms$ and remaining consistent with zero under halo-mass
-        adjustment and exclusion of ambiguous detections. Contrasts below
-        \val{hic_alf_tobit_cg_delta_lo}\,dex (ALFALFA) and \val{hic_fas_tobit_cg_delta_lo}\,dex
-        (FASHI~DR2) lie outside the 95\% intervals under the single-source censoring model.
-        The corresponding bound on total quartet gas mass depends on recovery of flux
-        distributed among partially detected members. Across all cores, tighter pairs show
-        lower catalogue-based \HI{} content at fixed optical composition (\val{hic_alf_tobit_rij_slope} and
-        \val{hic_fas_tobit_rij_slope}\,dex/dex), but controlling for host halo mass $M_{180}$
-        attenuates this gradient by \val{hiv_alf_m180_atten} and \val{hiv_fas_m180_atten}
-        (\val{hiv_alf_m180_rij_pm} and \val{hiv_fas_m180_rij_pm}\,dex/dex), consistent with a
-        halo-mass contribution of poorly constrained size.
+  \item \emph{Image disturbance scores cannot measure the interacting fraction.} The mean
+        Galaxy Zoo DESI disturbance score differs by \val{opt_score_pm} points between the
+        samples, consistent with the small companion excess (\val{p30o_lim_expected_dy}
+        points expected). Across the parent, the score already rises by
+        \val{optc_all_proj_pm} points for velocity-discordant projections, and at matched
+        appearance physical and projected slow pairs differ by \val{optc_vis_slow_delta_pm}
+        points, an interval as wide as the slow-pair response itself. The merging vote carries
+        nearly all of this response. Disturbance scores therefore respond to apparent proximity
+        as much as to interaction, and $\Delta_Y/A$ cannot be inverted into a physical
+        interacting fraction.
 
-  \item \emph{Isolation and satellite morphology.} The apparent isolation paradox of
-        Appendix~C of Paper~II depends on how \controlfour{} was selected. Restoring cores
-        that share members with compact quartets shifts the adjusted isolated-minus-non-isolated
-        satellite E fraction by \val{parent_minus_control_iso_pm} points. The full-parent difference is
-        \val{iso_frozen_parent_pm} points, compatible with a residual
-        deficit or zero. Of \val{census_iso_cores} eligible cores, \val{census_cell_01_cores}
-        fail isolation solely because of a neighbour in another Lim host. In the exploratory
-        DR9 Tractor shape diagnostic across all \val{census_cores} parent hosts, quenched \cgfour{} satellites
-        are rounder in the common window (\val{striso_win_q_cg_e_pm}),
-        while the ellipticity contrast with core isolation at fixed $R_{\rm BGG}$ and $\Rij$
-        is consistent with zero (\val{striso_iso_bin_q_e_pm}).
-        Under a DESI-transportable definition, the interaction between satellite age and the
-        \cgfour{} label is \val{striso_desi_ref_int_e_pm} with slopes shared by old and young
-        satellites and \val{desib_c3_eps_int_pm} with the free-slope model proposed for
-        Paper~IV, so whether it weakens depends on the model.
+  \item \emph{No atomic-hydrogen deficit specific to compact quartets.} In ALFALFA~$\alpha.100$ and
+        FASHI~DR2, analysed separately and with positive controls passing in both, the adjusted
+        \cgfour{}$-$\controlfour{} contrasts in catalogue-based \HI{} mass are
+        \val{hic_alf_tobit_cg_delta_pm} and \val{hic_fas_tobit_cg_delta_pm}\,dex, stable under
+        changes of line width, halo-mass adjustment, and exclusion of ambiguous detections.
+        Under the single-source censoring model, deficits beyond
+        \val{hic_fas_tobit_cg_delta_lo}\,dex (FASHI~DR2) lie outside the 95\% interval; a
+        bound on the total quartet gas mass requires calibrating the recovery of flux spread
+        over several faint members. Across all cores, tighter cores have less \HI{} at fixed
+        optical composition, but this gradient weakens by \val{hiv_alf_m180_atten} (ALFALFA)
+        and \val{hiv_fas_m180_atten} (FASHI~DR2) once host halo mass is controlled.
 
-  \item \emph{Path forward.} Toy models show that halo orientation and concentration
-        scatter do not act as major confounders once $\Rij$ and host mass are controlled, and
-        confirm that line-of-sight projection dilutes close pairs (\val{purity_r30_dv300} 3D purity
-        without bound pairs).
-        Evaluating the proposed Paper~IV definitions on the frozen SDSS parent confirms close
-        agreement between GZ1 and GZ DESI (\val{desib_bridge_agree},
-        $\kappa=\val{desib_bridge_kappa}$), but shows that a binary 0.8 GZ DESI threshold
-        discards \val{desib_c1_drop} of window satellites and \val{desib_c2_drop} of isolation
-        cores. A continuous \texttt{SFSM} response retains more systems and measures a
-        different quantity. The choice of response and its minimum effect of interest
-        remain open in the draft DESI protocol.
+  \item \emph{The isolation paradox of Paper~II largely reflects the control selection.}
+        Restoring cores that share members with compact quartets shifts the
+        isolated-minus-non-isolated satellite E fraction by \val{parent_minus_control_iso_pm}
+        points, leaving \val{iso_frozen_parent_pm} points in the full parent. Quenched
+        \cgfour{} satellites are rounder than \controlfour{} ones in the common window
+        (\val{striso_win_q_cg_e_pm} in ellipticity), core isolation does not explain this
+        (\val{striso_iso_bin_q_e_pm}), and under a DESI-transportable definition its size
+        depends on the model.
+
+  \item \emph{Path forward.} In triaxial toy haloes, selection does not create a
+        morphological excess once $\Rij$ and host mass are controlled. With only
+        \val{census_window_cg_cores} compact quartets in the common window, the residual SDSS
+        contrasts need an independent DESI sample about ten times larger. The draft Paper~IV
+        protocol must still fix the response and minimum effect of interest of its first two
+        tests: a binary 0.8 threshold on GZ DESI votes discards \val{desib_c1_drop} of window
+        satellites, whereas the continuous smooth vote keeps nearly all of them but measures a
+        different quantity.
 \end{enumerate}

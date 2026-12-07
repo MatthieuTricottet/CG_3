@@ -144,18 +144,18 @@ errors.
 For the exploratory isolation regressions we use one observation per host and HC3 robust
 standard errors, and bootstrap the change between overlapping samples
 (Sect.~\ref{sec:isolation}). The adjusted E/S0 radial contrasts use the delta method with
-host-clustered covariance (Sect.~\ref{sec:structure_es0}). For one-to-one matched
+host-clustered covariance (Appendix~\ref{sec:structure_es0}). For one-to-one matched
 configurations (Sect.~\ref{sec:optical}), pairs sharing any target or neighbour host are linked
 into connected components before resampling.
 
-The analysis registry records the specifications for the parent census, optical pairs,
-projection controls, completed-redshift optical calibration, decomposition of the
-close-companion excess, missing-redshift sensitivity bounds, \HI{} analysis and cross-survey
-validation, and Tractor shapes. The exploratory E/S0 radial analysis was specified before
-calculation and entered into version control afterwards. The GZ DESI sub-vote decomposition
-and the DESI-transportable SDSS baselines entered version control together with their
-results, so their specifications cannot be shown to precede the calculation; both are
-exploratory. The redshift completeness census was
-documented retrospectively and is descriptive. All SDSS contrasts draw on a sample previously
-explored in Papers~I--II and in the pilots. The proposed confirmatory tests use a separate
-DESI volume (Sect.~\ref{sec:outlook}).
+We call an analysis registered when its specification is recorded in the analysis registry of
+the project repository (Appendix~\ref{app:registry}). The specifications of the parent census,
+the optical pair and image-projection controls, the decomposition of the close-companion
+excess, and the missing-redshift bounds entered version control before their results. Those
+of the \HI{} analyses, the Tractor-shape diagnostic, the redshift-completed optical classes,
+the E/S0 radial analysis, the GZ DESI sub-vote decomposition, and the DESI-transportable
+baselines entered version control together with their results, so version control cannot
+show that they preceded the calculation. The redshift completeness census was documented
+retrospectively and is descriptive. No SDSS contrast in this paper is confirmatory: all draw
+on a sample previously explored in Papers~I--II and in the pilots. The proposed confirmatory
+tests use a separate DESI volume (Sect.~\ref{sec:outlook}).

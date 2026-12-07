@@ -35,7 +35,7 @@ def record_bounds(values, tag, frame, weights, confirmed, unknown):
     values.add_count(f"p30s_{tag}_unknown", unknown.sum())
     for name, value in (("low", low[0]), ("high", high[0]),
                         ("boot_low", boot_low), ("boot_high", boot_high)):
-        values.add(f"p30s_{tag}_{name}", value, 2, signed=True, scale=100, note="percentage points")
+        values.add(f"p30s_{tag}_{name}", value, 1, signed=True, scale=100, note="percentage points")
 
 
 def followup_table(frame):

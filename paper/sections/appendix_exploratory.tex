@@ -1,0 +1,61 @@
+\section{Additional exploratory diagnostics}
+\label{app:exploratory}
+
+This appendix collects exploratory diagnostics that do not change the conclusions of the main
+text.
+
+\subsection{Mid-infrared and spectral-clock observables}
+\label{sec:optical_complementary}
+
+Mid-infrared colours and a spectral age indicator, measured on the historical common-window
+sample, give no further sign of enhanced interactions.
+Using simultaneously deblended unWISE forced photometry from Legacy Surveys DR9 Tractor, the
+adjusted \cgfour{}~$-$~\controlfour{} difference in $W2-W3$ colour among $S/N\ge2$ detections
+is \val{unwise_colour_pm}\,mag, and the fraction of satellites lying in the
+mid-infrared transition canyon ($1.5\le W2-W3<3.0$) differs by \val{unwise_canyon_pm} percentage
+points. Similarly, weighting satellites by core separation and richness
+yields a difference in the post-starburst-sensitive Balmer absorption index H$\delta_A$ of
+\val{clock_all_hda_rijn_pm}\,\AA{}. None of these tracers exhibits a
+large excess in compact quartets beyond equally compact ordinary cores, although, unlike the
+Galaxy Zoo DESI score, their per-encounter response in this sample has not yet been calibrated.
+
+\subsection{E and S0 satellites versus BGG-centric radius}
+\label{sec:structure_es0}
+
+Because Galaxy Zoo~1 combines ellipticals and lenticulars into its smooth E class, we also
+examined the deep-learning E/S0/late classification of \citet{DominguezSanchez2018}
+(supplemented by positional cross-matches to \citealt{Meert+15} and \citealt{Nair&Abraham10}).
+In the exploratory compactness-matched pilot over \val{match_pairs} \cgfour{}--\controlfour{}
+pairs, the S0 contrast is \val{match_c5_s0_pm} percentage points and the E
+contrast \val{match_c5_e_pm} points. Within \controlfour{} alone
+(\val{gradient_satellites} satellites in \val{gradient_hosts} hosts), the S0 excess at
+$\Rij=150\kpc$ relative to $300\kpc$ (\val{gradient_base_s0_pm} points)
+falls to \val{gradient_nr_s0_pm} points once host richness and distance
+to the BGG are controlled for.
+
+The exploratory radial reanalysis across all four Paper~II samples finds that S0 fractions
+increase towards the BGG at fixed stellar mass in the large ordinary-group controls
+(\val{smr_grad_c4c_adj_s0_pm} points per halving of $R_{\rm BGG}$ in
+\controlfour{}, and \val{smr_grad_c4b_adj_s0_pm} points in
+Control4B), whereas in \cgfour{} the inward early-type rise is carried by E galaxies
+(\val{smr_grad_cg_adj_e_pm} points) rather than S0s
+(\val{smr_grad_cg_adj_s0_pm} points). At fixed radius, stellar mass,
+and redshift over the shared radial range, \cgfour{} shows no detectable S0 excess over
+\controlfour{} (\val{smr_diff_c4c_s0_pm} points), although the 80\%
+power minimum detectable effect is \val{smr_diff_c4c_mde_s0} points; against Control4B and
+RG4, the early-type excess is driven primarily by S0s (\val{smr_diff_c4b_s0_pm} and \val{smr_diff_rg_s0_pm} points,
+respectively). Separating E and S0 contributions at fixed core compactness therefore remains
+limited by SDSS sample size.
+
+\subsection{Compactness and velocity dispersion}
+\label{sec:sigma4}
+
+Projection geometry in the triaxial toy model of Sect.~\ref{sec:selection} fails to explain the anticorrelation between $\Rij$ and quartet
+velocity dispersion $\sigma_4$ reported in Paper~I: the triaxial toy model produces a
+negligible Spearman coefficient of \val{triaxial_spearman_rij_sigv}, whereas the real
+\controlfour{} quartets give \val{spearman_rij_sig4}. In the SDSS data, this anticorrelation
+is primarily driven by host richness: at fixed number of eligible host members $N_{\rm elig}$,
+the partial rank correlation drops to \val{partial_given_nelig}. Richer, more massive haloes
+both have higher velocity dispersions and place their three nearest satellites at smaller
+projected radii around the BGG.
+

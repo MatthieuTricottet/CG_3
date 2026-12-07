@@ -10,8 +10,9 @@
 % completion, full-parent visual control), R-2026-07 (E/S0 radius),
 % R-2026-08/10/13 (HI cores, FASHI DR2, cross-survey validation), R-2026-09 (structure vs
 % isolation), R-2026-14 (origin of P30 excess), and R-2026-15/16 (missing redshifts).
-% R-2026-17 (GZ DESI sub-votes) and R-2026-18 (DESI-transportable SDSS baselines) were
-% committed with their results (exploratory). R-2026-11 is descriptive.
+% R-2026-17 (GZ DESI sub-votes) and R-2026-18 (DESI-transportable SDSS baselines).
+% Specifications of R-2026-07 to -13, -17 and -18 entered version control together with
+% their results (Appendix D, Table D.1). R-2026-11 is descriptive. All are exploratory.
 
 \documentclass{aa}
 
@@ -73,31 +74,32 @@
   {We compare close-companion frequency, optical disturbance, and quartet neutral-hydrogen (\HI)
    content at fixed core size, and test how control definition shapes isolation and structure.}
   {We form one core per Sloan Digital Sky Survey (SDSS) host before matching compact-group
-   labels by four-member identity. In the common window ($94\le\Rij\le219\kpc$) and across
-   \val{census_cores} hosts, we pair Galaxy Zoo DESI disturbance scores with spectroscopic
-   pairs (before and after redshift completion) and appearance-matched velocity-discordant
-   neighbours. We analyse ALFALFA~$\alpha.100$ and FASHI~DR2 separately with left-censored
+   labels by four-member identity. We calibrate Galaxy Zoo DESI disturbance scores with
+   spectroscopic pairs, after redshift completion, and with appearance-matched
+   velocity-discordant neighbours. We analyse ALFALFA~$\alpha.100$ and FASHI~DR2 separately with left-censored
    Tobit models, and measure satellite shapes with DR9 Tractor.}
   {Of \val{census_cores} cores, \val{census_window} lie in the common window
    (\val{census_window_cg_cores} compact quartets, \cgfour{}; \val{census_window_control_cores}
-   ordinary cores, \controlfour{}; \val{census_window_other_cores} partial). \cgfour{}
-   satellites show an adjusted excess of slow companions ($r_p<30\kpc$, $|\Delta v|\le300\kms$)
-   of \val{optc_win_freq_pm} points after completion, but \val{p30o_comp_nomember_freq_pm}
-   points excluding quartet members (95\% upper end \val{p30o_comp_nomember_freq_hi} points
-   with known redshifts; \val{p30s_external_boot_high} across all missing-redshift
-   assignments). Disturbance differs by \val{opt_score_pm} points. Across \val{optc_all_hosts}
-   hosts, projections score \val{optc_all_proj_pm} points above the screened reference, and
-   slow pairs differ from appearance-matched projections by \val{optc_vis_slow_delta_pm}
-   points. Catalogue-based \HI{} contrasts are null (\val{hic_alf_tobit_cg_delta_pm}\,dex
-   ALFALFA; \val{hic_fas_tobit_cg_delta_pm}\,dex FASHI~DR2), and the mild \HI{} deficit of
-   tighter cores weakens once halo mass is controlled. Restoring the full parent shifts the isolation E-fraction contrast from
-   \val{iso_frozen_control} to \val{iso_frozen_parent} points; whether quenched \cgfour{}
-   rounding persists under a DESI-transportable cut is model-dependent.}
-  {Quartet members account for the spectroscopically confirmed close-pair excess, and projection sensitivity
-   limits disturbance scores as an interaction tracer. The FASHI~DR2 lower endpoint
-   (\val{hic_fas_tobit_cg_delta_lo}\,dex) assumes a single-source detection limit; bounding
-   total gas loss requires calibrating multi-member flux recovery. Larger DESI samples are
-   needed to resolve residual contrasts.}
+   ordinary cores, \controlfour{}; \val{census_window_other_cores} partial). After redshift
+   completion, \cgfour{} satellites show an adjusted excess of slow companions ($r_p<30\kpc$,
+   $|\Delta v|\le300\kms$) of \val{optc_win_freq_pm} points, carried by pairs among quartet
+   members (\val{p30o_lim_cg_core_level} versus \val{p30o_lim_ctrl_core_level} of
+   satellites). Companions from outside the quartet differ by \val{p30o_comp_nomember_freq_pm}
+   points (at most \val{p30s_external_boot_high} across all missing-redshift assignments). A
+   non-interacting toy model attributes \val{p30o_toy_p30_core_pm} points to selection.
+   Disturbance scores differ by \val{opt_score_pm} points; they rise by \val{optc_all_proj_pm}
+   points for velocity-discordant projections, and slow pairs differ from appearance-matched
+   projections by \val{optc_vis_slow_delta_pm} points. Catalogue-based \HI{} contrasts are null
+   (\val{hic_alf_tobit_cg_delta_pm}\,dex ALFALFA; \val{hic_fas_tobit_cg_delta_pm}\,dex
+   FASHI~DR2), and the mild \HI{} deficit of tighter cores weakens once halo mass is
+   controlled. Restoring the full parent shifts the isolation E-fraction contrast from
+   \val{iso_frozen_control} to \val{iso_frozen_parent} points.}
+  {The close-pair excess lies among quartet members and exceeds, in point estimate, what
+   selection produces without bound pairs; mock light cones must tell whether these pairs
+   interact. Projection sensitivity prevents disturbance scores from
+   measuring the interacting fraction. The FASHI~DR2 lower endpoint
+   (\val{hic_fas_tobit_cg_delta_lo}\,dex) assumes a single-source detection limit. Larger DESI
+   samples are needed for the residual contrasts.}
 
 \keywords{galaxies: groups: general -- galaxies: interactions -- galaxies: evolution --
           galaxies: structure -- methods: statistical}
@@ -113,6 +115,12 @@
 \input{sections/selection}
 \input{sections/outlook}
 \input{sections/conclusions}
+
+\section*{Data availability}
+The code, the frozen input catalogues, the value files from which every number in this paper is
+typeset, the analysis registry (Appendix~\ref{app:registry}), and the brainstorm material are
+available at \url{https://github.com/MatthieuTricottet/CG_3}. An archived release will be
+deposited on Zenodo ([ZENODO DOI TO BE INSERTED]).
 
 \begin{acknowledgements}
   We thank the Galaxy Zoo volunteers and the teams responsible for the SDSS, DESI, LAMOST, the
@@ -136,6 +144,8 @@
 \onecolumn
 \begin{appendix}
 \input{sections/appendix_pilots}
+\input{sections/appendix_exploratory}
+\input{sections/appendix_registry}
 \end{appendix}
 
 \end{document}

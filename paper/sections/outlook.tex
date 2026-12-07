@@ -22,7 +22,7 @@ Surveys imaging limit ($r<19$), complete quartets receive Galaxy Zoo DESI classi
 central yields of \val{route1_window_central} and \val{route2_window_central} usable non-split
 compact quartets in the common compactness window of DESI~DR1 alone. At that sample size, a
 stand-alone DR1 test for a $-0.05$ ellipticity interaction among older satellites achieves a
-statistical power of only \val{power_dr1_n90_d05} (for 90 quartets), confirming that DR1
+statistical power of only \val{power_dr1_n90_d05} (for 90 quartets), so DR1
 cannot serve as a standalone confirmatory test for subtle residuals.
 
 The draft protocol for Paper~IV proposes a sequential test spanning DESI~DR1 (calibration
@@ -39,12 +39,12 @@ primary contrasts, with the spending rule and test weights to be fixed before re
 
 To anchor these three proposals on the frozen SDSS parent ($z\le0.0452$, without inspecting any
 DESI galaxy measurements), we evaluated the exact DESI-transportable definitions and models
-(R-2026-18; Table~\ref{tab:desi_baselines}). At $M_r\le-19.31$ (retaining
+(Table~\ref{tab:desi_baselines}). At $M_r\le-19.31$ (retaining
 \val{desib_mr_keep_win} of common-window satellites), Galaxy Zoo~1 and Galaxy Zoo DESI agree
 closely wherever both classifications are decisive (\val{desib_bridge_n} satellites:
 \val{desib_bridge_agree} exact agreement, Cohen's $\kappa=\val{desib_bridge_kappa}$, with
 \val{desib_bridge_smooth_in_e} of GZ1~E satellites and \val{desib_bridge_smooth_in_s} of GZ1~S
-satellites classed smooth in GZ DESI). Crucially, however, imposing the draft binary threshold
+satellites classed smooth in GZ DESI). However, imposing the draft binary threshold
 $\texttt{SFSM}\ge0.8$ (smooth) or $\texttt{SFFDF}\ge0.8$ (featured or disc) on the neural-network posterior vote fractions
 discards \val{desib_c1_drop} of window satellites (keeping \val{desib_c1_n} of
 \val{desib_c1_cont_n}) and \val{desib_c2_drop} of isolation-domain cores (keeping
@@ -52,7 +52,7 @@ discards \val{desib_c1_drop} of window satellites (keeping \val{desib_c1_n} of
 \val{desib_c2_cont_ext_only} external-only cores), widening the intervals on Contrasts~(i)
 and~(ii) by factors of \val{desib_c1_width_ratio} and \val{desib_c2_width_ratio}
 (Table~\ref{tab:desi_baselines}). By contrast, modelling the continuous smooth vote fraction
-\texttt{SFSM} retains virtually every satellite and core (\val{desib_c1_cont_n} satellites and
+\texttt{SFSM} retains nearly every satellite and core (\val{desib_c1_cont_n} satellites and
 \val{desib_c2_cont_cores} cores), tightening the SDSS baselines to \val{desib_c1_sfsm_150_pm}
 points at $150\kpc$ and \val{desib_c2_sfsm_ext_vs_int_pm} points for external-only minus
 internal-only isolation. For Contrast~(iii), fitting the full free-slope-by-age interaction
@@ -73,7 +73,7 @@ $\varepsilon$.
 
 \begin{table*}[t]
 \caption{SDSS parent reference baselines ($z\le0.0452$) under the DESI-transportable
-definitions proposed for Paper~IV (R-2026-18; $M_r\le-19.31$).}
+definitions proposed for Paper~IV ($M_r\le-19.31$).}
 \label{tab:desi_baselines}
 \centering\small
 \renewcommand{\arraystretch}{1.3}
@@ -98,7 +98,7 @@ $R_e\ge1.85\kpc$ and fits separate slopes for old and young satellites on $\log\
 $\log M_\star$, $\log N_{\rm elig}$, $\log M_{180}$, $\log R_{\rm BGG}$, $z$, and
 $\log(\theta_{\rm nn}/\theta_G)$ (\val{desib_c3_eaxis_fail} singular draws).}
 \end{table*}
-Crucially, DESI fibre collisions below $\sim72''$ suppress close pairs and vary with tile
+DESI fibre collisions below $\sim72''$ suppress close pairs and vary with tile
 overlap $N_{\rm tile}$ \citep{Callen+26}. Around our SDSS cores, DESI~DR1 already supplies
 \val{zc_desi_fill} of the known low-redshift galaxies missing from the Lim catalogue inside its
 footprint (Sect.~\ref{sec:measurements}), so the overlap of the two surveys below $z=0.0452$

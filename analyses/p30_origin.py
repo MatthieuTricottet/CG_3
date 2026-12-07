@@ -101,7 +101,7 @@ def roster_part(values: ValueStore, prefix: str, base: pd.DataFrame, cut: pd.Dat
     if not np.isclose(est0, expected, rtol=1e-4, atol=1e-6):
         raise ValueError(f"Baseline {registered[1]} not reproduced: {100 * est0:.4f} vs {100 * expected:.4f}")
     est, lo, hi, singular = frequency_contrast(frame, "p30_nomember", hosts, draws)
-    values.add_estimate(f"{prefix}_nomember_freq", est, lo, hi, 2, scale=100,
+    values.add_estimate(f"{prefix}_nomember_freq", est, lo, hi, 1, scale=100,
                         note="points, CG4 - Control4C, P30 without the other core members")
     values.add_count(f"{prefix}_nomember_freq_singular", singular)
     print(f"  baseline P30 contrast reproduced: {100 * est0:+.2f} points ({registered[1]})")
@@ -122,7 +122,7 @@ def toy_part(values: ValueStore) -> None:
         est, lo, hi, _, _ = toy.matched_contrast(d, key, rng, extra="logm", nboot=TOY_BOOT)
         values.add_percent(f"p30o_toy_{key}_level_all", level_all, 1)
         values.add_percent(f"p30o_toy_{key}_level_cg", level_cg, 1)
-        values.add_estimate(f"p30o_toy_{key}", est, lo, hi, 2, scale=100,
+        values.add_estimate(f"p30o_toy_{key}", est, lo, hi, 1, scale=100,
                             note="points, CG-like - all cores at matched R_ij and log M, toy model")
         print(f"  {key}: window level {100 * level_all:.1f}% (CG-like {100 * level_cg:.1f}%), "
               f"CG-like - all at matched R_ij and M: {100 * est:+.2f} [{100 * lo:+.2f}, {100 * hi:+.2f}] points")

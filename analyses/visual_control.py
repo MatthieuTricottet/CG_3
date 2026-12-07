@@ -36,9 +36,9 @@ def main():
         values.add_count(f"visual_{label}_pairs", len(pairs))
         values.add_count(f"visual_{label}_components", n)
         if n >= 2:
-            values.add_estimate(f"visual_{label}_delta", point, lo, hi, 2, scale=100)
+            values.add_estimate(f"visual_{label}_delta", point, lo, hi, 1, scale=100)
         elif n == 1:
-            values.add(f"visual_{label}_delta", point, 2, signed=True, scale=100)
+            values.add(f"visual_{label}_delta", point, 1, signed=True, scale=100)
         rosters.append(pairs.assign(velocity_class=label))
         print(f"{label}: {len(pairs)} matches, {n} components; difference and interval (points):",
               100*np.array([point, lo, hi]))

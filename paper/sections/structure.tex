@@ -82,7 +82,7 @@ $\log N_{\rm elig}$, $\log M_{180}$, and $z$, with 95\% intervals from 3999 join
 physical-host bootstrap draws (\val{striso_iso_bin_fail} singular draws). ``Clean'' requires
 $\texttt{fracflux\_r}<0.05$. DESI-transportable uses $D_n4000\ge1.6$, $R_e\ge1.85\kpc$, and
 $M_r\le-19.31$; the free-slope row lets every slope differ between old and young satellites
-and adds $\log(\theta_{\rm nn}/\theta_G)$ (R-2026-18, Table~\ref{tab:desi_baselines}).}
+and adds $\log(\theta_{\rm nn}/\theta_G)$ (Table~\ref{tab:desi_baselines}).}
 \end{table*}
 
 \subsection{Does core isolation explain satellite rounding?}
@@ -92,10 +92,10 @@ In ordinary \controlfour{} cores (\val{shape_quenched_n} quenched satellites in 
 SDSS ellipticity showed no dependence on $\Rij$ (\val{shape_quenched_slope_pm} per dex), but a clear inward rounding gradient with distance to the BGG
 (\val{shape_quenched_rbgg_slope_pm} per dex). To test whether
 core isolation itself drives rounder quenched satellites at fixed $R_{\rm BGG}$ and $\Rij$, we
-executed a single pre-registered exploratory diagnostic on all \val{striso_free_shape}
+executed a single registered exploratory diagnostic on all \val{striso_free_shape}
 free-shape DR9 Tractor satellites across the \val{census_cores} frozen parent hosts.
 
-Both internal positive controls pass cleanly across the full parent sample
+Both internal positive controls pass across the full parent sample
 (Table~\ref{tab:structure}): quenched satellites are rounder
 (\val{striso_posctrl_q_minus_sf_e_pm}) and much more
 concentrated ($n_s$ higher by \val{striso_posctrl_q_minus_sf_n_pm}) than star-forming satellites at fixed mass and group
@@ -119,7 +119,8 @@ no recorded ratio. Per dex in this ratio, the ellipticity slope is
 \val{striso_all_q_cont_iso_e_pm} and the S\'ersic-index
 slope is \val{striso_all_q_cont_iso_n_pm}.
 These estimates provide little evidence that projected core isolation accounts for the
-rounder quenched satellites in the SDSS \cgfour{} sample.
+rounder quenched satellites in the SDSS \cgfour{} sample. Separating E and S0 satellites with
+a deep-learning classification is limited by sample size (Appendix~\ref{sec:structure_es0}).
 
 \begin{figure}[t]
 \centering
@@ -156,31 +157,3 @@ $\log N_{\rm elig}$, $\log M_{180}$, and $z$, with 95\% host-bootstrap intervals
 $R_e\ge1.85\kpc$, $M_r\le-19.31$) satellites.}
 \label{fig:structure}
 \end{figure}
-
-\subsection{E and S0 satellites versus BGG-centric radius}
-\label{sec:structure_es0}
-
-Because Galaxy Zoo~1 combines ellipticals and lenticulars into its smooth E class, we also
-examined the deep-learning E/S0/late classification of \citet{DominguezSanchez2018}
-(supplemented by positional cross-matches to \citealt{Meert+15} and \citealt{Nair&Abraham10}).
-In the exploratory compactness-matched pilot over \val{match_pairs} \cgfour{}--\controlfour{}
-pairs, the S0 contrast is \val{match_c5_s0_pm} percentage points and the E
-contrast \val{match_c5_e_pm} points. Within \controlfour{} alone
-(\val{gradient_satellites} satellites in \val{gradient_hosts} hosts), the S0 excess at
-$\Rij=150\kpc$ relative to $300\kpc$ (\val{gradient_base_s0_pm} points)
-falls to \val{gradient_nr_s0_pm} points once host richness and distance
-to the BGG are controlled for.
-
-The exploratory radial reanalysis across all four Paper~II samples finds that S0 fractions
-increase towards the BGG at fixed stellar mass in the large ordinary-group controls
-(\val{smr_grad_c4c_adj_s0_pm} points per halving of $R_{\rm BGG}$ in
-\controlfour{}, and \val{smr_grad_c4b_adj_s0_pm} points in
-Control4B), whereas in \cgfour{} the inward early-type rise is carried by E galaxies
-(\val{smr_grad_cg_adj_e_pm} points) rather than S0s
-(\val{smr_grad_cg_adj_s0_pm} points). At fixed radius, stellar mass,
-and redshift over the shared radial range, \cgfour{} shows no detectable S0 excess over
-\controlfour{} (\val{smr_diff_c4c_s0_pm} points), although the 80\%
-power minimum detectable effect is \val{smr_diff_c4c_mde_s0} points; against Control4B and
-RG4, the early-type excess is driven primarily by S0s (\val{smr_diff_c4b_s0_pm} and \val{smr_diff_rg_s0_pm} points,
-respectively). Separating E and S0 contributions at fixed core compactness therefore remains
-limited by SDSS sample size.
