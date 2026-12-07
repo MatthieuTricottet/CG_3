@@ -371,7 +371,35 @@ candidates in this sample. Its sign in the host population remains uncertain. A 
 search of the SDSS and DESI~DR1 archives found no spectrum of the three candidates whose
 redshifts would narrow these ranges most.
 
-Does the compact-group selection alone produce this intra-quartet excess? Slow pairs inside a
+\subsection{Historical compact quartets compared with all group cores}
+\label{sec:all_core_pairs}
+
+Requiring an exact match to a parent core excludes compact quartets displaced from their
+host centre. We therefore selected the historical non-split \cgfour{} and the frozen parent
+cores independently in the same $94$--$219\kpc$ window. We kept each of the
+\val{acp_common_n} identical quartets in both populations. For each of the three satellites we
+searched the other members of its own quartet, including its brightest galaxy, using the
+P30 separation, velocity and Lim stellar-mass cuts of Sect.~\ref{sec:optical_method}.
+All four members of every selected quartet have a spectroscopic redshift and a Lim mass
+estimate. This internal search therefore covers all satellites, including those without a
+Galaxy Zoo score, for the frozen memberships.
+
+Of the \val{acp_cg_n} historical \cgfour{}, \val{acp_cg_positive} of \val{acp_cg_satellites}
+satellites have an internal slow companion (\val{acp_cg_rate}, \val{acp_cg_pairs} distinct pairs).
+In the \val{acp_all_n} parent cores the corresponding count is \val{acp_all_positive} of
+\val{acp_all_satellites} (\val{acp_all_rate}, \val{acp_all_pairs} distinct pairs).
+The shared quartets contribute \val{acp_common_positive} of \val{acp_common_satellites}
+satellites to each count. Among the \val{acp_off_n} additional historical quartets,
+\val{acp_off_positive} of \val{acp_off_satellites} satellites has such a companion.
+Fitting the fraction per quartet with a population indicator and a common slope in
+$\log_{10}\Rij$ gives a historical-\cgfour{} minus all-core difference of
+\val{acp_inclusive} percentage points (95\% interval \val{acp_inclusive_ci}).
+We resampled the \val{acp_hosts} distinct Lim hosts jointly, keeping repeated quartets
+and shared members together. This interval admits both zero and a positive excess.
+The comparison in Sect.~\ref{sec:p30_origin} used disjoint historical labels, allowed
+companions outside the quartet, and required additional satellite measurements.
+
+Does the compact-group selection alone produce an intra-quartet excess? Slow pairs inside a
 quartet are precisely the candidates for strong encounters, so the answer bears directly on
 the question of this paper. In the triaxial toy model of Sect.~\ref{sec:selection}, which
 contains no bound pairs, \val{p30o_toy_p30_core_level_cg} of satellites in compact-like cores
@@ -383,13 +411,18 @@ matched $\Rij$ and host mass, selection alone gives compact-like cores
 includes them. This selection effect is several times smaller than the observed P30 excess
 (\val{optc_win_freq_pm} points), but it lies within the 95\% interval of that excess, whose
 lower end is \val{optc_win_freq_lo} points. The SDSS data therefore cannot tell whether
-compact quartets contain more physically close pairs than selection predicts. Disjoint mock
-samples selected like \cgfour{} and \controlfour{} in a light cone with known
-three-dimensional positions would answer this: applying the same quartet selection and P30
-cuts in projection, then measuring the true separations of the selected pairs in each arm,
-would test how much of the intra-quartet excess survives in three dimensions
-\citep{DiazGimenez&Mamon10}. Orbital histories would further distinguish recent close
-passages from present-day proximity.
+compact quartets contain more physically close pairs than selection predicts.
+In Millennium light cones, \citet{DiazGimenez+21} found that 52\% of apparent quartets
+classified as chance alignments contain a three-dimensional triplet and a fourth galaxy.
+Others contain one or two real pairs. Their $200\,h^{-1}\kpc$ scale for identifying
+subsystems is larger than our P30 aperture. A physical close pair could thus contribute
+to our observable even when the four galaxies together form a chance alignment.
+The corresponding simulation test would reconstruct both overlapping populations in
+redshift space and retain only P30 companions also separated by less than $60\kpc$
+in three dimensions. The \href{https://doi.org/10.7910/DVN/WGOPCO}{published galaxy
+light cones} provide real-space coordinates.
+The host assignments and compact-quartet member lists for this comparison are additional
+inputs. Pairwise orbital histories would be needed to date an encounter.
 
 Mid-infrared colours and a spectral age indicator show no excess in compact quartets either,
 but their response to encounters has not been calibrated in this sample

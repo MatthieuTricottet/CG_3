@@ -193,3 +193,34 @@ produced by `gemini_fetch_tractor_parent`. `gemini_structure_isolation`
 diagnostic across all 764 frozen parent cores and writes
 `output/structure/satellites_structure.csv` and
 `paper/figures/structure_isolation.dat`.
+
+## Running the R-2026-19 Millennium comparison
+
+The [public light cones](https://doi.org/10.7910/DVN/WGOPCO) provide aligned galaxy
+positions, observed and cosmological redshifts, absolute magnitudes, stellar masses
+and snapshot identifiers. The published file specification does not include host IDs
+or redshift-space compact-group memberships. The authors describe derived data as
+available on request in their [assembly paper](https://doi.org/10.1093/mnras/stab535).
+The SDSS analysis runs offline with `python -m cg3 --only codex_all_core_pairs`.
+
+Once membership assignments are available for the same cone, run
+`python analyses/millennium_core_pairs.py --galaxies galaxies.csv --cg-members cg_members.csv --h H`
+with the native simulation value of H0/100. The two CSV files have the following fields.
+
+- `galaxies.csv` contains one row per galaxy in the full apparent-magnitude-limited
+  population, including ordinary hosts. Use a unique cone-row identifier `objid` and
+  a cone-host identifier `Group` (distinguish periodic replicas). Include the native
+  columns `ra,dec,z_obs,z_cosmo,sdss_r_obs,abs_r,stellarMass,x,y,z`, with sky angles
+  in degrees, `abs_r` in M−5 log h, stellar mass in solar masses/h, and Cartesian
+  light-cone coordinates in comoving Mpc/h. A snapshot galaxy identifier alone need
+  not uniquely identify a replica. Keep all members of eligible hosts before applying
+  the brightest-galaxy redshift cut.
+- `cg_members.csv` contains `uid,objid` for every member of each published
+  redshift-space compact group in that same cone, including chance alignments.
+  Supply the original group memberships before selecting multiplicity four or
+  requiring a common host. Encode both identifiers consistently across the files.
+
+The script selects the two populations in observed coordinates, applies the SDSS
+distance convention for projected cuts, and prints the host-bootstrap differences
+for projected P30 and for P30 also within 60 physical kpc in 3D. The real-space
+positions enter only the second measurement.

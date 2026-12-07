@@ -6,7 +6,7 @@ group cores, using a parent-first census of \val{census_cores} hosts, calibrated
 tracers, and neutral atomic hydrogen. Our main conclusions are as follows:
 
 \begin{enumerate}
-  \item \emph{Compact quartets contain more slow pairs among their own members.} In the common
+  \item \emph{The close-companion contrast depends on the quartet populations.} In the common
         window ($94\le\Rij\le219\kpc$; \val{census_window_cg_cores} \cgfour{} and
         \val{census_window_control_cores} \controlfour{} cores), \cgfour{} satellites have an
         adjusted excess of slow close companions ($r_p<30\kpc$, $|\Delta v|\le300\kms$) of
@@ -16,11 +16,13 @@ tracers, and neutral atomic hydrogen. Our main conclusions are as follows:
         \val{p30o_lim_ctrl_core_level} of \controlfour{} satellites, whereas companions from
         outside the core differ by \val{p30o_comp_nomember_freq_pm} points (upper end
         \val{p30s_external_boot_high} points over all classifications of the candidates that
-        still lack a redshift). A non-interacting toy model attributes
-        \val{p30o_toy_p30_core_pm} points to selection alone, below the observed point estimate
-        but within its interval. Whether compact quartets contain more physically close,
-        interacting pairs than their selection predicts is therefore open; mock light cones
-        selected like both samples can settle it.
+        still lack a redshift). Comparing all \val{acp_cg_n} historical non-split quartets
+        with all \val{acp_all_n} cores in the window, including their overlap, gives
+        \val{acp_inclusive} points (95\% interval \val{acp_inclusive_ci}) for companions
+        among quartet members at fixed projected size. Geometric selection alone produces
+        a positive difference of \val{p30o_toy_p30_core_pm} points in the triaxial model.
+        Comparing true pair separations in the two simulated populations would test whether
+        the observed difference extends to physically close neighbours.
 
   \item \emph{Image disturbance scores cannot measure the interacting fraction.} The mean
         Galaxy Zoo DESI disturbance score differs by \val{opt_score_pm} points between the

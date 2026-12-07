@@ -251,6 +251,10 @@ PRODUCERS: tuple[Producer, ...] = (
                      paths.WP0_FETCHED / "gz_desi.tsv", paths.TRACTOR_PARENT,
                      paths.PAPER2_DATA / "galspecindx_dr12.csv"),
              description="R-2026-18 (R-2026-02): SDSS reference baselines under the DESI-transportable Paper IV definitions."),
+    Producer("codex_all_core_pairs", "codex", paths.ANALYSES_DIR / "all_core_pairs.py",
+             output=_txt(paths.ANALYSES_DIR / "all_core_pairs.py"),
+             inputs=(paths.PARENT_CORES, paths.WP0_GALAXIES_MASTER, paths.PARENT_GALAXIES, paths.LIM_GALAXIES),
+             description="R-2026-19: internal close companions in historical CG4 and all parent cores."),
 )
 
 

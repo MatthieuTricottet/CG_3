@@ -11,6 +11,7 @@
 % R-2026-08/10/13 (HI cores, FASHI DR2, cross-survey validation), R-2026-09 (structure vs
 % isolation), R-2026-14 (origin of P30 excess), and R-2026-15/16 (missing redshifts).
 % R-2026-17 (GZ DESI sub-votes) and R-2026-18 (DESI-transportable SDSS baselines).
+% R-2026-19 compares internal slow pairs in the overlapping historical CG4 and all-parent samples.
 % Specifications of R-2026-07 to -13, -17 and -18 entered version control together with
 % their results (Appendix D, Table D.1). R-2026-11 is descriptive. All are exploratory.
 
@@ -84,9 +85,9 @@
    completion, \cgfour{} satellites show an adjusted excess of slow companions ($r_p<30\kpc$,
    $|\Delta v|\le300\kms$) of \val{optc_win_freq_pm} points, carried by pairs among quartet
    members (\val{p30o_lim_cg_core_level} versus \val{p30o_lim_ctrl_core_level} of
-   satellites). Companions from outside the quartet differ by \val{p30o_comp_nomember_freq_pm}
-   points (at most \val{p30s_external_boot_high} across all missing-redshift assignments). A
-   non-interacting toy model attributes \val{p30o_toy_p30_core_pm} points to selection.
+   satellites). Comparing all \val{acp_cg_n} historical non-split quartets with all
+   \val{acp_all_n} cores in the window, including their overlap, gives an internal-companion
+   difference of \val{acp_inclusive} points (95\% interval \val{acp_inclusive_ci}).
    Disturbance scores differ by \val{opt_score_pm} points; they rise by \val{optc_all_proj_pm}
    points for velocity-discordant projections, and slow pairs differ from appearance-matched
    projections by \val{optc_vis_slow_delta_pm} points. Catalogue-based \HI{} contrasts are null
@@ -94,9 +95,8 @@
    FASHI~DR2), and the mild \HI{} deficit of tighter cores weakens once halo mass is
    controlled. Restoring the full parent shifts the isolation E-fraction contrast from
    \val{iso_frozen_control} to \val{iso_frozen_parent} points.}
-  {The close-pair excess lies among quartet members and exceeds, in point estimate, what
-   selection produces without bound pairs; mock light cones must tell whether these pairs
-   interact. Projection sensitivity prevents disturbance scores from
+  {The exact-match excess lies among quartet members. The inclusive comparison allows
+   zero excess. Projection sensitivity prevents disturbance scores from
    measuring the interacting fraction. The FASHI~DR2 lower endpoint
    (\val{hic_fas_tobit_cg_delta_lo}\,dex) assumes a single-source detection limit. Larger DESI
    samples are needed for the residual contrasts.}

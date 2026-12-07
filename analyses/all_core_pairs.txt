@@ -1,0 +1,6 @@
+cg: 47 quartets, 45 hosts, 12/141 satellites, 8 distinct pairs, 47 complete quartets; member slots lacking spectra/mass: 0/0
+all: 245 quartets, 245 hosts, 41/735 satellites, 29 distinct pairs, 245 complete quartets; member slots lacking spectra/mass: 0/0
+common: 38 quartets, 38 hosts, 11/114 satellites, 7 distinct pairs, 38 complete quartets; member slots lacking spectra/mass: 0/0
+off: 9 quartets, 9 hosts, 1/27 satellites, 1 distinct pairs, 9 complete quartets; member slots lacking spectra/mass: 0/0
+inclusive: adjusted +2.69 [-1.64, +7.73] points; 0 singular host draws
+complete: adjusted +2.69 [-1.64, +7.73] points; 0 singular host draws
