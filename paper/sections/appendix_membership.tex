@@ -1,0 +1,30 @@
+\section{Partial quartet matches in the common window}
+\label{app:membership}
+Figure~\ref{fig:partial} identifies the galaxies responsible for the two partial matches
+in Sect.~\ref{sec:parent}. In each case the BGG and two satellites appear in both quartets.
+The catalogue supplies all four parent identifiers so that either membership can be reconstructed.
+
+\begin{figure}[htbp]
+\centering
+\pgfplotsset{coremap/.style={width=7.1cm,height=3.0cm,scale only axis,axis equal image,
+  xmin=-5.7,xmax=5.7,ymin=-2.2,ymax=2.6,x dir=reverse,
+  xtick={-4,-2,0,2,4},ytick={-2,0,2},tick align=outside,
+  xlabel={$\Delta\alpha\cos\delta_{\rm BGG}$ (arcmin)},ylabel={$\Delta\delta$ (arcmin)},
+  tick label style={font=\small},label style={font=\small},title style={font=\small},
+  scatter/classes={bgg={mark=star,mark size=3.2pt,black},
+    shared={mark=*,mark size=2pt,black},parent={mark=square*,mark size=2.8pt,blue!65!black},
+    historical={mark=triangle*,mark size=3.2pt,orange!85!black}}}}
+\foreach \host in {2050,3073}{%
+  \begin{tikzpicture}
+  \begin{axis}[coremap,title={Lim \host}]
+  \addplot[only marks,scatter,scatter src=explicit symbolic]
+     table[x=east\host,y=north\host,meta=role] {figures/partial_members.dat};
+  \end{axis}
+  \end{tikzpicture}\hspace{1mm}}
+\caption{The two parent cores in the common size interval with partial membership overlap.
+Positions are centred on the BGG (star), with east to the left and the same angular scale
+in both panels. Filled circles mark the other galaxies shared by the two selections.
+Replacing the member shown as a square with the member shown as a triangle changes
+the parent core into historical quartet~391 (left) or~373 (right).}
+\label{fig:partial}
+\end{figure}
