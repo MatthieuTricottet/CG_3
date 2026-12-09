@@ -1,0 +1,19 @@
+Incoming members brighter than frozen BGG: 16
+Total rebuilt parent cores with changed membership (deduped against Lim): 109/764
+
+=== 1. Parity control on frozen rosters (94-219 kpc, |Delta r0| <= 2.5, heliocentric) ===
+  rcp_frozen    : CG4=13/141 (9.2%, 47 q) vs all=51/735 (6.9%, 245 q, shared=38) -> adjusted +1.96 [-2.54, +7.05] pts (singular=0, fallback_r0=40)
+
+=== 2. Primary sensitivity: rebuilt parent cores in fixed 94-219 kpc window ===
+  rcp_fixed     : CG4=13/141 (9.2%, 47 q) vs all=60/753 (8.0%, 251 q, shared=38) -> adjusted +1.16 [-3.69, +6.31] pts (singular=0, fallback_r0=39)
+  paired shift rebuilt - frozen: -0.80 [-2.00, +0.28] pts (same host draws, singular=0)
+    rebuilt window cores with an incoming member brighter than the frozen BGG: 5
+    breakdown unchanged   : 219 cores, 48/657 sats (7.3%)
+    breakdown stay_changed:  14 cores,  4/ 42 sats (9.5%)
+    breakdown entered     :  18 cores,  8/ 54 sats (14.8%)
+    exited 94-219 kpc: 12 cores | entered 94-219 kpc: 18 cores
+
+=== 3. Secondary sensitivity: recomputed 5th-95th percentile window ===
+  Recomputed 5th-95th overlap window: [75.9, 219.4] kpc
+  Same rule with historical Control4C: [94.2, 219.4] kpc; with the frozen parent: [87.3, 219.4] kpc
+  rcp_pct       : CG4=14/153 (9.2%, 51 q) vs all=65/813 (8.0%, 271 q, shared=42) -> adjusted +1.08 [-3.36, +5.98] pts (singular=0, fallback_r0=41)

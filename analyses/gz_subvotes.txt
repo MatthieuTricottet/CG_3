@@ -1,8 +1,9 @@
-Identity check: max |1-MNo - (MM+MMaD+MMiD)| = 0.0100, max |disturbance - (1-MNo)| = 0.0000; 698 of 2067 satellites have a nonzero rounding residual
+Identity check: max |1-MNo - (MM+MMaD+MMiD)| = 0.0100, max |disturbance - (1-MNo)| = 0.0000; 698 of 2067 satellites have a nonzero rounding residual; min(1 - MM) = 0.19 (<=0 count: 0)
 
 === 1. Common window CG4 - Control4C sub-votes (N=653, 242 hosts) ===
   win CG4-Ctrl mm   :  -0.30 [ -1.96,  +1.61] pts
   win CG4-Ctrl dist :  -0.52 [ -2.91,  +2.03] pts
+  win CG4-Ctrl dist_cf:  -0.89 [ -3.76,  +2.19] pts
   win CG4-Ctrl major:  -0.97 [ -2.54,  +0.65] pts
   win CG4-Ctrl minor:  +0.44 [ -0.72,  +1.67] pts
   control win     : MM + dist = -0.83 pts vs R-2026-12 -0.76 pts (gap -0.06 pts, from per-galaxy rounding residuals)
@@ -10,25 +11,31 @@ Identity check: max |1-MNo - (MM+MMaD+MMiD)| = 0.0100, max |disturbance - (1-MNo
 === 2. Full parent increments vs purified isolated ref (N=2067, 761 hosts) ===
   all slow mm   : +15.09 [+10.59, +19.93] pts
   all slow dist :  +1.67 [ -1.37,  +4.56] pts
+  all slow dist_cf:  +8.76 [ +4.40, +13.34] pts
   all slow major:  +1.71 [ -0.30,  +3.78] pts
   all slow minor:  -0.04 [ -1.40,  +1.30] pts
   all fast mm   :  +9.82 [ +5.47, +15.16] pts
   all fast dist :  -0.69 [ -4.31,  +3.47] pts
+  all fast dist_cf:  +2.68 [ -2.79,  +9.12] pts
   all fast major:  -0.36 [ -3.26,  +3.60] pts
   all fast minor:  -0.33 [ -1.83,  +1.28] pts
   all proj mm   :  +8.94 [ +4.50, +14.12] pts
   all proj dist :  -2.89 [ -5.00,  -0.59] pts
+  all proj dist_cf:  -0.68 [ -3.47,  +2.12] pts
   all proj major:  -1.94 [ -3.18,  -0.60] pts
   all proj minor:  -0.95 [ -2.08,  +0.34] pts
+  expected win CG4-Ctrl dist_cf from slow-pair excess: +0.62 pts
 
 === 3. Exact R-2026-12 appearance-matched visual control sub-votes ===
   vis slow mm    (N=15, comp=13): phys=11.9 vs proj=15.6, diff= -3.67 [-12.17,  +4.77] pts
   vis slow dist  (N=15, comp=13): phys=21.3 vs proj=18.7, diff= +2.67 [ -5.46, +11.64] pts
+  vis slow dist_cf (N=15, comp=13): phys=25.0 vs proj=23.1, diff= +1.94 [ -6.66, +11.59] pts
   vis slow major (N=15, comp=13): phys= 8.5 vs proj= 6.2, diff= +2.33 [ -2.27,  +8.00] pts
   vis slow minor (N=15, comp=13): phys=12.8 vs proj=12.5, diff= +0.33 [ -3.64,  +4.22] pts
   control vis_slow: MM + dist = -1.00 pts vs R-2026-12 -0.73 pts (gap -0.27 pts, from per-galaxy rounding residuals)
   vis fast mm    (N=11, comp=11): phys=12.7 vs proj= 9.5, diff= +3.27 [ -5.91, +12.00] pts
   vis fast dist  (N=11, comp=11): phys=19.1 vs proj=21.1, diff= -2.00 [ -7.18,  +2.55] pts
+  vis fast dist_cf (N=11, comp=11): phys=22.9 vs proj=23.5, diff= -0.59 [ -7.62,  +6.18] pts
   vis fast major (N=11, comp=11): phys= 6.3 vs proj= 6.5, diff= -0.18 [ -3.27,  +2.18] pts
   vis fast minor (N=11, comp=11): phys=12.8 vs proj=14.6, diff= -1.82 [ -4.18,  +0.55] pts
   control vis_fast: MM + dist = +1.27 pts vs R-2026-12 +1.45 pts (gap -0.18 pts, from per-galaxy rounding residuals)

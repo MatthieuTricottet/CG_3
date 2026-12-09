@@ -1,0 +1,44 @@
+Scale check median(cores.logM180 - lim_groups.log_mh) = +0.1688 dex (expected -log10(h) ~ +0.169)
+
+=== 1. Isolation-domain core properties (N=489, <R_ij> <= 450 kpc, N_elig >= 5) ===
+  None (isolated)  (N= 77, CG4=38): med logM180=13.38, med N_elig=7.0, med Rij=150.4 kpc, med theta_G=153"
+  External only    (N= 22, CG4= 0): med logM180=13.12, med N_elig=6.0, med Rij=154.6 kpc, med theta_G=173"
+  Internal only    (N=216, CG4= 3): med logM180=13.45, med N_elig=8.0, med Rij=191.6 kpc, med theta_G=211"
+  Both             (N=174, CG4= 0): med logM180=13.22, med N_elig=8.0, med Rij=291.8 kpc, med theta_G=346"
+
+=== 2. Disqualifying external neighbours of the 22 external-only cores ===
+  Total external neighbours across 22 cores: 50 (median 1.0/core, max 14)
+  Cores with >=1 spectroscopic external neighbour: 22/22
+  Nearest external neighbour: median theta/theta_G = 2.17 (IQR [1.22, 2.72]), median r_p = 237 kpc, median |dv| = 633 km/s
+  Most massive external neighbour host per core: median logM180 = 12.48 (IQR [11.80, 12.92]), median N_mem = 2.0
+  Cores near a MORE massive external halo (logM_ext > logM_core): 7/22 (31.8%)
+  Cores near a massive group/cluster (logM_ext >= 13.5): 4/22 (18.2%); >= 14.0: 1/22 (4.5%)
+  Cores disqualified solely by singleton(s) (N_mem == 1): 9/22 (40.9%)
+  Cores with a single external neighbour: 12/22
+  Cores whose external neighbours all lie beyond 2.5 theta_G: 10/22
+  Known cluster associations: {2041: 'Leo'}
+
+  Per-core summary (sorted by max_ext_logm180 desc):
+ Group  core_logm180  core_nelig   core_rij  n_ext_nb  nearest_theta_ratio  nearest_rp_kpc  nearest_dv  max_ext_logm180  max_ext_nmem known_as
+  2041      13.41377           6  91.634460         1             2.719013      202.813840  554.021855         14.23577           156      Leo
+  3623      13.71477           6 350.706139         2             1.853780      459.632531  762.781369         13.99877            45         
+  5050      13.31177           5 397.818815        14             1.168100      296.380217  823.428868         13.80177            35         
+   883      13.38777          10  94.752892         1             0.614914       49.854869  885.417935         13.59277             6         
+  7185      13.05177           5 120.045597         4             1.051273       86.843520  903.035937         13.45477            17         
+  7386      12.88777           5 201.365302         6             0.063376       12.727658  650.228376         12.93777             6         
+   336      13.58277          16 152.135883         2             0.516357       63.895551  427.931704         12.87477             4         
+  1756      13.04277          10  33.886066         2             2.592115       70.369469  743.967710         12.75877             5         
+  4013      13.02177           5 161.178757         2             1.393325      163.465003  230.522859         12.74777             4         
+  5500      12.41577           6  75.244735         2             1.215113       67.696019  383.794494         12.71077             5         
+  7163      13.06777           5  73.815598         2             1.611264      102.178582  476.779371         12.51477             2         
+  1480      13.24577          11 101.658571         1             2.705481      198.279990  481.910567         12.44077             2         
+  3476      13.95377           6 373.924940         1             2.610696      752.563497  669.607363         12.01577             1         
+  2499      13.24977           5 168.217431         1             2.987592      501.925196  262.555906         11.95977             2         
+  7044      13.15877           5 285.590003         1             2.761984      587.852341  351.202596         11.88577             1         
+  5328      12.93977           6 113.386767         1             2.814464      293.608671  649.330029         11.85577             1         
+  4008      13.04177           6 175.811299         1             2.767429      391.281356  428.015099         11.78577             1         
+  2283      13.93677           6 302.753820         1             1.233692      342.344288  982.497662         11.75877             1         
+  1300      12.96577           5 156.984357         1             2.493625      260.113127  617.629817         11.64777             1         
+  2070      13.18877           8 122.242357         1             2.984092      288.440627  919.863742         11.59577             1         
+   805      13.08377          14 137.925825         1             2.719903      245.587211  989.208077         11.54477             1         
+  1754      13.07477           7 182.800139         2             1.251192      227.811737  459.554850         11.52977             1         

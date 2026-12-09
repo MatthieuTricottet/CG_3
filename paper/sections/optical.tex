@@ -301,18 +301,32 @@ above isolated galaxies (\val{gzsv_all_slow_dist_pm} slow, \val{gzsv_all_fast_di
 \val{gzsv_all_proj_dist_pm} projected). Because the four vote fractions sum to one, a rise in
 \texttt{MM} must be offset by the other answers, so the sub-vote responses are not independent.
 The negative \texttt{MMaD+MMiD} response of projections is at least partly this closure, which
-could equally mask a small positive disturbance response in physical pairs. Testing the
-disturbance votes on their own would need a closure-free measure, such as their share among
-non-merger votes, $(p_{\rm MMaD}+p_{\rm MMiD})/(1-p_{\rm MM})$, which we have not evaluated.
-On the same appearance-matched pairs
-(Table~\ref{tab:optical}), dropping \texttt{MM} still leaves \texttt{MMaD+MMiD} consistent with
-zero in both regimes (\val{gzsv_vis_slow_dist_pm} points for slow pairs, mean
-\val{gzsv_vis_slow_dist_phys} vs \val{gzsv_vis_slow_dist_proj}; \val{gzsv_vis_fast_dist_pm}
-points for faster pairs, \val{gzsv_vis_fast_dist_phys} vs \val{gzsv_vis_fast_dist_proj}), and
-both sub-votes are null in the common-window \cgfour{}$-$\controlfour{} contrast
-(\val{gzsv_win_cg_mm_pm} for \texttt{MM}; \val{gzsv_win_cg_dist_pm} points for
-\texttt{MMaD+MMiD}). Within these limits, excluding the merging class does not reveal an
-interaction signal above chance projection in SDSS group cores.
+could equally mask a positive disturbance response in physical pairs. Removing the merging
+vote from the denominator gives the disturbance share among non-merger votes,
+$(p_{\rm MMaD}+p_{\rm MMiD})/(1-p_{\rm MM})$, defined for every satellite
+($1-p_{\rm MM}\ge\val{gzsv_min_one_minus_mm}$). This share is still a fraction of a closed
+sub-composition, but it no longer falls mechanically when the merging vote rises. Across the
+\val{optc_all_hosts} parent hosts relative to the screened reference, it shows no mean
+response to projections (\val{gzsv_all_proj_dist_cf_pm} points), while slow pairs rise by
+\val{gzsv_all_slow_dist_cf_pm} points and faster pairs by \val{gzsv_all_fast_dist_cf_pm}
+points. This pattern is consistent with a closure artefact on projections and a disturbance
+response in slow pairs, but these unmatched comparisons do not fix the apparent geometry of
+the companion. On the appearance-matched pairs
+(Table~\ref{tab:optical}), however, both raw \texttt{MMaD+MMiD}
+(\val{gzsv_vis_slow_dist_pm} points for slow pairs, mean \val{gzsv_vis_slow_dist_phys} vs
+\val{gzsv_vis_slow_dist_proj}; \val{gzsv_vis_fast_dist_pm} points for faster pairs,
+\val{gzsv_vis_fast_dist_phys} vs \val{gzsv_vis_fast_dist_proj}) and the non-merger share
+(\val{gzsv_vis_slow_dist_cf_pm} slow, mean \val{gzsv_vis_slow_dist_cf_phys} vs
+\val{gzsv_vis_slow_dist_cf_proj}; \val{gzsv_vis_fast_dist_cf_pm} faster) remain wide enough to
+span both zero and a substantial physical response. In the common-window
+\cgfour{}$-$\controlfour{} contrast, all sub-vote measures are consistent with zero
+(\val{gzsv_win_cg_mm_pm} for \texttt{MM}, \val{gzsv_win_cg_dist_pm} for \texttt{MMaD+MMiD}, and
+\val{gzsv_win_cg_dist_cf_pm} points for the non-merger share). At this precision the null is
+expected: multiplying the slow-pair response of the share by the \val{optc_win_freq}-point
+slow-pair excess predicts a contrast of only \val{gzsv_expected_win_dist_cf} points, several
+times smaller than the half-width of the interval. The non-merger share is thus a candidate
+interaction tracer, but at SDSS sample size it neither isolates a compact-group excess nor
+separates matched pairs from projections.
 
 This full-parent calibration explains why a two-state mixture inversion
 ($\Delta_Y = A[f_{\rm CG}-f_{\rm ctrl}]$; conditional pilot upper bound \val{parent_bound},
@@ -393,22 +407,68 @@ satellites to each count. Among the \val{acp_off_n} additional historical quarte
 \val{acp_off_positive} of \val{acp_off_satellites} satellites has such a companion.
 Fitting the fraction per quartet with a population indicator and a common slope in
 $\log_{10}\Rij$ gives a historical-\cgfour{} minus all-core difference of
-\val{acp_inclusive} percentage points (95\% interval \val{acp_inclusive_ci}).
+\val{acp_inclusive_pm} percentage points.
 We resampled the \val{acp_hosts} distinct Lim hosts jointly, keeping repeated quartets
 and shared members together. This interval admits both zero and a positive excess.
 The comparison in Sect.~\ref{sec:p30_origin} used disjoint historical labels, allowed
 companions outside the quartet, and required additional satellite measurements.
+
+Because all \val{zc_window_changed} frozen window cores whose membership changes under
+recovered redshifts are \controlfour{} systems (Sect.~\ref{sec:measurements}), we also repeated
+this inclusive comparison after rebuilding the \val{census_cores} parent cores with the
+recovered redshifts. Discarding recovered galaxies that duplicate a Lim entry leaves
+\val{rcp_changed_all} changed hosts rather than \val{zc_roster_changed}, and the only changed
+exact \cgfour{} core lies below both windows used here, so the historical quartets keep their
+frozen memberships. As registered, each rebuilt core keeps its frozen BGG as centre and as the
+member excluded as a target, including the \val{rcp_brighter_cores_n} cores
+(\val{rcp_brighter_fixed_n} in $94$--$219\kpc$) in which a recovered member is brighter than
+that BGG. Because incoming
+galaxies lack Lim stellar masses, we apply a uniform photometric cut ($|\Delta r_0|\le2.5\,$mag
+in SDSS~DR17, using parent $r$-band magnitudes for the \val{rcp_fixed_fallback_mag} member slots
+without a cone match) and heliocentric velocities in both arms. On the frozen memberships in
+$94$--$219\kpc$, this uniform definition gives \val{rcp_frozen_cg_rate} in historical \cgfour{}
+versus \val{rcp_frozen_all_rate} in all parent cores (adjusted difference
+\val{rcp_frozen_diff_pm} points, against \val{acp_inclusive} points with Lim stellar masses).
+Rebuilding the parent cores removes
+\val{rcp_fixed_exited_n} frozen window cores (\val{rcp_fixed_exited_below_n} fall below
+$94\kpc$ and \val{rcp_fixed_exited_above_n} rises above $219\kpc$), modifies \val{rcp_fixed_stay_changed_n} that
+remain in $94$--$219\kpc$ (\val{rcp_fixed_stay_changed_rate} with an internal slow pair), and
+brings \val{rcp_fixed_entered_n} previously wider cores into the window
+(\val{rcp_fixed_entered_rate} with an internal slow pair, against
+\val{rcp_fixed_unchanged_rate} in the \val{rcp_fixed_stay_unchanged_n} unchanged cores).
+Redshifts are missing far more often for galaxies with a photometric neighbour inside the
+$55''$ fibre-collision radius (Sect.~\ref{sec:measurements}), so recovered members tend to lie
+close to another galaxy, which is expected to raise the internal-pair rate of the cores they
+enter. Across
+all \val{rcp_fixed_all_n} rebuilt cores in $94$--$219\kpc$, the parent internal-pair rate rises
+to \val{rcp_fixed_all_rate} (\val{rcp_fixed_all_pos}/\val{rcp_fixed_all_sats} satellites),
+and the adjusted historical-\cgfour{} minus rebuilt-core difference moves from
+\val{rcp_frozen_diff} to \val{rcp_fixed_diff_pm} points. Resampling the same hosts in both
+fits gives a paired shift of \val{rcp_shift_pm} points: the rebuild changes the composition of
+the parent, but its estimated effect on the inclusive difference is modest. Recomputing the
+5th--95th percentile overlap window (\val{rcp_pct_lo}--\val{rcp_pct_hi}\kpc;
+\val{rcp_pct_cg_n} \cgfour{} vs \val{rcp_pct_all_n} rebuilt cores) yields
+\val{rcp_pct_diff_pm} points. The lower bound of this window falls from
+\val{rcp_pct_lo_hist}\kpc{} with the historical controls to \val{rcp_pct_lo_frozen}\kpc{} with
+the full frozen parent and \val{rcp_pct_lo}\kpc{} with the rebuilt parent, so the shift from
+$94\kpc$ combines the change of reference population with the recovered redshifts.
 
 Does the compact-group selection alone produce an intra-quartet excess? Slow pairs inside a
 quartet are precisely the candidates for strong encounters, so the answer bears directly on
 the question of this paper. In the triaxial toy model of Sect.~\ref{sec:selection}, which
 contains no bound pairs, \val{p30o_toy_p30_core_level_cg} of satellites in compact-like cores
 and \val{p30o_toy_p30_core_level_all} of satellites in all cores have a slow companion inside
-their core. The compact-like level is close to the \cgfour{} value, but the overall level
-exceeds the \controlfour{} value, so the model does not reproduce the absolute rates. At
+their core. Both levels are close to the observed inclusive values (\val{acp_cg_rate} for
+historical \cgfour{} and \val{acp_all_rate} for all frozen window cores). At
 matched $\Rij$ and host mass, selection alone gives compact-like cores
 \val{p30o_toy_p30_core_pm} points more such satellites than the full model sample, which
-includes them. This selection effect is several times smaller than the observed P30 excess
+includes them. This is the model counterpart of the inclusive comparison above. The observed
+inclusive differences (\val{acp_inclusive} points with Lim masses, \val{rcp_frozen_diff} with
+the uniform photometric definition, and \val{rcp_fixed_diff} after rebuilding the cores) are
+compatible with this selection effect, since each 95\% interval contains it. At this
+precision, and because the model also fixes host mass whereas the observed fits adjust only
+for $\Rij$, the closeness of the central values carries little physical weight.
+The selection effect is several times smaller than the exact-match P30 excess
 (\val{optc_win_freq_pm} points), but it lies within the 95\% interval of that excess, whose
 lower end is \val{optc_win_freq_lo} points. The SDSS data therefore cannot tell whether
 compact quartets contain more physically close pairs than selection predicts.

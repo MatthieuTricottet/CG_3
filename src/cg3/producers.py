@@ -255,6 +255,16 @@ PRODUCERS: tuple[Producer, ...] = (
              output=_txt(paths.ANALYSES_DIR / "all_core_pairs.py"),
              inputs=(paths.PARENT_CORES, paths.WP0_GALAXIES_MASTER, paths.PARENT_GALAXIES, paths.LIM_GALAXIES),
              description="R-2026-19: internal close companions in historical CG4 and all parent cores."),
+    Producer("gemini_rebuilt_core_pairs", "gemini", paths.ANALYSES_DIR / "rebuilt_core_pairs.py",
+             output=_txt(paths.ANALYSES_DIR / "rebuilt_core_pairs.py"),
+             inputs=(paths.PARENT_CORES, paths.PARENT_SATELLITES, paths.PARENT_GALAXIES,
+                     paths.WP0_GALAXIES_MASTER, paths.LIM_GALAXIES, paths.ZC_SDSS, paths.ZC_LEGACY,
+                     paths.ZC_DESI, paths.ZC_LAMOST, paths.ZC_NED),
+             description="R-2026-20: internal close pairs after rebuilding parent cores with recovered redshifts."),
+    Producer("gemini_external_isolation", "gemini", paths.ANALYSES_DIR / "external_isolation.py",
+             output=_txt(paths.ANALYSES_DIR / "external_isolation.py"),
+             inputs=(paths.PARENT_CORES, paths.LIM_GALAXIES, paths.LIM_GROUPS),
+             description="R-2026-21: descriptive characterisation of the 22 external-only isolation cores."),
 )
 
 

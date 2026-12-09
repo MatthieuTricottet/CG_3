@@ -72,34 +72,34 @@
   {Small projected separations select either interacting systems or dense cores of larger
    groups. Equally compact ordinary cores test whether compact-group selection isolates
    enhanced interactions, gas stripping, or structural change.}
-  {We compare close-companion frequency, optical disturbance, and quartet neutral-hydrogen (\HI)
-   content at fixed core size, and test how control definition shapes isolation and structure.}
+  {We test how control definition shapes the isolation diagnostic, calibrate Galaxy Zoo DESI
+   disturbance scores, and compare close-companion rates and quartet neutral-hydrogen (\HI)
+   content at fixed core size.}
   {We form one core per Sloan Digital Sky Survey (SDSS) host before matching compact-group
-   labels by four-member identity. We calibrate Galaxy Zoo DESI disturbance scores with
-   spectroscopic pairs, after redshift completion, and with appearance-matched
-   velocity-discordant neighbours. We analyse ALFALFA~$\alpha.100$ and FASHI~DR2 separately with left-censored
-   Tobit models, and measure satellite shapes with DR9 Tractor.}
-  {Of \val{census_cores} cores, \val{census_window} lie in the common window
-   (\val{census_window_cg_cores} compact quartets, \cgfour{}; \val{census_window_control_cores}
-   ordinary cores, \controlfour{}; \val{census_window_other_cores} partial). After redshift
-   completion, \cgfour{} satellites show an adjusted excess of slow companions ($r_p<30\kpc$,
-   $|\Delta v|\le300\kms$) of \val{optc_win_freq_pm} points, carried by pairs among quartet
-   members (\val{p30o_lim_cg_core_level} versus \val{p30o_lim_ctrl_core_level} of
-   satellites). Comparing all \val{acp_cg_n} historical non-split quartets with all
-   \val{acp_all_n} cores in the window, including their overlap, gives an internal-companion
-   difference of \val{acp_inclusive} points (95\% interval \val{acp_inclusive_ci}).
-   Disturbance scores differ by \val{opt_score_pm} points; they rise by \val{optc_all_proj_pm}
-   points for velocity-discordant projections, and slow pairs differ from appearance-matched
-   projections by \val{optc_vis_slow_delta_pm} points. Catalogue-based \HI{} contrasts are null
-   (\val{hic_alf_tobit_cg_delta_pm}\,dex ALFALFA; \val{hic_fas_tobit_cg_delta_pm}\,dex
-   FASHI~DR2), and the mild \HI{} deficit of tighter cores weakens once halo mass is
-   controlled. Restoring the full parent shifts the isolation E-fraction contrast from
-   \val{iso_frozen_control} to \val{iso_frozen_parent} points.}
-  {The exact-match excess lies among quartet members. The inclusive comparison allows
-   zero excess. Projection sensitivity prevents disturbance scores from
-   measuring the interacting fraction. The FASHI~DR2 lower endpoint
-   (\val{hic_fas_tobit_cg_delta_lo}\,dex) assumes a single-source detection limit. Larger DESI
-   samples are needed for the residual contrasts.}
+   labels by four-member identity. We calibrate disturbance scores with spectroscopic pairs and
+   appearance-matched velocity-discordant neighbours, rebuild cores with recovered redshifts,
+   and analyse ALFALFA~$\alpha.100$ and FASHI~DR2 separately with left-censored Tobit models.}
+  {Restoring cores excluded by the historical control shifts the isolated-minus-non-isolated
+   satellite E-fraction contrast from \val{iso_frozen_control} to \val{iso_frozen_parent}
+   points (paired shift \val{parent_minus_control_iso_pm} points). Velocity-discordant
+   projections raise the disturbance score by \val{optc_all_proj_pm} points, while matched
+   slow pairs differ from projections by \val{optc_vis_slow_delta_pm} points. In the $94$--$219\kpc$
+   window (\val{census_window_cg_cores} compact quartets, \cgfour{};
+   \val{census_window_control_cores} ordinary cores, \controlfour{}), the adjusted
+   \cgfour{}$-$\controlfour{} slow-pair excess (\val{optc_win_freq_pm} points) lies among
+   quartet members (\val{p30o_lim_cg_core_level} vs \val{p30o_lim_ctrl_core_level}).
+   Comparing all \val{acp_cg_n} historical quartets with all \val{acp_all_n} window cores
+   gives \val{acp_inclusive_pm} points, and \val{rcp_fixed_diff_pm} points with a uniform
+   photometric pair definition after rebuilding the cores with recovered redshifts.
+   Catalogue-based \HI{} contrasts are consistent with zero (\val{hic_alf_tobit_cg_delta_pm}\,dex
+   ALFALFA; \val{hic_fas_tobit_cg_delta_pm}\,dex FASHI~DR2), and the \HI{} deficit of more
+   compact cores loses significance at fixed halo mass.}
+  {Control exclusion amplified the Paper~II isolation paradox. Projection sensitivity prevents
+   composite disturbance scores from measuring the interacting fraction; the disturbance share
+   of non-merger votes is a candidate tracer to validate. The exact-match close-pair excess lies
+   among quartet members, but inclusive comparisons are consistent with zero, leaving the
+   interacting share open. The FASHI~DR2 lower endpoint (\val{hic_fas_tobit_cg_delta_lo}\,dex)
+   assumes a single-source limit; larger DESI samples are needed for residual contrasts.}
 
 \keywords{galaxies: groups: general -- galaxies: interactions -- galaxies: evolution --
           galaxies: structure -- methods: statistical}

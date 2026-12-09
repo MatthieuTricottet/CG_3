@@ -18,10 +18,15 @@ tracers, and neutral atomic hydrogen. Our main conclusions are as follows:
         \val{p30s_external_boot_high} points over all classifications of the candidates that
         still lack a redshift). Comparing all \val{acp_cg_n} historical non-split quartets
         with all \val{acp_all_n} cores in the window, including their overlap, gives
-        \val{acp_inclusive} points (95\% interval \val{acp_inclusive_ci}) for companions
-        among quartet members at fixed projected size. Geometric selection alone produces
-        a positive difference of \val{p30o_toy_p30_core_pm} points in the triaxial model.
-        Comparing true pair separations in the two simulated populations would test whether
+        \val{acp_inclusive_pm} points for companions among quartet members at fixed projected
+        size. With a uniform photometric pair definition this difference is
+        \val{rcp_frozen_diff_pm} points; rebuilding the parent cores with recovered redshifts
+        brings new tight pairs into the control sample and moves it to
+        \val{rcp_fixed_diff_pm} points in $94$--$219\kpc$, a paired shift of
+        \val{rcp_shift_pm} points (\val{rcp_pct_diff_pm} points in the recomputed
+        \val{rcp_pct_lo}--\val{rcp_pct_hi}\kpc{} percentile window). These inclusive
+        differences are consistent with zero and with the \val{p30o_toy_p30_core_pm} points
+        that geometric selection alone produces in the triaxial model. Comparing true pair separations in the two simulated populations would test whether
         the observed difference extends to physically close neighbours.
 
   \item \emph{Image disturbance scores cannot measure the interacting fraction.} The mean
@@ -31,11 +36,19 @@ tracers, and neutral atomic hydrogen. Our main conclusions are as follows:
         \val{optc_all_proj_pm} points for velocity-discordant projections, and at matched
         appearance physical and projected slow pairs differ by \val{optc_vis_slow_delta_pm}
         points, an interval as wide as the slow-pair response itself. The merging vote carries
-        nearly all of this response. Disturbance scores therefore respond to apparent proximity
-        as much as to interaction, and $\Delta_Y/A$ cannot be inverted into a physical
-        interacting fraction.
+        nearly all of this response. Composite disturbance scores therefore respond to apparent
+        proximity, the relative size of their response to interactions remains undetermined,
+        and $\Delta_Y/A$ cannot be inverted into a physical interacting fraction. The disturbance share among non-merger votes,
+        $(p_{\rm MMaD}+p_{\rm MMiD})/(1-p_{\rm MM})$, shows no mean response to projections
+        (\val{gzsv_all_proj_dist_cf_pm} points) but rises by \val{gzsv_all_slow_dist_cf_pm}
+        points for slow pairs relative to screened isolated galaxies. It is a candidate
+        interaction tracer for a larger sample, but its matched slow-pair contrast
+        (\val{gzsv_vis_slow_dist_cf_pm} points) and its common-window
+        \cgfour{}$-$\controlfour{} contrast (\val{gzsv_win_cg_dist_cf_pm} points, against
+        \val{gzsv_expected_win_dist_cf} expected from the companion excess) are both consistent
+        with zero.
 
-  \item \emph{No atomic-hydrogen deficit specific to compact quartets.} In ALFALFA~$\alpha.100$ and
+  \item \emph{No significant catalogue-based \textup{\HI{}} deficit at fixed core size.} In ALFALFA~$\alpha.100$ and
         FASHI~DR2, analysed separately and with positive controls passing in both, the adjusted
         \cgfour{}$-$\controlfour{} contrasts in catalogue-based \HI{} mass are
         \val{hic_alf_tobit_cg_delta_pm} and \val{hic_fas_tobit_cg_delta_pm}\,dex, stable under

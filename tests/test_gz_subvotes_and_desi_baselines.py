@@ -38,3 +38,14 @@ def test_cohen_kappa_and_ols_hc3():
     beta, se = ols_hc3(X, y)
     assert abs(beta[1] + 2.0) < 0.2
     assert np.all(se > 0)
+
+
+def test_closure_free_gz_ratio_and_zero_denominator():
+    mm = np.array([0.0, 0.5, 1.0])
+    mmad = np.array([0.1, 0.2, 0.0])
+    mmid = np.array([0.2, 0.1, 0.0])
+    denom = 1.0 - mm
+    ratio = np.divide(mmad + mmid, denom, out=np.full_like(denom, np.nan), where=denom > 0.0)
+    assert np.isclose(ratio[0], 0.3)
+    assert np.isclose(ratio[1], 0.6)
+    assert np.isnan(ratio[2])

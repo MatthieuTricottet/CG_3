@@ -85,6 +85,9 @@ def load_gz_subvotes(sats: pd.DataFrame) -> pd.DataFrame:
     out["gz_y_check"] = 1.0 - out["gz_MNo"]
     out["gz_dist_only"] = out["gz_MMaD"] + out["gz_MMiD"]
     out["gz_sum_check"] = out["gz_MM"] + out["gz_dist_only"]
+    denom = (1.0 - out["gz_MM"]).to_numpy(dtype=float)
+    num = out["gz_dist_only"].to_numpy(dtype=float)
+    out["gz_dist_cf"] = np.divide(num, denom, out=np.full_like(denom, np.nan), where=denom > 0.0)
     return out
 
 
@@ -117,9 +120,14 @@ def main() -> None:
     values.add("gzsv_ctrl_max_resid", max_add_err, 2)
     values.add_count("gzsv_ctrl_n_resid", n_resid)
     values.add_count("gzsv_ctrl_n", int(residual.notna().sum()))
+    min_non_mm = float(np.nanmin(1.0 - s["gz_MM"]))
+    n_non_mm_zero = int(((1.0 - s["gz_MM"]) <= 0.0).sum())
+    values.add("gzsv_min_one_minus_mm", min_non_mm, 2)
+    values.add_count("gzsv_n_non_mm_zero", n_non_mm_zero)
     print(f"Identity check: max |1-MNo - (MM+MMaD+MMiD)| = {max_add_err:.4f}, "
           f"max |disturbance - (1-MNo)| = {max_y_err:.4f}; "
-          f"{n_resid} of {int(residual.notna().sum())} satellites have a nonzero rounding residual")
+          f"{n_resid} of {int(residual.notna().sum())} satellites have a nonzero rounding residual; "
+          f"min(1 - MM) = {min_non_mm:.2f} (<=0 count: {n_non_mm_zero})")
 
     s["is_cg"] = s["sample"].eq("CG4").astype(float)
     s["log_rij"] = np.log10(s.rij.to_numpy(dtype=float))
@@ -131,6 +139,7 @@ def main() -> None:
     outcomes = (
         ("mm", "gz_MM"),
         ("dist", "gz_dist_only"),
+        ("dist_cf", "gz_dist_cf"),
         ("major", "gz_MMaD"),
         ("minor", "gz_MMiD"),
     )
@@ -158,20 +167,28 @@ def main() -> None:
         len(a_hosts), np.full(len(a_hosts), 1.0 / len(a_hosts)), size=N_BOOT
     )
     print("\n=== 2. Full parent increments vs purified isolated ref (N=2067, 761 hosts) ===")
+    all_est = {}
     for cname, flag in (("slow", "p30_comp"), ("fast", "fast_comp"), ("proj", "proj_comp")):
         sub = s[s[flag] | s.ref_clean]
         for tag, col in outcomes:
             est, boot = bootstrap_effect(sub, col, [flag, "is_cg", *covariates], a_hosts, a_draws)
             lo, hi = np.nanquantile(boot, [0.025, 0.975])
+            all_est[(cname, tag)] = est
             values.add_estimate(f"gzsv_all_{cname}_{tag}", est, lo, hi, 1, scale=100.0)
             print(f"  all {cname:4s} {tag:5s}: {est*100:+6.2f} [{lo*100:+6.2f}, {hi*100:+6.2f}] pts")
+    # Common-window contrast expected in the non-merger share if only the R-2026-12 slow-pair
+    # excess differed between CG4 and Control4C (mixture model Delta = A * Delta_f).
+    expected_cf = r12_reference("optc_win_freq") * all_est[("slow", "dist_cf")]
+    values.add("gzsv_expected_win_dist_cf", expected_cf, 1, signed=True,
+               note="points, optc_win_freq x gzsv_all_slow_dist_cf")
+    print(f"  expected win CG4-Ctrl dist_cf from slow-pair excess: {expected_cf:+.2f} pts")
 
     # ------------------------------------------------------------------ 3. Exact R-2026-12 matched pairs
     matches = pd.read_csv(
         paths.OPTICAL_COMPLETED_ROSTER.with_name("visual_matches_parent.csv"),
         dtype={"physical_objid": str, "projected_objid": str},
     )
-    sv_idx = s.set_index("objid")[["gz_MM", "gz_dist_only", "gz_MMaD", "gz_MMiD", "disturbance"]]
+    sv_idx = s.set_index("objid")[["gz_MM", "gz_dist_only", "gz_dist_cf", "gz_MMaD", "gz_MMiD", "disturbance"]]
     print("\n=== 3. Exact R-2026-12 appearance-matched visual control sub-votes ===")
     for vclass in ("slow", "fast"):
         m = matches[matches.velocity_class == vclass].copy().reset_index(drop=True)
