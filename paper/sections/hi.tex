@@ -150,9 +150,15 @@ both surveys are consistent with zero. With FASHI~DR2's near-complete coverage
 ALFALFA (\val{hic_alf_win_cg_det}/\val{hic_alf_win_cg_n} vs
 \val{hic_alf_win_ctrl_det}/\val{hic_alf_win_ctrl_n}) gives a mass contrast of
 \val{hic_alf_tobit_cg_delta_pm}\,dex and a detection contrast
-of \val{hic_alf_det_cg_delta_pm} points. In ALFALFA, the reverse Kaplan--Meier medians of
+of \val{hic_alf_det_cg_delta_pm} points. The reverse Kaplan--Meier medians of
 $\Delta\log M_{\rm HI}$ are \val{hic_alf_km_med_cg}\,dex for \cgfour{} and
-\val{hic_alf_km_med_ctrl}\,dex for \controlfour{}. The lower endpoints of the separate 95\% mass intervals are
+\val{hic_alf_km_med_ctrl}\,dex for \controlfour{} in ALFALFA, and \val{hic_fas_km_med_cg}
+and \val{hic_fas_km_med_ctrl}\,dex in FASHI~DR2. These medians are unadjusted, and about half
+or more of the cores in each arm are undetected, so each median falls among the lowest
+detections of its arm and depends on a few of them. In FASHI~DR2 the \controlfour{} median is
+lower because many \controlfour{} detections lie below the lowest \cgfour{} detection. This
+difference would mean more gas in \cgfour{}, not less, and neither the detection rates nor the
+adjusted Tobit contrast reproduce it. The lower endpoints of the separate 95\% mass intervals are
 \val{hic_fas_tobit_cg_delta_lo}\,dex for FASHI~DR2 and \val{hic_alf_tobit_cg_delta_lo}\,dex
 for ALFALFA. Both endpoints are conditional on the catalogue censoring model. To test
 coverage for the true total mass, one could inject quartets of known mass and flux
