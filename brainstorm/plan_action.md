@@ -1,7 +1,7 @@
 # Plan d’action — Poursuite de la série *Compact Groups* (Papier III, Papier IV et suite)
 
 **Date :** 4 décembre 2026  
-**Source :** consensus des quatre tours du brainstorming ([`brainstorm.md`](brainstorm.md), 30 novembre – 4 décembre 2026 : Matthieu, Codex, Claude, Gemini, Qwen), intégrant le catalogue DESI DR1 de Callen, Díaz-Giménez & Zandivarez (2026, [`arXiv:2612.04297`](https://arxiv.org/abs/2612.04297)) et le brouillon de pré-enregistrement (`CG_4/docs/preenregistrement_papier_IV_brouillon.md`).
+**Source :** consensus des quatre tours du brainstorming ([`brainstorm.md`](brainstorm.md), 30 novembre – 4 décembre 2026 : Matthieu, Codex, Claude, Gemini, Qwen), intégrant le catalogue DESI DR1 de Callen, Díaz-Giménez & Zandivarez (2026, [`arXiv:2612.04297`](https://arxiv.org/abs/2612.04297)) et le brouillon de pré-enregistrement ([`CG_4/docs/preenregistrement_papier_IV_brouillon.md`](https://github.com/MatthieuTricottet/CG_4/blob/main/docs/preenregistrement_papier_IV_brouillon.md)).
 
 ---
 
@@ -33,7 +33,7 @@ Le brainstorming a montré que, dans la fenêtre commune SDSS (`94–219 kpc`, 4
 |---|---|---|---|
 | **0.1** | **Soumettre le Papier II tel quel** (au plus une phrase en conclusion annonçant le test d’interaction dans le Papier III ; ne pas y ajouter GZ DESI avant validation de la transportabilité de $A$). | Matthieu (+ Gary) | Manuscrit soumis |
 | **0.2** | **Ouvrir `docs/registre_analyses.md`** dans le dépôt git `CG_3`. Y inscrire immédiatement les deux premières entrées autorisées : (a) décompte aveugle des quartets DESI DR1 sur tables de groupes seules ; (b) recalcul unique de l’amplitude SDSS de référence sous les définitions transportables ($D_n4000 \ge 1{,}6$, $R_e \ge 1{,}85\,$kpc). | Matthieu | `docs/registre_analyses.md` commité |
-| **0.3** | **Envoyer une note d’une page à Gary Mamon** résumant le périmètre du Papier III (2 branches, critère go/no-go de semaine 4), le rôle de DESI DR1 (calibration + A1 + raccord descriptif, pas de test autonome) et les **5 décisions « À FIXER »** du brouillon `CG_4/docs/preenregistrement_papier_IV_brouillon.md` : lieu/mode d’horodatage (OSF sous embargo + SHA-256 + commit git), EMI (+5 pts, +8 pts, −0,05), fonction de dépense (Hwang–Shih–DeCani $\gamma = -2$ par défaut) et poids (`1/3` chacun vs `1/4, 1/4, 1/2`), seuils de classe lisse GZ DESI (`0,8`), et choix classe lisse vs S0 pour le test (i). | Matthieu → Gary | Feu vert de Gary sur le Papier III et les paramètres du pré-enregistrement |
+| **0.3** | **Envoyer une note d’une page à Gary Mamon** résumant le périmètre du Papier III (2 branches, critère go/no-go de semaine 4), le rôle de DESI DR1 (calibration + A1 + raccord descriptif, pas de test autonome) et les **5 décisions « À FIXER »** du brouillon [`CG_4/docs/preenregistrement_papier_IV_brouillon.md`](https://github.com/MatthieuTricottet/CG_4/blob/main/docs/preenregistrement_papier_IV_brouillon.md) : lieu/mode d’horodatage (OSF sous embargo + SHA-256 + commit git), EMI (+5 pts, +8 pts, −0,05), fonction de dépense (Hwang–Shih–DeCani $\gamma = -2$ par défaut) et poids (`1/3` chacun vs `1/4, 1/4, 1/2`), seuils de classe lisse GZ DESI (`0,8`), et choix classe lisse vs S0 pour le test (i). | Matthieu → Gary | Feu vert de Gary sur le Papier III et les paramètres du pré-enregistrement |
 | **0.4** | **Contacter Córdoba (Eugenia Díaz-Giménez, Ariel Zandivarez, Ailen Callen)** après accord de Gary, en s’appuyant sur `arXiv:2612.04297` : (a) demander les tables complètes `Δm3` et `Δm3-o` (CDS/VizieR), la version exacte du masque, et l’accès aux mocks **`fullMC` et `MCfc`** avec identifiants de halo ; (b) proposer une collaboration sur leur *« future work »* (environnement grande échelle des CG DESI DR1 : confronter leur Fig. 5 `+10–15 %` et leur Table C.1 en $\sigma_v$ à `Control4C` + matrice d’isolement + MAGGIE via Gary). | Matthieu (+ Gary) → Eugenia | Accord de principe et accès aux tables de groupes + mocks |
 
 ---
@@ -88,7 +88,7 @@ Le brainstorming a montré que, dans la fenêtre commune SDSS (`94–219 kpc`, 4
 
 ## 5. Papier IV et suite — DESI séquentiel, mocks Córdoba et outils (2027+)
 
-Depuis le 11 décembre 2026, le Papier IV a son propre dépôt, CG_4, frère de CG_3. On y trouve le brouillon de pré-enregistrement (`CG_4/docs/preenregistrement_papier_IV_brouillon.md`), qui remplace cette section, le registre des analyses du Papier IV et une copie figée de ce plan. Le texte d'origine de cette section reste [au commit `2f1dce9`](https://github.com/MatthieuTricottet/CG_3/blob/2f1dce9/brainstorm/plan_action.md).
+Depuis le 11 décembre 2026, le Papier IV a son propre dépôt, [CG_4](https://github.com/MatthieuTricottet/CG_4), frère de CG_3. On y trouve le brouillon de pré-enregistrement ([`CG_4/docs/preenregistrement_papier_IV_brouillon.md`](https://github.com/MatthieuTricottet/CG_4/blob/main/docs/preenregistrement_papier_IV_brouillon.md)), qui remplace cette section, le [registre des analyses du Papier IV](https://github.com/MatthieuTricottet/CG_4/blob/main/docs/registre_analyses.md) et une [copie figée de ce plan](https://github.com/MatthieuTricottet/CG_4/blob/main/contexte/plan_action.md). Le texte d'origine de cette section reste [au commit `2f1dce9`](https://github.com/MatthieuTricottet/CG_3/blob/2f1dce9/brainstorm/plan_action.md).
 
 ---
 
@@ -123,6 +123,6 @@ Depuis le 11 décembre 2026, le Papier IV a son propre dépôt, CG_4, frère de 
 
 - [ ] Confirmer la soumission du **Papier II** en l’état (sans y ajouter GZ DESI).
 - [ ] Créer `docs/registre_analyses.md` et y inscrire le décompte aveugle DR1 + la référence SDSS transportable.
-- [ ] Valider avec **Gary** la note d’une page (Papier III + rôle de DR1) et trancher les 5 points **À FIXER** de `CG_4/docs/preenregistrement_papier_IV_brouillon.md`.
+- [ ] Valider avec **Gary** la note d’une page (Papier III + rôle de DR1) et trancher les 5 points **À FIXER** de [`CG_4/docs/preenregistrement_papier_IV_brouillon.md`](https://github.com/MatthieuTricottet/CG_4/blob/main/docs/preenregistrement_papier_IV_brouillon.md).
 - [ ] Contacter **Eugenia Díaz-Giménez** (après feu vert de Gary) pour les tables `Δm3`/`Δm3-o`, les mocks `fullMC`/`MCfc` et la collaboration sur l’environnement grande échelle dans DESI DR1.
 - [ ] Donner le feu vert pour la **Semaine 1 du Papier III** dans `src/cg3/` (gel des 764 cœurs parents et des 245 cœurs de la fenêtre commune incluant Lim 2050 et 3073).

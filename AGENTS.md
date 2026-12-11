@@ -3,7 +3,7 @@
 Read by Codex and Antigravity directly and by Claude Code through `CLAUDE.md`.
 
 - **Scope: Paper III only** (SDSS, z ≈ 0, frozen parent of 764 cores). Paper IV
-  (DESI, GAMA, pre-registration) lives in the sibling repository CG_4 since
+  (DESI, GAMA, pre-registration) lives in the sibling repository [CG_4](https://github.com/MatthieuTricottet/CG_4) since
   11 December 2026. Put nothing for Paper IV here: no script, value fragment,
   registry entry or document. CG_4 imports the `cg3` library and the frozen SDSS
   tables from this checkout, so keep `cg3` backward compatible and tested.

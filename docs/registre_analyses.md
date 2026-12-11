@@ -31,7 +31,7 @@ l'objet d'une nouvelle entrée qui renvoie à l'ancienne et en donne la raison.
 
 ### R-2026-27 — Transférée au dépôt CG_4 (Papier IV)
 
-Référence SDSS du test (iv) proposé pour le Papier IV, inscrite et exécutée le 11 décembre 2026 (commit `2f1dce9`). Le 11 décembre 2026, avec la séparation des papiers III et IV, l'entrée, son producteur `claude_centroid_dn4000` et ses valeurs sont passés dans le dépôt CG_4 (`CG_4/docs/registre_analyses.md`), où les mêmes valeurs ont été reproduites. Le texte d'origine reste [dans ce registre au commit `2f1dce9`](https://github.com/MatthieuTricottet/CG_3/blob/2f1dce9/docs/registre_analyses.md). Le numéro R-2026-27 n'est pas réattribué.
+Référence SDSS du test (iv) proposé pour le Papier IV, inscrite et exécutée le 11 décembre 2026 (commit `2f1dce9`). Le 11 décembre 2026, avec la séparation des papiers III et IV, l'entrée, son producteur `claude_centroid_dn4000` et ses valeurs sont passés dans le dépôt CG_4 ([`CG_4/docs/registre_analyses.md`](https://github.com/MatthieuTricottet/CG_4/blob/main/docs/registre_analyses.md)), où les mêmes valeurs ont été reproduites. Le texte d'origine reste [dans ce registre au commit `2f1dce9`](https://github.com/MatthieuTricottet/CG_3/blob/2f1dce9/docs/registre_analyses.md). Le numéro R-2026-27 n'est pas réattribué.
 
 ### R-2026-26 — $b/a$ en fonction du sSFR, et sSFR en fonction de la distance à la BGG et à l'isobarycentre, CG4 et Control4C (suite de R-2026-24 et R-2026-25)
 
@@ -174,7 +174,7 @@ Elles ne comptent comme inscrites qu'une fois complétées, datées et commitée
 
 #### R-2026-01 : transféré au dépôt CG_4 (Papier IV)
 
-Brouillon du décompte aveugle des quartets DESI DR1, préparatoire au Papier IV. Il est passé le 11 décembre 2026 dans `CG_4/docs/registre_analyses.md` ; texte d'origine [au commit `2f1dce9`](https://github.com/MatthieuTricottet/CG_3/blob/2f1dce9/docs/registre_analyses.md).
+Brouillon du décompte aveugle des quartets DESI DR1, préparatoire au Papier IV. Il est passé le 11 décembre 2026 dans [`CG_4/docs/registre_analyses.md`](https://github.com/MatthieuTricottet/CG_4/blob/main/docs/registre_analyses.md) ; texte d'origine [au commit `2f1dce9`](https://github.com/MatthieuTricottet/CG_3/blob/2f1dce9/docs/registre_analyses.md).
 
 #### R-2026-02 : amplitude SDSS de référence sous les définitions transportables
 
@@ -218,7 +218,7 @@ soit leur usage dans le manuscrit. Leurs chiffres sont dans `paper/values/`.
 | `claude_tour2_effectifs_gama_desi` | Claude | effectifs de la case « voisin externe seul » dans GAMA et DESI |
 | `claude_tour3_derniere_passe` | Claude | pente de détection H I à composition fixée ; gradient d'ellipticité |
 | `claude_tour4_callen_desi` | Claude | DESI DR1 : effectifs attendus, puissance, plan séquentiel |
-| `claude_tour4_preenregistrement_plan` | Claude | chiffres de conception du pré-enregistrement du papier IV (dans CG_4 depuis le 11 décembre 2026) |
+| `claude_tour4_preenregistrement_plan` | Claude | chiffres de conception du pré-enregistrement du papier IV (dans [CG_4](https://github.com/MatthieuTricottet/CG_4/blob/main/design/tour4_preenregistrement_plan.py) depuis le 11 décembre 2026) |
 | `codex_pilote_morphologie` | Codex | contrastes E/S0/tardif appariés ; gradient E/S0 dans `Control4C` |
 | `codex_tour2` | Codex | interaction ellipticité × activité ; isolement parent-first, quatre cases |
 | `codex_audit_plan` | Codex | borne optique calibrée $\Delta_Y/A$ ; H I en vitesse héliocentrique |

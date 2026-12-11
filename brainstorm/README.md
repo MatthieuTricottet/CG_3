@@ -6,7 +6,7 @@
 * [`plan_action.md`](plan_action.md) : le plan d'action qui en est issu
   (papier III, préparation du papier IV, règles du projet).
 
-Le Papier IV a quitté ce dépôt le 11 décembre 2026 pour le dépôt frère CG_4
+Le Papier IV a quitté ce dépôt le 11 décembre 2026 pour le dépôt frère [CG_4](https://github.com/MatthieuTricottet/CG_4)
 (pré-enregistrement, idées, registre et scripts de conception, dont
 `tour4_preenregistrement_plan.py`). Le brainstorm et le plan restent ici comme
 archive commune ; CG_4 en garde une copie figée.
