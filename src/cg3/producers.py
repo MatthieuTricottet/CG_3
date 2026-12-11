@@ -185,9 +185,6 @@ PRODUCERS: tuple[Producer, ...] = (
              output=_txt(CLAUDE_DIR / "tour4_callen_desi.py"),
              inputs=(paths.WP0_GALAXIES_MASTER, paths.WP0_FETCHED / "ls_dr9_tractor.csv"),
              description="DESI DR1 (Callen et al.): expected quartets, power, sequential design, resolution."),
-    Producer("claude_tour4_preenregistrement_plan", "claude", CLAUDE_DIR / "tour4_preenregistrement_plan.py",
-             output=_txt(CLAUDE_DIR / "tour4_preenregistrement_plan.py"), inputs=(paths.WP0_GALAXIES_MASTER,),
-             description="Design numbers of the Paper IV pre-registration (boundaries, power, Holm weights)."),
     Producer("codex_parent_census", "codex", paths.ANALYSES_DIR / "parent_census.py",
              inputs=(paths.PARENT_CORES, paths.PARENT_SATELLITES, paths.PARENT_ATTRITION, paths.PARENT_ISOLATION,
                      paths.WP0_QUARTETS_MASTER, paths.WP0_GALAXIES_MASTER),
@@ -290,18 +287,6 @@ PRODUCERS: tuple[Producer, ...] = (
                      paths.WP0_FETCHED / "sdss_photo_shape.csv",
                      paths.PAPER2_DATA / "CG4_Groups.csv", paths.PAPER2_DATA / "Control4C_Groups.csv"),
              description="R-2026-26: exploratory b/a vs sSFR and sSFR vs distance to the BGG and isobarycentre."),
-    Producer("claude_centroid_dn4000", "claude", paths.ANALYSES_DIR / "centroid_dn4000.py",
-             output=_txt(paths.ANALYSES_DIR / "centroid_dn4000.py"),
-             inputs=(paths.PARENT_CORES, paths.PARENT_SATELLITES, paths.PARENT_GALAXIES,
-                     paths.TRACTOR_PARENT, paths.PAPER2_DATA / "galspecindx_dr12.csv",
-                     paths.WP0_FETCHED / "sdss_photo_shape.csv",
-                     paths.PAPER2_DATA / "CG4_Groups.csv", paths.PAPER2_DATA / "Control4C_Groups.csv"),
-             description="R-2026-27: SDSS Dn4000 reference of the proposed Paper IV test (iv) (EMI and SE)."),
-    # Paper IV design (round 5, 11 Dec 2026); reads the R-2026-27 fragment, so it runs after it.
-    Producer("claude_tour5_test_iv_puissance", "claude", CLAUDE_DIR / "tour5_test_iv_puissance.py",
-             output=_txt(CLAUDE_DIR / "tour5_test_iv_puissance.py"),
-             inputs=(paths.WP0_GALAXIES_MASTER, paths.VALUES_DIR / "claude_centroid_dn4000.tex"),
-             description="Design numbers of the proposed Paper IV test (iv): fibre apertures, four-test power."),
 )
 
 

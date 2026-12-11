@@ -1,7 +1,7 @@
 # Plan d’action — Poursuite de la série *Compact Groups* (Papier III, Papier IV et suite)
 
 **Date :** 4 décembre 2026  
-**Source :** consensus des quatre tours du brainstorming ([`brainstorm.md`](brainstorm.md), 30 novembre – 4 décembre 2026 : Matthieu, Codex, Claude, Gemini, Qwen), intégrant le catalogue DESI DR1 de Callen, Díaz-Giménez & Zandivarez (2026, [`arXiv:2612.04297`](https://arxiv.org/abs/2612.04297)) et le brouillon de pré-enregistrement ([`../docs/preenregistrement_papier_IV_brouillon.md`](../docs/preenregistrement_papier_IV_brouillon.md)).
+**Source :** consensus des quatre tours du brainstorming ([`brainstorm.md`](brainstorm.md), 30 novembre – 4 décembre 2026 : Matthieu, Codex, Claude, Gemini, Qwen), intégrant le catalogue DESI DR1 de Callen, Díaz-Giménez & Zandivarez (2026, [`arXiv:2612.04297`](https://arxiv.org/abs/2612.04297)) et le brouillon de pré-enregistrement (`CG_4/docs/preenregistrement_papier_IV_brouillon.md`).
 
 ---
 
@@ -33,7 +33,7 @@ Le brainstorming a montré que, dans la fenêtre commune SDSS (`94–219 kpc`, 4
 |---|---|---|---|
 | **0.1** | **Soumettre le Papier II tel quel** (au plus une phrase en conclusion annonçant le test d’interaction dans le Papier III ; ne pas y ajouter GZ DESI avant validation de la transportabilité de $A$). | Matthieu (+ Gary) | Manuscrit soumis |
 | **0.2** | **Ouvrir `docs/registre_analyses.md`** dans le dépôt git `CG_3`. Y inscrire immédiatement les deux premières entrées autorisées : (a) décompte aveugle des quartets DESI DR1 sur tables de groupes seules ; (b) recalcul unique de l’amplitude SDSS de référence sous les définitions transportables ($D_n4000 \ge 1{,}6$, $R_e \ge 1{,}85\,$kpc). | Matthieu | `docs/registre_analyses.md` commité |
-| **0.3** | **Envoyer une note d’une page à Gary Mamon** résumant le périmètre du Papier III (2 branches, critère go/no-go de semaine 4), le rôle de DESI DR1 (calibration + A1 + raccord descriptif, pas de test autonome) et les **5 décisions « À FIXER »** du brouillon [`../docs/preenregistrement_papier_IV_brouillon.md`](../docs/preenregistrement_papier_IV_brouillon.md) : lieu/mode d’horodatage (OSF sous embargo + SHA-256 + commit git), EMI (+5 pts, +8 pts, −0,05), fonction de dépense (Hwang–Shih–DeCani $\gamma = -2$ par défaut) et poids (`1/3` chacun vs `1/4, 1/4, 1/2`), seuils de classe lisse GZ DESI (`0,8`), et choix classe lisse vs S0 pour le test (i). | Matthieu → Gary | Feu vert de Gary sur le Papier III et les paramètres du pré-enregistrement |
+| **0.3** | **Envoyer une note d’une page à Gary Mamon** résumant le périmètre du Papier III (2 branches, critère go/no-go de semaine 4), le rôle de DESI DR1 (calibration + A1 + raccord descriptif, pas de test autonome) et les **5 décisions « À FIXER »** du brouillon `CG_4/docs/preenregistrement_papier_IV_brouillon.md` : lieu/mode d’horodatage (OSF sous embargo + SHA-256 + commit git), EMI (+5 pts, +8 pts, −0,05), fonction de dépense (Hwang–Shih–DeCani $\gamma = -2$ par défaut) et poids (`1/3` chacun vs `1/4, 1/4, 1/2`), seuils de classe lisse GZ DESI (`0,8`), et choix classe lisse vs S0 pour le test (i). | Matthieu → Gary | Feu vert de Gary sur le Papier III et les paramètres du pré-enregistrement |
 | **0.4** | **Contacter Córdoba (Eugenia Díaz-Giménez, Ariel Zandivarez, Ailen Callen)** après accord de Gary, en s’appuyant sur `arXiv:2612.04297` : (a) demander les tables complètes `Δm3` et `Δm3-o` (CDS/VizieR), la version exacte du masque, et l’accès aux mocks **`fullMC` et `MCfc`** avec identifiants de halo ; (b) proposer une collaboration sur leur *« future work »* (environnement grande échelle des CG DESI DR1 : confronter leur Fig. 5 `+10–15 %` et leur Table C.1 en $\sigma_v$ à `Control4C` + matrice d’isolement + MAGGIE via Gary). | Matthieu (+ Gary) → Eugenia | Accord de principe et accès aux tables de groupes + mocks |
 
 ---
@@ -88,32 +88,7 @@ Le brainstorming a montré que, dans la fenêtre commune SDSS (`94–219 kpc`, 4
 
 ## 5. Papier IV et suite — DESI séquentiel, mocks Córdoba et outils (2027+)
 
-Le protocole complet est détaillé dans [`../docs/preenregistrement_papier_IV_brouillon.md`](../docs/preenregistrement_papier_IV_brouillon.md).
-
-### 5.1. Travaux préparatoires autorisés avant dépôt du pré-enregistrement
-1. **Décompte aveugle DESI DR1** (tables de groupes seules de Callen `Δm3` / `Δm3-o` + catalogue d’hôtes BGS DR1 de Williams, Tinker et al. 2026) : compter successivement $N = 4$, 4 spectres (excluant redshifts imputés/photo-$z$), coupe BGG harmonisée ($M_r - 5\log h \le -20{,}97$, cosmologie $h = 0{,}678, \Omega_m = 0{,}308$, convention K/évolution unifiée avec SDSS), coquille indépendante $0{,}0452 < z_{\rm BGG} \le 0{,}0969$, fenêtre `94–219 kpc`, `COV_FLAG = H`, et recouvrement réel des masques + disque d’isolement $3\theta_G$. *(Estimation actuelle : ~75–90 CG4 utilisables en DR1, ~17–45 en `H` seul ; ~47 % du volume en GZ DESI à $r < 19$.)*
-2. **Test de dégradation d’images SDSS → $z = 0{,}09$** : confirmer le seuil de taille physique $R_e \ge 1{,}85\,$kpc (1″ à $z = 0{,}097$) et quantifier le bruit de mesure supplémentaire sur `e_Tractor` et GZ DESI.
-3. **Recalcul unique de référence sur SDSS** (inscrit au registre) sous les définitions transportables ($D_n4000 \ge 1{,}6$, $R_e \ge 1{,}85\,$kpc, $M_r \le -19{,}31$).
-
-### 5.2. Trois rôles distincts de DESI DR1 (`Callen et al. 2026`)
-1. **Calibration dans les mocks Córdoba (`fullMC` et `MCfc`) :** exécuter exactement le même code `Control4C`, l’étiquette CG4 et `P30` dans les deux mocks pour mesurer par hôte : perte du 4e membre, remplacement de membre, voisin d’isolement perdu, biais sur $N_{\rm elig}$ selon `N_tile` (complétude 48 / 76 / 89 / 96 % pour `N_tile = 1..4`), perte de compagnons `P30` (`16–19″` dans la fenêtre de collision de `72″`), et **matrice de migration entre les 4 cases d’isolement** sous plusieurs lignes de visée.
-2. **Raccord descriptif (figure commune avec Córdoba) :** sur les *mêmes satellites* de quartets CG4 DR1, comparer sur une même figure le contraste face au témoin général de Callen (Fig. 5 sur `D_n4000` et pente en $\sigma_v$ Table C.1) versus face aux cœurs `Control4C` — chiffrant directement ce que change le témoin à population CG identique.
-3. **Analyse intermédiaire A1** du plan séquentiel (après dépôt du pré-enregistrement et revue aveugle des bras). **DR1 n’est pas un test confirmatoire autonome** (puissance ~22 % à l’EMI).
-
-### 5.3. Protocole confirmatoire séquentiel (`A1 = DR1 → A2 = DR2 → A3 = relevé final`)
-- **3 tests primaires unilatéraux**, risque familial $\alpha = 2{,}5\,\%$ (Holm graphique, dépense de $\alpha$ **Hwang–Shih–DeCani $\gamma = -2$**, frontières indicatives `z > 3,28 / 2,98 / 2,46` à $t = 0{,}17 / 0{,}45 / 1$, règle de futilité non contraignante si puissance conditionnelle < 10 %) :
-  - **(i) Morphologie :** excès de satellites lisses GZ DESI (`smooth ≥ 0,8`, $M_r \le -19{,}31$) dans CG4 vs `Control4C` à 150 kpc (`94–219 kpc`, régression logistique + bootstrap d’hôtes ; **EMI = +5 pts**, ~485 CG4 pour 80 % sous $\alpha/3$).
-  - **(ii) Isolement externe :** excès de satellites lisses dans les cœurs « voisin externe seul » vs « interne seul » (`R_ij ≤ 450 kpc`, $N_{\rm elig} \ge 5$, OLS + HC3 ; **EMI = +8 pts**, ~224 cœurs).
-  - **(iii) Structure des satellites âgés :** interaction `Q:CG4` sur `e_Tractor` (`SER/DEV/EXP`, $R_e \ge 1{,}85\,$kpc, $Q = [D_n4000 \ge 1{,}6]$, contrôlant $R_{\rm BGG}$, `N_tile` et les 7 covariables ; **EMI = −0,05**, ~682 CG4 sous poids égaux ; passer aux poids `1/4, 1/4, 1/2` remonte sa puissance finale de 56 à 64 %).
-- **Revue aveugle des bras à chaque étape** (galaxies poolées ou étiquettes permutées) : vérifier attrition, `N_tile`, types Tractor (`REX` vs `SER/DEV/EXP`) et résolution avant tout dévoilement.
-- **Analyses secondaires déclarées (non confirmatoires) :** queue des disques plats ($e > 0{,}5$), branche triplets ($N = 3$) séparée des quartets, extension $\Delta m = 2$ ($z \le 0{,}15$), sensibilité aux appartenances **MAGGIE**, suivi des mêmes `TARGETID` entre DR1 et DR2 pour mesurer empiriquement la migration d’étiquette due aux nouveaux spectres.
-- **Attente de publication :** un Papier IV sur **DR2** rendra compte d’une analyse intermédiaire A2 (puissance 12–25 % à l’EMI, sauf effet fort) + raccord Córdoba + mocks ; la réponse confirmatoire définitive à l’EMI viendra de **A3 (relevé DESI final)**.
-
-### 5.4. Pistes transversales en parallèle (2027+)
-- **GAMA :** calibration empirique de la complétude des quartets en fonction de la séparation angulaire et du nombre de passages (profondeur comparable à DESI mais complétude > 98 % sans trou de collision à 55″/72″).
-- **MAGGIE (via Gary) :** remplacer les affectations binaires par des probabilités continues $P_{\text{même halo}}$ et tester la sensibilité de la matrice d’isolement à l’algorithme de groupes.
-- **Simulations hydrodynamiques (TNG300 / MTNG740) :** chronologie orbitale (temps depuis l’infall, péricentres satellite–satellite, évolution de l’épaisseur du disque) et $P(\text{réel}\mid\text{observables})$ en complément des cônes de lumière SAM de Córdoba.
-- **Régime ultra-compact `< 94 kpc` :** complétion spectroscopique bas-$z$ (union SDSS $\cup$ DESI $\cup$ GAMA $\cup$ LAMOST à $z < 0{,}0452$) pour récupérer les paires perdues sous 55″.
+Depuis le 11 décembre 2026, le Papier IV a son propre dépôt, CG_4, frère de CG_3. On y trouve le brouillon de pré-enregistrement (`CG_4/docs/preenregistrement_papier_IV_brouillon.md`), qui remplace cette section, le registre des analyses du Papier IV et une copie figée de ce plan. Le texte d'origine de cette section reste [au commit `2f1dce9`](https://github.com/MatthieuTricottet/CG_3/blob/2f1dce9/brainstorm/plan_action.md).
 
 ---
 
@@ -148,6 +123,6 @@ Le protocole complet est détaillé dans [`../docs/preenregistrement_papier_IV_b
 
 - [ ] Confirmer la soumission du **Papier II** en l’état (sans y ajouter GZ DESI).
 - [ ] Créer `docs/registre_analyses.md` et y inscrire le décompte aveugle DR1 + la référence SDSS transportable.
-- [ ] Valider avec **Gary** la note d’une page (Papier III + rôle de DR1) et trancher les 5 points **À FIXER** de [`../docs/preenregistrement_papier_IV_brouillon.md`](../docs/preenregistrement_papier_IV_brouillon.md).
+- [ ] Valider avec **Gary** la note d’une page (Papier III + rôle de DR1) et trancher les 5 points **À FIXER** de `CG_4/docs/preenregistrement_papier_IV_brouillon.md`.
 - [ ] Contacter **Eugenia Díaz-Giménez** (après feu vert de Gary) pour les tables `Δm3`/`Δm3-o`, les mocks `fullMC`/`MCfc` et la collaboration sur l’environnement grande échelle dans DESI DR1.
 - [ ] Donner le feu vert pour la **Semaine 1 du Papier III** dans `src/cg3/` (gel des 764 cœurs parents et des 245 cœurs de la fenêtre commune incluant Lim 2050 et 3073).

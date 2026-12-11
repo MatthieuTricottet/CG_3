@@ -10,6 +10,11 @@ three language models (Claude, Codex, Gemini), held from 30 November to
 4 December 2026: see [`brainstorm/brainstorm.md`](brainstorm/brainstorm.md) and the
 plan of action [`brainstorm/plan_action.md`](brainstorm/plan_action.md).
 
+Paper IV (DESI, GAMA) has its own repository, CG_4, a sibling of this one, since
+11 December 2026: its pre-registration draft, analysis registry and design scripts
+are there. CG_4 imports the `cg3` library and the frozen SDSS tables from this
+checkout; nothing for Paper IV is added here.
+
 ## Layout
 
 ```
@@ -24,7 +29,7 @@ CG_3/
 ├── data/               input tables (see data/README.md for provenance)
 ├── paper/              A&A manuscript: paper.tex, sections/, references.bib
 │   └── values/         numbers written by the pipeline (\defval fragments, versioned)
-├── docs/               architecture, analysis registry, Paper IV pre-registration draft
+├── docs/               architecture, analysis registry, scientific audit
 ├── references/         articles used during the brainstorm (PDFs not versioned)
 └── output/             logs and compiled PDF (not versioned)
 ```
