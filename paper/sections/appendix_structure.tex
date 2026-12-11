@@ -1,15 +1,16 @@
-\section{Exploratory structural diagnostics}
+\section{Structural diagnostics of satellites}
 \label{sec:structure}
 
-All analyses in this section are explicitly \emph{exploratory}. They examine satellite
-projected ellipticities, S\'ersic indices, and E/S0/late morphological gradients to test
-whether compact-group satellites show structural differences beyond global early-type
-fractions, and to motivate hypotheses for the proposed Paper~IV tests.
+All analyses in this appendix are \emph{exploratory}. They examine the projected ellipticities
+and S\'ersic indices of satellites to test whether compact-group satellites differ in
+structure beyond their early-type fractions, and they motivated the third contrast proposed
+for Paper~IV (Sect.~\ref{sec:outlook}). The main window result does not survive a correction
+for having selected the most significant of several definitions (Sect.~\ref{sec:structure_window}).
 
 \subsection{Rounder quenched satellites in the common window}
 \label{sec:structure_window}
 
-During the exploratory multi-wavelength pilot, crossing two ellipticity measures (Legacy
+In the pilot analyses (Sect.~\ref{sec:stats}), crossing two ellipticity measures (Legacy
 Surveys DR9 Tractor and SDSS de~Vaucouleurs fits) with four activity or morphology definitions
 indicated that quenched satellites ($\log_{10}(\mathrm{sSFR}/\mathrm{yr}^{-1})<-11$) in
 \cgfour{} quartets are systematically rounder than those in \controlfour{} cores. Because
@@ -37,14 +38,15 @@ definition transportable to DESI ($D_n4000\ge1.6$, $R_e\ge1.85\kpc$, $M_r\le-19.
 covariate slopes shared by old and young satellites, the old-satellite contrast becomes
 \val{striso_desi_ref_old_cg_e_pm} and the interaction \val{striso_desi_ref_int_e_pm}
 (consistent with the pilot SDSS-shape check, \val{int_edev_old_diff_pm}). Letting every slope
-differ between old and young satellites and adding $\log(\theta_{\rm nn}/\theta_G)$, as proposed
-for Paper~IV (Sect.~\ref{sec:outlook}), gives \val{desib_c3_eps_old_pm} and
+differ between old and young satellites and adding $\log(\theta_{\rm nn}/\theta_G)$
+(Sect.~\ref{sec:isolation}), as proposed for Paper~IV, gives \val{desib_c3_eps_old_pm} and
 \val{desib_c3_eps_int_pm} on the same satellites. The three interaction intervals overlap, so
-these data do not show whether the rounding weakens under the transportable definition. Second, a winner's-curse sensitivity
-calculation conditioning on selecting a nominally significant contrast from multiple shape
-and activity definitions shrinks the rounding amplitude $|\Delta e|$ to
-\val{anomaly_cond_median_pm}. This amplitude measures how much rounder quenched \cgfour{}
-satellites are, so it is positive when the signed contrasts above are negative.
+these data do not show whether the rounding weakens under the transportable definition. Second, the contrast was singled out as the most significant of several shape and activity
+definitions. Conditioning on that selection (a winner's-curse correction) shrinks the rounding
+amplitude $|\Delta e|$ to \val{anomaly_cond_median_pm}, consistent with no rounding at all.
+This amplitude measures how much rounder quenched \cgfour{} satellites are, so it is positive
+when the signed contrasts above are negative. We therefore do not count the rounding among our
+results.
 
 \begin{table*}[t]
 \caption{Exploratory DR9 Tractor ellipticity ($e_{\rm Tractor}$) and S\'ersic ($n_s$)
@@ -82,13 +84,13 @@ $\log N_{\rm elig}$, $\log M_{180}$, and $z$, with 95\% intervals from 3999 join
 physical-host bootstrap draws (\val{striso_iso_bin_fail} singular draws). ``Clean'' requires
 $\texttt{fracflux\_r}<0.05$. DESI-transportable uses $D_n4000\ge1.6$, $R_e\ge1.85\kpc$, and
 $M_r\le-19.31$; the free-slope row lets every slope differ between old and young satellites
-and adds $\log(\theta_{\rm nn}/\theta_G)$ (Table~\ref{tab:desi_baselines}).}
+and adds $\log(\theta_{\rm nn}/\theta_G)$, as proposed for Paper~IV.}
 \end{table*}
 
 \subsection{Does core isolation explain satellite rounding?}
 \label{sec:structure_isolation}
 
-In ordinary \controlfour{} cores (\val{shape_quenched_n} quenched satellites in the pilot),
+In ordinary \controlfour{} cores (\val{shape_quenched_n} quenched satellites in the pilot analyses),
 SDSS ellipticity showed no dependence on $\Rij$ (\val{shape_quenched_slope_pm} per dex), but a clear inward rounding gradient with distance to the BGG
 (\val{shape_quenched_rbgg_slope_pm} per dex). To test whether
 core isolation itself drives rounder quenched satellites at fixed $R_{\rm BGG}$ and $\Rij$, we
@@ -125,7 +127,7 @@ a deep-learning classification is limited by sample size (Appendix~\ref{sec:stru
 \begin{figure}[t]
 \centering
 \begin{tikzpicture}
-\begin{axis}[width=.70\columnwidth,height=6.2cm,axis x line*=bottom,axis y line*=left,
+\begin{axis}[width=.45\textwidth,height=6.2cm,axis x line*=bottom,axis y line*=left,
   xmin=-0.16,xmax=0.14,ymin=-0.7,ymax=7.1,
   xtick={-0.15,-0.10,-0.05,0,0.05,0.10},
   xticklabels={$-0.15$,$-0.10$,$-0.05$,$0$,$0.05$,$0.10$},

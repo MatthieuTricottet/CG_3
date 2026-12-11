@@ -12,8 +12,10 @@
 % isolation), R-2026-14 (origin of P30 excess), and R-2026-15/16 (missing redshifts).
 % R-2026-17 (GZ DESI sub-votes) and R-2026-18 (DESI-transportable SDSS baselines).
 % R-2026-19 compares internal slow pairs in the overlapping historical CG4 and all-parent samples.
-% Specifications of R-2026-07 to -13, -17 and -18 entered version control together with
-% their results. R-2026-11 is descriptive. All are exploratory.
+% R-2026-20 to -22 rebuild the cores with recovered redshifts and describe the external-only cores.
+% R-2026-23 counts internal slow pairs outside the primary optical sample (descriptive).
+% Specifications of R-2026-07 to -13, -17, -18 and -20 to -23 entered version control
+% together with their results. R-2026-11 is descriptive. All are exploratory.
 
 \documentclass{aa}
 
@@ -69,37 +71,34 @@
   \date{Received ...; accepted ...}
 
 \abstract
-  {Small projected separations select either interacting systems or dense cores of larger
-   groups. Equally compact ordinary cores test whether compact-group selection isolates
-   enhanced interactions, gas stripping, or structural change.}
-  {We test how control definition shapes the isolation diagnostic, calibrate Galaxy Zoo DESI
-   disturbance scores, and compare close-companion rates and quartet neutral-hydrogen (\HI)
-   content at fixed core size.}
-  {We form one core per Sloan Digital Sky Survey (SDSS) host before matching compact-group
-   labels by four-member identity. We calibrate disturbance scores with spectroscopic pairs and
-   appearance-matched velocity-discordant neighbours, rebuild cores with recovered redshifts,
-   and analyse ALFALFA~$\alpha.100$ and FASHI~DR2 separately with left-censored Tobit models.}
-  {Restoring cores excluded by the historical control shifts the isolated-minus-non-isolated
-   satellite E-fraction contrast from \val{iso_frozen_control} to \val{iso_frozen_parent}
-   points (paired shift \val{parent_minus_control_iso_pm} points). Velocity-discordant
-   projections raise the disturbance score by \val{optc_all_proj_pm} points, while matched
-   slow pairs differ from projections by \val{optc_vis_slow_delta_pm} points. In the $94$--$219\kpc$
-   window (\val{census_window_cg_cores} compact quartets, \cgfour{};
-   \val{census_window_control_cores} ordinary cores, \controlfour{}), the adjusted
-   \cgfour{}$-$\controlfour{} slow-pair excess (\val{optc_win_freq_pm} points) lies among
-   quartet members (\val{p30o_lim_cg_core_level} vs \val{p30o_lim_ctrl_core_level}).
-   Comparing all \val{acp_cg_n} historical quartets with all \val{acp_all_n} window cores
-   gives \val{acp_inclusive_pm} points, and \val{rcp_fixed_diff_pm} points with a uniform
-   photometric pair definition after rebuilding the cores with recovered redshifts.
-   Catalogue-based \HI{} contrasts are consistent with zero (\val{hic_alf_tobit_cg_delta_pm}\,dex
-   ALFALFA; \val{hic_fas_tobit_cg_delta_pm}\,dex FASHI~DR2), and the \HI{} deficit of more
-   compact cores loses significance at fixed halo mass.}
-  {Control exclusion amplified the Paper~II isolation paradox. Projection sensitivity prevents
-   composite disturbance scores from measuring the interacting fraction; the disturbance share
-   of non-merger votes is a candidate tracer to validate. The exact-match close-pair excess lies
-   among quartet members, but inclusive comparisons are consistent with zero, leaving the
-   interacting share open. The FASHI~DR2 lower endpoint (\val{hic_fas_tobit_cg_delta_lo}\,dex)
-   assumes a single-source limit; larger DESI samples are needed for residual contrasts.}
+  {Compact groups have long been regarded as sites of frequent strong encounters and gas
+   stripping, but most lie in the cores of ordinary groups. Comparing them with ordinary cores of
+   the same projected size tests whether their selection isolates anything physically special.}
+  {We test whether SDSS compact quartets differ from equally compact ordinary group cores in
+   close companions, image disturbance, and atomic gas, using observables calibrated in the same
+   data, and how the definition of the control shaped the isolation result of our previous
+   paper.}
+  {We form one core per Sloan Digital Sky Survey (SDSS) group (\val{census_cores} hosts) before
+   matching compact-group labels by four-member identity, and compare
+   \val{census_window_cg_cores} compact quartets with \val{census_window_control_cores} ordinary
+   cores in the common size range. We calibrate the Galaxy Zoo DESI disturbance score with
+   spectroscopic pairs and velocity-discordant projections of matched appearance, model the
+   selection in non-interacting triaxial haloes, and analyse ALFALFA and FASHI~DR2 neutral
+   hydrogen (\HI{}) separately with censored regression.}
+  {At fixed core size, compact quartets show no excess of image disturbance and no
+   catalogue-based \HI{} deficit (\val{hic_fas_tobit_cg_delta_pm}\,dex in FASHI~DR2). The
+   disturbance score already rises by \val{optc_all_proj_pm} points for chance projections, and
+   physical pairs and projections of matched appearance score alike. Compact-quartet satellites
+   more often have a slow companion within $30\kpc$ (\val{optc_win_freq_pm} points), all of it
+   among quartet members, but the \val{p30o_toy_p30_core} points that selection alone produces
+   lie within this interval and within that of a comparison with all cores of the same size.
+   Restoring the cores excluded by the historical control shifts the isolation contrast of our
+   previous paper by \val{parent_minus_control_iso} points.}
+  {At fixed core size, compact-group selection does not isolate a detectably distinct phase of
+   strong interaction or gas depletion in the SDSS. Composite disturbance scores respond to
+   apparent proximity and cannot measure the interacting fraction. Separating a modest physical
+   excess of close pairs from selection requires an independent sample about ten times larger,
+   such as the DESI Bright Galaxy Survey.}
 
 \keywords{galaxies: groups: general -- galaxies: interactions -- galaxies: evolution --
           galaxies: structure -- methods: statistical}
@@ -108,11 +107,11 @@
 
 \input{sections/introduction}
 \input{sections/data}
-\input{sections/optical}
-\input{sections/hi}
-\input{sections/isolation}
-\input{sections/structure}
 \input{sections/selection}
+\input{sections/isolation}
+\input{sections/disturbance}
+\input{sections/companions}
+\input{sections/hi}
 \input{sections/outlook}
 \input{sections/conclusions}
 
@@ -138,6 +137,7 @@
 \onecolumn
 \begin{appendix}
 \input{sections/appendix_membership}
+\input{sections/appendix_structure}
 \input{sections/appendix_exploratory}
 \end{appendix}
 

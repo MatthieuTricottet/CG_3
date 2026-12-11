@@ -1,0 +1,149 @@
+\section{Close companions in compact and ordinary cores}
+\label{sec:companions}
+
+Spectroscopic close pairs measure the incidence of nearby companions directly. We compare it in
+compact quartets and ordinary cores with two comparisons that answer different questions
+(Sects.~\ref{sec:p30_excess}--\ref{sec:all_core_pairs}), then confront both with the level that
+selection alone produces (Sect.~\ref{sec:p30_selection}).
+
+\subsection{Slow companions in the exact-match window}
+\label{sec:p30_excess}
+
+In the exact-match common window (\val{opt_hosts} hosts; \val{opt_cg_n} \cgfour{} and
+\val{opt_control_n} \controlfour{} satellites with a spectroscopic redshift, a stellar mass, and
+a GZ DESI score), a slow companion is found for \val{opt_cg_p30}/\val{opt_cg_n} compact-quartet
+satellites and \val{opt_control_p30}/\val{opt_control_n} control satellites. With the
+covariates of Sect.~\ref{sec:score_response}, the adjusted \cgfour{}~$-$~\controlfour{} excess
+in P30 frequency is \val{opt_frequency_pm} percentage points. The redshift-completed classes
+raise the counts to \val{optc_win_cg_p30}/\val{optc_win_cg_n} and
+\val{optc_win_ctrl_p30}/\val{optc_win_ctrl_n} and the excess to \val{optc_win_freq_pm} points.
+Counting the \val{optc_win_noz30_n} neighbours still without a redshift as slow companions
+gives \val{optc_win_freq_allphot_pm} points (Table~\ref{tab:optical}).
+
+The disturbance score does not differ between the samples ($\Delta_Y=\val{opt_score_pm}$
+points), and this null does not contradict the companion excess. If every additional
+slow-pair satellite carried the full increment $A_{\rm slow}$, the excess alone would raise the
+mean \cgfour{} score by \val{p30o_lim_expected_dy} points (\val{p30o_comp_expected_dy} with
+completed redshifts), well inside the interval on $\Delta_Y$. The non-merger disturbance share
+of Sect.~\ref{sec:subvotes} behaves the same way: \val{gzsv_win_cg_dist_cf_pm} points, against
+\val{gzsv_expected_win_dist_cf} expected from the excess.
+
+\subsection{Companions inside and outside the quartet}
+\label{sec:p30_origin}
+
+The companion search covers the whole catalogue, including the BGG and the two other
+satellites of the same core. At fixed $\Rij$, the compact-group criteria could favour quartets
+that contain a tight pair, so we registered a decomposition of the excess before computing it.
+In the Lim-only classes, the nearest slow companion is another member of the same core for
+\val{p30o_lim_cg_core} of the \val{p30o_lim_cg_p30} \cgfour{} P30 satellites, against
+\val{p30o_lim_ctrl_core} of \val{p30o_lim_ctrl_p30} in \controlfour{}, where the other
+\val{p30o_lim_ctrl_host} are galaxies of the same Lim host (\val{p30o_comp_cg_core} of
+\val{p30o_comp_cg_p30} and \val{p30o_comp_ctrl_core} of \val{p30o_comp_ctrl_p30} with
+completed redshifts). Removing the other core members from the candidate neighbours, with the
+same models and bootstrap draws, leaves \val{p30o_lim_nomember_freq_pm} points (Lim only) and
+\val{p30o_comp_nomember_freq_pm} points (completed). The excess therefore lies inside the
+quartets: slow pairs between core members involve \val{p30o_lim_cg_core_level} of \cgfour{}
+satellites and \val{p30o_lim_ctrl_core_level} of \controlfour{} satellites, whereas slow
+companions from outside the core occur at similar rates in both arms.
+
+The \val{p30s_candidates} photometric neighbours still without a redshift each affect a
+different satellite. The adjusted difference is a weighted sum of the satellite indicators, so
+assigning a slow companion to every uncertain satellite with a negative (positive) weight gives
+the lowest (highest) possible difference: \val{p30s_all_low} to \val{p30s_all_high} points for
+all companions and \val{p30s_external_low} to \val{p30s_external_high} points for companions
+outside the quartet. Recomputing both extrema in each host resample, the 2.5th percentile of
+the minimum and the 97.5th percentile of the maximum span \val{p30s_all_boot_low} to
+\val{p30s_all_boot_high} and \val{p30s_external_boot_low} to \val{p30s_external_boot_high}
+points. The positive total excess thus survives every classification of the candidates in this
+sample, but not every resample. A registered search of the SDSS and DESI~DR1 archives found no
+spectrum for the three candidates that would narrow these ranges most.
+
+The primary optical sample is not neutral for close pairs. It requires a stellar mass and a
+GZ DESI score (Table~\ref{tab:attrition}), which close neighbours plausibly lack more often
+because they are blended in the images or have no SDSS fibre spectrum. Counting every satellite
+with a slow companion among the other members of its core (the definition of
+Sect.~\ref{sec:all_core_pairs}), \val{pattr_cg_unmeas_pos} of the \val{pattr_cg_unmeas_n}
+\cgfour{} satellites and \val{pattr_ctrl_unmeas_pos} of the \val{pattr_ctrl_unmeas_n}
+\controlfour{} satellites outside the primary sample have one (\val{pattr_cg_unmeas_rate} and
+\val{pattr_ctrl_unmeas_rate}), against \val{pattr_cg_meas_rate} and \val{pattr_ctrl_meas_rate}
+inside it (the latter includes one satellite whose nearest slow companion lies outside its
+core). The requirement removes \val{pattr_ctrl_removed_share} of the \controlfour{} satellites
+in internal slow pairs and \val{pattr_cg_removed_share} of the \cgfour{} ones. Because it lowers
+both rates, the raw difference changes little (\val{pattr_diff_all} points over all satellites,
+\val{pattr_diff_meas} over the primary sample), but the internal-pair rates of the primary
+sample underestimate those of all satellites, most strongly in \controlfour{}. This descriptive
+count was documented after an exploratory calculation.
+
+\subsection{Historical compact quartets and all cores of the same size}
+\label{sec:all_core_pairs}
+
+The exact-match contrast answers a narrow question: do the cores that reproduce a historical
+compact quartet differ from those that reproduce a historical \controlfour{} core? It leaves out
+the \val{acp_off_n} historical quartets of the window that are not the central core of their
+host, and its control arm excludes, by construction of the historical catalogue, every core
+that shares a member with a compact quartet. A broader question is whether compact quartets,
+wherever they sit in their host, differ from all group cores of the same size. We registered a
+separate comparison for it. We selected the historical non-split \cgfour{} and the parent cores
+independently in the 94--$219\kpc$ window, keeping the \val{acp_common_n} identical quartets in
+both populations, and searched the other members of each quartet for a slow companion of each
+satellite, with the cuts of Sect.~\ref{sec:pair_classes}. The brightest galaxy is a candidate
+neighbour but not a target. All members have a spectroscopic redshift and a Lim mass, so this
+search covers every satellite, with or without a GZ DESI score.
+
+Of the \val{acp_cg_n} historical quartets, \val{acp_cg_positive} of \val{acp_cg_satellites}
+satellites have an internal slow companion (\val{acp_cg_rate}); in the \val{acp_all_n} parent
+cores the count is \val{acp_all_positive} of \val{acp_all_satellites} (\val{acp_all_rate}).
+Fitting the fraction per quartet with a population indicator and a common slope in
+$\log_{10}\Rij$, and resampling the \val{acp_hosts} Lim hosts jointly, gives a
+historical-\cgfour{} minus all-core difference of \val{acp_inclusive_pm} points. Because the
+shared quartets enter both arms, this measures how compact quartets differ from the population
+that contains them, not from non-compact cores. In raw rates, the off-centre quartets, with
+\val{acp_off_positive} positive satellite out of \val{acp_off_satellites}, lower the compact arm
+from \val{pattr_cg_all_rate} (exact-match quartets, same search) to \val{acp_cg_rate}, and
+including the shared quartets and the two partial matches raises the reference from
+\val{pattr_ctrl_all_rate} (exact \controlfour{} cores) to \val{acp_all_rate}. Neither comparison
+is a biased version of the other: they estimate different contrasts.
+
+All \val{zc_window_changed} window cores whose membership would change with the recovered
+redshifts are \controlfour{} cores (Sect.~\ref{sec:measurements}), so we repeated the inclusive
+comparison after rebuilding the parent cores with them. Each rebuilt core keeps its BGG as
+centre, even in the \val{rcp_brighter_fixed_n} window cores where a recovered member is
+brighter. Incoming galaxies lack Lim masses, so both arms use a uniform photometric cut
+($|\Delta r_0|\le2.5\,$mag) and heliocentric velocities; on the original memberships this
+definition gives \val{rcp_frozen_cg_rate} against \val{rcp_frozen_all_rate}
+(\val{rcp_frozen_diff_pm} points). Redshifts are missing mostly within the fibre-collision
+radius, so recovered members tend to lie close to another galaxy: the \val{rcp_fixed_entered_n}
+cores that enter the window have an internal slow pair for \val{rcp_fixed_entered_rate} of their
+satellites, against \val{rcp_fixed_unchanged_rate} in the \val{rcp_fixed_stay_unchanged_n}
+unchanged cores. The parent rate rises to \val{rcp_fixed_all_rate}, and the difference becomes
+\val{rcp_fixed_diff_pm} points (paired shift \val{rcp_shift_pm} points). Recomputing the
+5th--95th percentile window from the historical quartets and the rebuilt cores
+(\val{rcp_pct_lo}--\val{rcp_pct_hi}\kpc) gives \val{rcp_pct_diff_pm} points.
+
+\subsection{Comparison with selection alone}
+\label{sec:p30_selection}
+
+Slow pairs inside a quartet are the candidates for strong encounters, so whether selection
+alone produces their excess bears directly on the question of this paper. The toy model of
+Sect.~\ref{sec:selection}, which has no bound pairs, gives internal slow-companion rates of
+\val{p30o_toy_p30_core_level_cg} in compact-like cores and \val{p30o_toy_p30_core_level_all} in
+all window cores, close to the observed inclusive rates (\val{acp_cg_rate} and
+\val{acp_all_rate}), and a selection effect of \val{p30o_toy_p30_core_pm} points at matched
+$\Rij$ and host mass. This model contrast is the counterpart of the inclusive comparison, whose
+three estimates (\val{acp_inclusive}, \val{rcp_frozen_diff}, and \val{rcp_fixed_diff} points)
+all contain it in their 95\% intervals. The model fixes host mass whereas the observed fits
+adjust only for $\Rij$, so the closeness of the central values carries little weight. Against
+non-compact cores, as in the exact-match comparison, the model effect would be only slightly
+larger, since compact-like cores are \val{p30o_toy_window_cg} of the
+\val{p30o_toy_window_cores} model cores in the window. It is several times smaller than the
+exact-match excess but lies within its interval, whose lower end is \val{optc_win_freq_lo}
+points. The SDSS data therefore cannot tell whether compact quartets contain more physically
+close pairs than their selection predicts. A physical pair can also sit inside a quartet that
+is, as a whole, a chance alignment: in Millennium light cones, \citet{DiazGimenez+21} found
+that 52\% of apparent quartets classified as chance alignments contain a three-dimensional
+triplet and a fourth galaxy, and others one or two real pairs, on a $200\,h^{-1}\kpc$ scale
+larger than our aperture.
+
+Mid-infrared colours and a spectral age indicator show no excess in compact quartets either,
+but their response to encounters has not been calibrated in this sample
+(Appendix~\ref{sec:optical_complementary}).

@@ -1,80 +1,50 @@
 \section{Conclusions}
 \label{sec:conclusions}
 
-Building on Papers~I and II, we compared SDSS compact quartets with equally compact ordinary
-group cores, using a parent-first census of \val{census_cores} hosts, calibrated interaction
-tracers, and neutral atomic hydrogen. Our main conclusions are as follows:
+We compared SDSS compact quartets with equally compact ordinary group cores, using a
+parent-first census of \val{census_cores} hosts, observables calibrated in the same data, and a
+model of what the selection alone produces. Our answer to the title is that, at fixed core
+size, compact-group selection does not isolate a detectably different population in SDSS. Its
+one excess, slow pairs among quartet members, cannot be told apart from what the selection
+itself produces. In detail:
 
 \begin{enumerate}
-  \item \emph{The close-companion contrast depends on the quartet populations.} In the common
-        window ($94\le\Rij\le219\kpc$; \val{census_window_cg_cores} \cgfour{} and
-        \val{census_window_control_cores} \controlfour{} cores), \cgfour{} satellites have an
-        adjusted excess of slow close companions ($r_p<30\kpc$, $|\Delta v|\le300\kms$) of
-        \val{optc_win_freq_pm} percentage points once companions missed by fibre collisions are
-        added. The excess lies inside the quartets: slow pairs between core members involve
-        \val{p30o_lim_cg_core_level} of \cgfour{} satellites and
-        \val{p30o_lim_ctrl_core_level} of \controlfour{} satellites, whereas companions from
-        outside the core differ by \val{p30o_comp_nomember_freq_pm} points (upper end
-        \val{p30s_external_boot_high} points over all classifications of the candidates that
-        still lack a redshift). Comparing all \val{acp_cg_n} historical non-split quartets
-        with all \val{acp_all_n} cores in the window, including their overlap, gives
-        \val{acp_inclusive_pm} points for companions among quartet members at fixed projected
-        size. With a uniform photometric pair definition this difference is
-        \val{rcp_frozen_diff_pm} points; rebuilding the parent cores with recovered redshifts
-        brings new tight pairs into the control sample and moves it to
-        \val{rcp_fixed_diff_pm} points in $94$--$219\kpc$, a paired shift of
-        \val{rcp_shift_pm} points (\val{rcp_pct_diff_pm} points in the recomputed
-        \val{rcp_pct_lo}--\val{rcp_pct_hi}\kpc{} percentile window). These inclusive
-        differences are consistent with zero and with the \val{p30o_toy_p30_core_pm} points
-        that geometric selection alone produces in the triaxial model. Comparing true pair separations in the two simulated populations would test whether
-        the observed difference extends to physically close neighbours.
-
-  \item \emph{Image disturbance scores cannot measure the interacting fraction.} The mean
-        Galaxy Zoo DESI disturbance score differs by \val{opt_score_pm} points between the
-        samples, consistent with the small companion excess (\val{p30o_lim_expected_dy}
-        points expected). Across the parent, the score already rises by
-        \val{optc_all_proj_pm} points for velocity-discordant projections, and at matched
-        appearance physical and projected slow pairs differ by \val{optc_vis_slow_delta_pm}
-        points, an interval as wide as the slow-pair response itself. The merging vote carries
-        nearly all of this response. Composite disturbance scores therefore respond to apparent
-        proximity, the relative size of their response to interactions remains undetermined,
-        and $\Delta_Y/A$ cannot be inverted into a physical interacting fraction. The disturbance share among non-merger votes,
-        $(p_{\rm MMaD}+p_{\rm MMiD})/(1-p_{\rm MM})$, shows no mean response to projections
-        (\val{gzsv_all_proj_dist_cf_pm} points) but rises by \val{gzsv_all_slow_dist_cf_pm}
-        points for slow pairs relative to screened isolated galaxies. It is a candidate
-        interaction tracer for a larger sample, but its matched slow-pair contrast
-        (\val{gzsv_vis_slow_dist_cf_pm} points) and its common-window
-        \cgfour{}$-$\controlfour{} contrast (\val{gzsv_win_cg_dist_cf_pm} points, against
-        \val{gzsv_expected_win_dist_cf} expected from the companion excess) are both consistent
-        with zero.
-
-  \item \emph{No significant catalogue-based \textup{\HI{}} deficit at fixed core size.} In ALFALFA~$\alpha.100$ and
-        FASHI~DR2, analysed separately and with positive controls passing in both, the adjusted
-        \cgfour{}$-$\controlfour{} contrasts in catalogue-based \HI{} mass are
-        \val{hic_alf_tobit_cg_delta_pm} and \val{hic_fas_tobit_cg_delta_pm}\,dex, stable under
-        changes of line width, halo-mass adjustment, and exclusion of ambiguous detections.
-        Under the single-source censoring model, deficits beyond
-        \val{hic_fas_tobit_cg_delta_lo}\,dex (FASHI~DR2) lie outside the 95\% interval; a
-        bound on the total quartet gas mass requires calibrating the recovery of flux spread
-        over several faint members. Across all cores, tighter cores have less \HI{} at fixed
-        optical composition, but this gradient weakens by \val{hiv_alf_m180_atten} (ALFALFA)
-        and \val{hiv_fas_m180_atten} (FASHI~DR2) once host halo mass is controlled.
-
   \item \emph{The isolation paradox of Paper~II largely reflects the control selection.}
-        Restoring cores that share members with compact quartets shifts the
-        isolated-minus-non-isolated satellite E fraction by \val{parent_minus_control_iso_pm}
-        points, leaving \val{iso_frozen_parent_pm} points in the full parent. Quenched
-        \cgfour{} satellites are rounder than \controlfour{} ones in the common window
-        (\val{striso_win_q_cg_e_pm} in ellipticity), core isolation does not explain this
-        (\val{striso_iso_bin_q_e_pm}), and under a DESI-transportable definition its size
-        depends on the model.
+        Restoring the cores that the historical control excluded because they share a member
+        with a compact quartet shifts the isolated-minus-non-isolated satellite E fraction by
+        \val{parent_minus_control_iso_pm} points, leaving \val{iso_frozen_parent_pm} points in
+        the full parent.
 
-  \item \emph{Path forward.} In triaxial toy haloes, selection does not create a
-        morphological excess once $\Rij$ and host mass are controlled. With only
-        \val{census_window_cg_cores} compact quartets in the common window, the residual SDSS
-        contrasts need an independent DESI sample about ten times larger. The draft Paper~IV
-        protocol must still fix the response and minimum effect of interest of its first two
-        tests: a binary 0.8 threshold on GZ DESI votes discards \val{desib_c1_drop} of window
-        satellites, whereas the continuous smooth vote keeps nearly all of them but measures a
-        different quantity.
+  \item \emph{Image disturbance scores cannot measure the interacting fraction.} The Galaxy Zoo
+        DESI score rises by \val{optc_all_slow_pm} points for slow close pairs, but already by
+        \val{optc_all_proj_pm} points for chance projections, and at matched appearance
+        physical pairs and projections differ by \val{optc_vis_slow_delta_pm} points. The
+        merging vote carries nearly all of this response. The disturbance share among
+        non-merger votes responds to slow pairs but not to projections, and is a candidate
+        tracer for larger samples.
+
+  \item \emph{Close companions: an excess inside the quartets, compatible with selection.} In the
+        exact-match window, and with recovered redshifts, \cgfour{} satellites have
+        \val{optc_win_freq_pm} points more slow companions ($r_p<30\kpc$, $|\Delta v|\le300\kms$) than \controlfour{} satellites, all of
+        it among quartet members. Compared with all cores of the same size, which include them,
+        historical compact quartets differ by \val{acp_inclusive_pm} points. Both intervals
+        contain the \val{p30o_toy_p30_core_pm} points that selection produces in non-interacting
+        haloes. The mean disturbance score does not differ (\val{opt_score_pm} points), as
+        expected from so small an excess.
+
+  \item \emph{No catalogue-based \textup{\HI{}} deficit at fixed core size.} The adjusted
+        \cgfour{}$-$\controlfour{} contrasts are \val{hic_alf_tobit_cg_delta_pm}\,dex in
+        ALFALFA and \val{hic_fas_tobit_cg_delta_pm}\,dex in FASHI~DR2, robust to the assumed line
+        width, to host mass, and to ambiguous detections. The bound assumes one source per
+        quartet; flux spread over several faint members is not calibrated. Across all cores,
+        tighter cores have less \HI{} at fixed optical composition, but this gradient weakens by
+        \val{hiv_alf_m180_atten} (ALFALFA) and \val{hiv_fas_m180_atten} (FASHI~DR2) once host
+        mass is controlled.
+
+  \item \emph{What remains open.} Exploratory structural diagnostics suggested rounder quenched
+        satellites in compact quartets, but the effect does not survive a correction for the
+        selection of the most significant definition (Appendix~\ref{sec:structure}). Separating
+        a modest physical excess of close pairs from selection, and testing residual
+        morphological contrasts, requires an independent sample about ten times larger, such as
+        the DESI Bright Galaxy Survey.
 \end{enumerate}

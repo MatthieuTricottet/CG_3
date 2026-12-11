@@ -1,117 +1,42 @@
 \section{Prospects for an independent test with DESI}
 \label{sec:outlook}
 
-The SDSS parent catalogue contains only \val{census_window_cg_cores} exact-match compact
-quartets in the common separation interval. The draft Paper~IV protocol described below sets
-minimum effects of interest of $+5$ percentage points in smooth-satellite fraction, close to
-the residual of $+4$ to $+5$ points left in Paper~II; $+8$ points for the external-only minus
-internal-only isolation contrast, about 60\% of the exploratory SDSS estimate
-(\val{neighbour_external_minus_internal} points, Sect.~\ref{sec:isolation}); and $-0.05$ in
-the old-satellite ellipticity interaction (Sect.~\ref{sec:structure_window}). These are
-scientific choices rather than SDSS measurements. Resolving effects of this size requires
-roughly an order of magnitude more independent hosts. The DESI BGS
-provides the natural independent volume, and
-\citet{Callen+26} have already released the first Hickson-like compact-group catalogues from
-DESI~DR1.
+The SDSS parent contains only \val{census_window_cg_cores} exact-match compact quartets in the
+common window. Resolving residual contrasts of a few points requires roughly an order of
+magnitude more independent hosts. The DESI Bright Galaxy Survey provides that volume, and
+\citet{Callen+26} have released the first Hickson-like compact-group catalogues from DESI~DR1.
+Matching our BGG luminosity cut and three-magnitude satellite depth extends the quartet sample
+from the SDSS ceiling ($z=0.0452$) to $z=\val{zmax_bgs}$, a shell disjoint from this work
+($0.0452<z_{\rm BGG}\le\val{zmax_bgs}$). Two density scalings project \val{route1_window_central}
+and \val{route2_window_central} usable non-split compact quartets in the common window of DR1
+alone. At that size, a stand-alone DR1 test of a $-0.05$ ellipticity interaction among old
+satellites would have a power of only \val{power_dr1_n90_d05} (for 90 quartets), so the draft
+protocol for Paper~IV proposes a sequential test over DR1, DR2, and the final survey. It names
+three primary contrasts: the smooth-satellite fraction of compact quartets against
+\controlfour{} cores at $\Rij=150\kpc$, the external-only minus internal-only isolation
+contrast of Sect.~\ref{sec:isolation}, and the old-satellite ellipticity interaction of
+Appendix~\ref{sec:structure}. The SDSS baselines show that the response of the first two must
+be fixed before registration: a binary 0.8 threshold on GZ DESI votes discards
+\val{desib_c1_drop} of window satellites, whereas the continuous smooth vote keeps nearly all
+of them but measures a different quantity. No Paper~IV outcome contrast has been evaluated. The
+redshift completeness check of Sect.~\ref{sec:measurements} queried DESI redshifts up to
+$z=0.05$, which overlaps the lower edge of the shell; its imaging measurements of those
+galaxies served only to identify fragments among incoming members.
 
-Matching our BGG luminosity cut and three-magnitude satellite depth extends the volume-limited
-quartet sample from the SDSS ceiling ($z=0.0452$) out to $z=\val{zmax_bgs}$, providing a
-strictly disjoint higher-redshift shell ($0.0452<z_{\rm BGG}\le\val{zmax_bgs}$). At the Legacy
-Surveys imaging limit ($r<19$), complete quartets receive Galaxy Zoo DESI classifications over
-\val{gz_volume_fraction} of this additional volume. Two independent density scalings project
-central yields of \val{route1_window_central} and \val{route2_window_central} usable non-split
-compact quartets in the common compactness window of DESI~DR1 alone. At that sample size, a
-stand-alone DR1 test for a $-0.05$ ellipticity interaction among older satellites achieves a
-statistical power of only \val{power_dr1_n90_d05} (for 90 quartets), so DR1
-cannot serve as a standalone confirmatory test for subtle residuals.
-
-The draft protocol for Paper~IV proposes a sequential test spanning DESI~DR1 (calibration
-and first interim look), DR2 (second interim look), and the final survey. It proposes three
-primary contrasts, with the spending rule and test weights to be fixed before registration.
-\begin{enumerate}
-  \item the residual smooth-satellite fraction in compact quartets versus \controlfour{} cores
-        at $\Rij=150\kpc$;
-  \item the parent-first external-only versus internal-only isolation contrast
-        (Sect.~\ref{sec:isolation}); and
-  \item the old-satellite ellipticity interaction under the DESI-transportable definition
-        ($D_n4000\ge1.6$, $R_e\ge1.85\kpc$, $M_r\le-19.31$; Sect.~\ref{sec:structure}).
-\end{enumerate}
-
-To anchor these three proposals on the frozen SDSS parent ($z\le0.0452$, without inspecting any
-DESI galaxy measurements), we evaluated the exact DESI-transportable definitions and models
-(Table~\ref{tab:desi_baselines}). At $M_r\le-19.31$ (retaining
-\val{desib_mr_keep_win} of common-window satellites), Galaxy Zoo~1 and Galaxy Zoo DESI agree
-closely wherever both classifications are decisive (\val{desib_bridge_n} satellites:
-\val{desib_bridge_agree} exact agreement, Cohen's $\kappa=\val{desib_bridge_kappa}$, with
-\val{desib_bridge_smooth_in_e} of GZ1~E satellites and \val{desib_bridge_smooth_in_s} of GZ1~S
-satellites classed smooth in GZ DESI). However, imposing the draft binary threshold
-$\texttt{SFSM}\ge0.8$ (smooth) or $\texttt{SFFDF}\ge0.8$ (featured or disc) on the neural-network posterior vote fractions
-discards \val{desib_c1_drop} of window satellites (keeping \val{desib_c1_n} of
-\val{desib_c1_cont_n}) and \val{desib_c2_drop} of isolation-domain cores (keeping
-\val{desib_c2_cores} of \val{desib_c2_cont_cores}, with only \val{desib_c2_ext_only} of
-\val{desib_c2_cont_ext_only} external-only cores), widening the intervals on Contrasts~(i)
-and~(ii) by factors of \val{desib_c1_width_ratio} and \val{desib_c2_width_ratio}
-(Table~\ref{tab:desi_baselines}). By contrast, modelling the continuous smooth vote fraction
-\texttt{SFSM} retains nearly every satellite and core (\val{desib_c1_cont_n} satellites and
-\val{desib_c2_cont_cores} cores), tightening the SDSS baselines to \val{desib_c1_sfsm_150_pm}
-points at $150\kpc$ and \val{desib_c2_sfsm_ext_vs_int_pm} points for external-only minus
-internal-only isolation. For Contrast~(iii), fitting the full free-slope-by-age interaction
-model including $\log(\theta_{\rm nn}/\theta_G)$ across \val{desib_c3_n} satellites
-(\val{desib_c3_hosts} hosts; \val{desib_c3_old_cg} old \cgfour{} and \val{desib_c3_old_ctrl}
-old \controlfour{}) gives an interaction of \val{desib_c3_eaxis_int_pm} in axis ellipticity
-$e_{\rm axis}=1-b/a=2\varepsilon/(1+\varepsilon)$ and \val{desib_c3_eps_int_pm} in Tractor
-distortion $\varepsilon$, against \val{striso_desi_ref_int_e_pm} on the same satellites when
-the covariate slopes are shared by old and young satellites (Sect.~\ref{sec:structure}).
-The binary response measures the fraction classed smooth among decisive classifications.
-The continuous response measures the mean predicted smooth vote among all scored satellites.
-Both the population and the response change, so the interval widths alone cannot establish
-a gain in power for the same effect. For Tests~(i) and~(ii), the draft leaves the choice of
-response open. Its minimum effect of interest and power calculation must use the chosen scale.
-Contrast~(iii) likewise needs an explicit ellipticity convention: on the same satellites the
-interaction is \val{desib_c3_eaxis_int} in $e_{\rm axis}$ and \val{desib_c3_eps_int} in
-$\varepsilon$.
-
-\begin{table*}[t]
-\caption{SDSS parent reference baselines ($z\le0.0452$) under the DESI-transportable
-definitions proposed for Paper~IV ($M_r\le-19.31$).}
-\label{tab:desi_baselines}
-\centering\small
-\renewcommand{\arraystretch}{1.3}
-\begin{tabular}{@{}llrl@{}}
-\toprule
-Paper~IV contrast & Outcome / definition & Sample size & SDSS estimate (95\% CI) \\
-\midrule
-(i) \cgfour{}$-$\controlfour{} at $150\kpc$ & Binary GZ DESI smooth ($\ge0.8$) & \val{desib_c1_n} sat. (\val{desib_c1_cg_n}+\val{desib_c1_ctrl_n}) & \val{desib_c1_smooth_150_pm}\,pts \\
-(i) \cgfour{}$-$\controlfour{} at $150\kpc$ & Continuous GZ DESI \texttt{SFSM} & \val{desib_c1_cont_n} sat. & \val{desib_c1_sfsm_150_pm}\,pts \\
-(ii) Ext.\ only $-$ Int.\ only & Binary GZ DESI smooth ($\ge0.8$) & \val{desib_c2_cores} cores (\val{desib_c2_ext_only} ext.) & \val{desib_c2_ext_vs_int_pm}\,pts \\
-(ii) Ext.\ only $-$ Int.\ only & Continuous GZ DESI \texttt{SFSM} & \val{desib_c2_cont_cores} cores (\val{desib_c2_cont_ext_only} ext.) & \val{desib_c2_sfsm_ext_vs_int_pm}\,pts \\
-(iii) Old$\times$\cgfour{} ($D_n4000\ge1.6$) & Axis ellipticity $e_{\rm axis}=1-b/a$ & \val{desib_c3_n} sat. (\val{desib_c3_hosts} hosts) & \val{desib_c3_eaxis_int_pm} \\
-(iii) Old$\times$\cgfour{} ($D_n4000\ge1.6$) & Tractor distortion $\varepsilon=(e_1^2+e_2^2)^{1/2}$ & \val{desib_c3_n} sat. (\val{desib_c3_hosts} hosts) & \val{desib_c3_eps_int_pm} \\
-\bottomrule
-\end{tabular}
-\tablefoot{All intervals are 95\% percentiles from 3999 physical-host bootstrap draws.
-Contrast~(i) adjusts for arm-specific $\log\Rij$ slopes, $\log M_\star$, $z$, quartet
-luminosity, and $\log\sigma_4$ (\val{desib_c1_fail} separated logistic draws for the binary
-cut). Contrast~(ii) adjusts for $\log\Rij$, $\log N_{\rm elig}$, and $\log M_{180}$ over
-$\Rij\le450\kpc$, $N_{\rm elig}\ge5$. Contrast~(iii) requires free Tractor shapes with
-$R_e\ge1.85\kpc$ and fits separate slopes for old and young satellites on $\log\Rij$,
-$\log M_\star$, $\log N_{\rm elig}$, $\log M_{180}$, $\log R_{\rm BGG}$, $z$, and
-$\log(\theta_{\rm nn}/\theta_G)$ (\val{desib_c3_eaxis_fail} singular draws).}
-\end{table*}
-DESI fibre collisions below $\sim72''$ suppress close pairs and vary with tile
-overlap $N_{\rm tile}$ \citep{Callen+26}. Around our SDSS cores, DESI~DR1 already supplies
-\val{zc_desi_fill} of the known low-redshift galaxies missing from the Lim catalogue inside its
-footprint (Sect.~\ref{sec:measurements}), so the overlap of the two surveys below $z=0.0452$
-can calibrate the DESI pair losses against an independent fibre-collision pattern. Repeated passes between DR1 and subsequent data
-releases will both recover missing fourth members and reveal fifth neighbours that alter
-isolation classifications. A joint simulation of the three releases should track the same
-hosts through membership and label changes and apply the planned stopping and multiplicity
-rules to all three outcomes. This would test familywise error and power under repeated
-measurement before unblinding. The SDSS completeness
-check queried DESI redshifts up to $z=0.05$, overlapping the lower edge of the proposed
-shell. Its initial imaging extract included Tractor measurements for background sources
-in the cones. Those measurements were used only to check possible fragments among incoming
-low-redshift members. No Paper~IV outcome contrast has been evaluated. Alongside the DESI
-programme, our open parent-first \controlfour{} framework and
-frozen SDSS catalogue can be applied immediately to external compact-group samples such as the
-non-isolated S-PLUS systems of \citet{Montaguth+25,Montaguth+26a,Montaguth+26b}.
+Three calibrations would sharpen the conclusions of this paper. First, injecting tidal features
+of known surface brightness into images with the same apparent companion, and scoring both
+versions blind, would measure the sensitivity of the disturbance score at fixed seeing and
+separation (Sect.~\ref{sec:visual_control}). Second, injecting quartets of known \HI{} mass and
+flux partition at the separations of each sample, then repeating source detection and
+association in each survey, would turn the catalogue-based bound of Sect.~\ref{sec:hi_results}
+into a bound on the total gas mass. Third, building both overlapping populations of
+Sect.~\ref{sec:all_core_pairs} in mock light cones, and keeping only companions also within
+$60\kpc$ in three dimensions, would test whether the inclusive difference extends to physically
+close pairs; dating an encounter would further require orbital histories. In DESI itself, fibre
+collisions below $\sim72''$ suppress close pairs and vary with tile overlap \citep{Callen+26}.
+Around our cores, DESI~DR1 already supplies \val{zc_desi_fill} of the known low-redshift
+galaxies missing from the Lim catalogue inside its footprint, so the overlap of the two surveys
+below $z=0.0452$ can calibrate the DESI pair losses against an independent fibre-collision
+pattern. Finally, the parent-first \controlfour{} framework and the SDSS catalogue can be
+applied now to other compact-group samples, such as the non-isolated S-PLUS systems of
+\citet{Montaguth+25,Montaguth+26a,Montaguth+26b}.

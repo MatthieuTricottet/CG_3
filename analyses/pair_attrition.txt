@@ -1,0 +1,10 @@
+CG4       all   :  11/114 =   9.6%
+CG4       meas  :   8/103 =   7.8%
+CG4       unmeas:   3/ 11 =  27.3%
+CG4       internal-pair satellites outside the primary sample: 27%
+Control4C all   :  27/615 =   4.4%
+Control4C meas  :  16/550 =   2.9%
+Control4C unmeas:  11/ 65 =  16.9%
+Control4C internal-pair satellites outside the primary sample: 41%
+raw CG4 - Control4C (all): +5.3 points
+raw CG4 - Control4C (meas): +4.9 points

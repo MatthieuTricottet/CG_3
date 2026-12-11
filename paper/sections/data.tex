@@ -13,7 +13,11 @@ candidate core and inflates its velocity dispersion. In every remaining host we 
 three-magnitude cut first and then select the three satellites closest to the BGG in
 projection. This parent-first construction yields \val{census_cores} distinct physical hosts
 and \val{census_satellites} satellites, defined entirely without reference to any compact-group
-catalogue.
+catalogue. We fix these tables (the \emph{frozen} parent) before joining any historical label.
+For each host, $N_{\rm elig}$ is the number of eligible members (within three magnitudes of the
+BGG, BGG included), and $M_{180}$ is the abundance-matching mass of the Lim host halo, within
+the radius enclosing 180 times the mean matter density (Paper~I). For each satellite,
+$R_{\rm BGG}$ is its projected physical distance to the BGG.
 
 Following Paper~II, $\Rij$ denotes the \emph{median} of the six pairwise projected physical
 separations among the four core members. For each pair we multiply its angular separation by
@@ -57,12 +61,12 @@ Table~\ref{tab:attrition} tracks all \val{census_window} parent cores in the com
 interval through every optical, structural, and radio cross-match. Spectroscopic redshift
 status is taken from the Lim provenance flag, and stellar masses and specific star-formation
 rates (sSFRs) from the MPA--JHU value-added catalogue \citep{Kauffmann+03,Brinchmann+04}. For
-each target in the frozen 30~November~2026 imaging extracts, we take the nearest Galaxy Zoo
-DESI match within $3''$ \citep{Walmsley+23} to obtain the disturbance score $Y=1-p_{\rm MNo}$,
-and the archived Legacy Surveys DR9 Tractor counterpart \citep{Dey+19}. Because the original
-coordinate lists predated the parent-first reconstruction, an absent target in the 30~November
-extract records a targeting gap rather than a non-detection; this explains why Lim~2050 and
-Lim~3073 have incomplete coverage in Table~\ref{tab:attrition}.
+each target of the imaging extracts, we take the nearest Galaxy Zoo DESI match within $3''$
+\citep{Walmsley+23} to obtain the disturbance score $Y=1-p_{\rm MNo}$, and the Legacy Surveys
+DR9 Tractor counterpart \citep{Dey+19}. These extracts were prepared from the coordinate lists
+of the historical samples, before the parent-first reconstruction, so a missing target is a
+targeting gap rather than a non-detection; this is why Lim~2050 and Lim~3073 have incomplete
+coverage in Table~\ref{tab:attrition}.
 
 The Lim catalogue inherits the spectroscopic incompleteness of the SDSS, whose $55''$ fibre
 collisions mostly remove close pairs. We measured it around the parent cores with a descriptive
@@ -81,22 +85,20 @@ of them still lack a redshift. With the recovered redshifts, \val{zc_roster_chan
 exact \cgfour{} core.
 All \val{zc_window_changed} cores whose membership would change in the original common
 window are \controlfour{} cores. Of these, \val{zc_window_to_lt94} would fall below
-$94\kpc$. The primary companion analysis adds recovered neighbours to the frozen Lim quartets; in
-Sect.~\ref{sec:all_core_pairs} we also perform the sensitivity test that rebuilds all parent
-cores with the recovered redshifts, including cores migrating into the window, before
-re-estimating the internal close-pair contrast.
+$94\kpc$. The companion analyses add the recovered neighbours to the frozen Lim quartets
+(Sect.~\ref{sec:pair_classes}); Sect.~\ref{sec:all_core_pairs} also rebuilds all parent cores
+with the recovered redshifts, including cores that migrate into the window.
 
-For the full-parent structural isolation diagnostic of Sect.~\ref{sec:structure}, we
-subsequently retrieved Legacy Surveys DR9 Tractor photometry and parametric shapes uniformly
-for all \val{striso_total_sats} frozen SDSS parent satellites ($z\le0.0452$), obtaining
-\val{striso_tractor_matched} counterparts within $3''$ and \val{striso_free_shape} free-shape
-fits. A free shape requires a \texttt{DEV}, \texttt{EXP}, or \texttt{SER} model with positive
-half-light radius and finite ellipticity $e=(e_1^2+e_2^2)^{1/2}<1$, excluding unresolved
-point-spread function (\texttt{PSF}) and round-exponential (\texttt{REX}) models. We also use SDSS~DR12 MPA--JHU
-$D_n4000$ and H$\delta_A$ spectral indices \citep{Kauffmann+03}, SDSS Galaxy Zoo~1
-morphologies \citep{Lintott+08}, deep-learning E/S0/late classifications
-\citep{DominguezSanchez2018} supplemented by \citet{Meert+15} and \citet{Nair&Abraham10}
-cross-matches, and \citet{Simard+11} bulge--disc decompositions.
+For the structural diagnostics of Appendix~\ref{sec:structure}, we later retrieved Legacy
+Surveys DR9 Tractor photometry and parametric shapes for all \val{striso_total_sats} parent
+satellites, obtaining \val{striso_tractor_matched} counterparts within $3''$ and
+\val{striso_free_shape} free-shape fits. A free shape requires a \texttt{DEV}, \texttt{EXP}, or
+\texttt{SER} model with positive half-light radius and finite ellipticity
+$e=(e_1^2+e_2^2)^{1/2}<1$, excluding unresolved point-spread function (\texttt{PSF}) and
+round-exponential (\texttt{REX}) models. We also use SDSS~DR12 MPA--JHU $D_n4000$ and
+H$\delta_A$ spectral indices \citep{Kauffmann+03}, Galaxy Zoo~1 morphologies
+\citep{Lintott+08}, and deep-learning E/S0/late classifications \citep{DominguezSanchez2018}
+supplemented by \citet{Meert+15} and \citet{Nair&Abraham10} cross-matches.
 
 For the \HI{} analysis of Sect.~\ref{sec:hi}, we use the complete public ALFALFA~$\alpha.100$
 catalogue (\val{hic_alf_catalog_n} valid sources; \citealt{Haynes+18}) and FASHI~DR2 Table~2
@@ -126,8 +128,8 @@ Cores with four archived radio cones$^{b}$ & \val{census_window_cg_radio_target_
 \bottomrule
 \end{tabular}
 \tablefoot{$^{a}$Hosts with at least one satellite having a spectroscopic redshift, stellar
-mass, and GZ DESI disturbance score. $^{b}$Availability in the frozen 30~November~2026
-extracts; Sects.~\ref{sec:hi} and~\ref{sec:structure} use the subsequent full-parent
+mass, and GZ DESI disturbance score. $^{b}$Availability in the extracts prepared from the historical
+coordinate lists; Sect.~\ref{sec:hi} and Appendix~\ref{sec:structure} use later full-parent
 \HI{} and DR9 Tractor cross-matches covering all \val{census_cores} hosts (including Lim~2050
 and Lim~3073).}
 \end{table}
@@ -146,11 +148,13 @@ For the exploratory isolation regressions we use one observation per host and HC
 standard errors, and bootstrap the change between overlapping samples
 (Sect.~\ref{sec:isolation}). The adjusted E/S0 radial contrasts use the delta method with
 host-clustered covariance (Appendix~\ref{sec:structure_es0}). For one-to-one matched
-configurations (Sect.~\ref{sec:optical}), pairs sharing any target or neighbour host are linked
-into connected components before resampling.
+configurations (Sect.~\ref{sec:visual_control}), pairs sharing any target or neighbour host are
+linked into connected components before resampling.
 
-We call an analysis registered when its specification is recorded in the analysis registry of
-the project repository. The specifications of the parent census,
+Before the registry existed, pilot analyses of the historical samples, including the toy
+model of Sect.~\ref{sec:selection}, shaped the analysis plan; we cite them only as motivation or
+as selection-only baselines. We call an analysis registered when its specification is recorded
+in the analysis registry of the project repository. The specifications of the parent census,
 the optical pair and image-projection controls, the decomposition of the close-companion
 excess, the missing-redshift bounds, and the frozen all-core internal-pair census entered
 version control before their results. Those of the \HI{} analyses, the Tractor-shape
@@ -158,7 +162,8 @@ diagnostic, the redshift-completed optical classes, the E/S0 radial analysis, th
 sub-vote decomposition, the DESI-transportable baselines, the rebuilt-core internal-pair
 test, and the external-only isolation census entered version control together with their
 results, so version control cannot show that they preceded the calculation. The redshift completeness census was documented
-retrospectively and is descriptive, and the paired rebuild shift of
-Sect.~\ref{sec:all_core_pairs} was documented after an exploratory calculation. No SDSS contrast in this paper is confirmatory: all draw
+retrospectively and is descriptive. The paired rebuild shift of Sect.~\ref{sec:all_core_pairs}
+and the descriptive count of close pairs outside the primary optical sample
+(Sect.~\ref{sec:p30_origin}) were documented after an exploratory calculation. No SDSS contrast in this paper is confirmatory: all draw
 on a sample previously explored in Papers~I--II and in the pilots. The proposed confirmatory
 tests use a separate DESI volume (Sect.~\ref{sec:outlook}).

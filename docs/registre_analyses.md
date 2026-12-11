@@ -29,6 +29,15 @@ l'objet d'une nouvelle entrée qui renvoie à l'ancienne et en donne la raison.
 
 ## Entrées
 
+### R-2026-23 — Paires internes et disponibilité des mesures optiques (recensement descriptif, complément de R-2026-14 et R-2026-19)
+
+- **Inscription.** 10 décembre 2026, Claude à la demande de Matthieu (relecture du manuscrit), **après** un calcul exploratoire du même jour qui donnait les décomptes ci-dessous. Le résultat était donc connu avant l'inscription : recensement descriptif, sans contraste ajusté, sans bootstrap ni règle de décision.
+- **Question.** L'exigence d'un échantillon optique primaire complet (redshift spectroscopique, masse stellaire et score GZ DESI) retire-t-elle préférentiellement les satellites en paire lente interne, et dans quel bras ?
+- **Mesure.** Pour les satellites des 38 cœurs CG4 exacts et des 205 cœurs Control4C exacts de la fenêtre 94–219 kpc, indicatrice de R-2026-19 (au moins un *autre membre* du cœur à $r_p<30$ kpc, $|\Delta v|\le300$ km/s, écart de masse Lim ≤ 1 dex, galaxie la plus brillante exclue des cibles), recalculée par `cg3.all_core_pairs.measure_quartets` sur les appartenances gelées. Taux bruts par bras, séparément pour les satellites inclus dans l'échantillon optique primaire (`primary_complete`) et pour les autres ; différences brutes CG4 − Control4C avec et sans l'exigence.
+- **Producteur.** `claude_pair_attrition` (clés `pattr_`).
+
+**Exécution R-2026-23, 10 décembre 2026.** Inscription et résultats commités ensemble. Rapport [`analyses/pair_attrition.txt`](../analyses/pair_attrition.txt). CG4 : 11/114 satellites (9,6 %) avec un compagnon lent interne, dont 8/103 (7,8 %) dans l'échantillon primaire et 3/11 (27,3 %) hors de lui. Control4C : 27/615 (4,4 %), dont 16/550 (2,9 %) et 11/65 (16,9 %). L'exigence retire 27 % des satellites CG4 en paire interne et 41 % des satellites Control4C. Différence brute CG4 − Control4C : +5,3 points sans l'exigence, +4,9 points avec. L'indicatrice est la détection orientée de R-2026-19 (géométrie et vitesse au redshift de la cible) ; le calcul exploratoire initial comptait à tort les deux membres de chaque paire (12/114 en CG4). Les 16 satellites Control4C mesurés diffèrent des 15 de R-2026-14, qui ne retient que le compagnon lent le plus proche.
+
 ### R-2026-20 — Paires internes après reconstruction des cœurs parents avec les redshifts récupérés (suite de R-2026-11 et R-2026-19)
 
 - **Inscription.** 9 décembre 2026, Gemini à la demande de Matthieu, **avant tout calcul**. Extension de sensibilité exploratoire de R-2026-19 destinée à tester si l'asymétrie de complétude spectroscopique relevée dans R-2026-11 (26 cœurs témoins modifiés dans la fenêtre 94–219 kpc contre 0 CG4, 11 sortant sous 94 kpc et 18 cœurs plus larges entrant dans la fenêtre) modifie le contraste de paires internes `CG4 historiques − tous les cœurs`.

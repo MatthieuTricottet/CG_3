@@ -43,6 +43,19 @@ Corrigée de la sélection (l'anomalie (iii) a été retenue parce qu'elle franc
 
 Sur 418 satellites classés de façon décisive par GZ1 et GZ DESI, les deux classifications concordent dans 98,8 % des cas. Dans la fenêtre du test (i), la coupe binaire garde 118 satellites, dont 16 CG4, et donne −4,8 [−23,2 ; +23,5] points. La moyenne du score lisse continu (`SFSM`) sur les 598 satellites mesurés donne +0,4 [−4,1 ; +5,0] points. Pour (ii), 8 cœurs « externe seul » entrent dans le modèle binaire, contre 20 dans le modèle continu. Pour (iii), le modèle à pentes libres donne −0,084 [−0,189 ; +0,030] en ellipticité d’axes et −0,066 [−0,157 ; +0,033] en distorsion Tractor sur les mêmes 533 satellites. Ces références SDSS sont exploratoires. [Résultats et intervalles à 95 %](../analyses/desi_baselines.txt) · [Statut de l’analyse R-2026-18](registre_analyses.md)
 
+Le tableau ci-dessous reprend la Table 6 de l'article III, retirée du manuscrit le 10 décembre 2026 (version v0.2). Parent SDSS ($z\le0{,}0452$), définitions transportables ($M_r\le-19{,}31$), IC percentiles à 95 % sur 3 999 tirages par hôte physique. Source : fragment [`paper/values/gemini_desi_baselines.tex`](../paper/values/gemini_desi_baselines.tex) (clés `desib_`), qui fait foi en cas d'écart.
+
+| Contraste | Réponse | Effectif | Estimation SDSS (IC 95 %) |
+|---|---|---|---|
+| (i) CG4 − `Control4C` à 150 kpc | Classe lisse GZ DESI binaire (≥ 0,8) | 118 sat. (16 + 102) | −4,8 [−23,2 ; +23,5] pts |
+| (i) CG4 − `Control4C` à 150 kpc | `SFSM` continu | 598 sat. | +0,4 [−4,1 ; +5,0] pts |
+| (ii) Externe seul − interne seul | Classe lisse GZ DESI binaire (≥ 0,8) | 228 cœurs (8 ext.) | −1,4 [−22,8 ; +28,4] pts |
+| (ii) Externe seul − interne seul | `SFSM` continu | 486 cœurs (20 ext.) | +3,8 [−4,5 ; +11,7] pts |
+| (iii) Âgés × CG4 ($D_n4000\ge1{,}6$) | Ellipticité d'axes $1-b/a$ | 533 sat. (236 hôtes) | −0,084 [−0,189 ; +0,030] |
+| (iii) Âgés × CG4 ($D_n4000\ge1{,}6$) | Distorsion Tractor $\varepsilon$ | 533 sat. (236 hôtes) | −0,066 [−0,157 ; +0,033] |
+
+Ajustements. (i) : pentes en $\log\langle R_{ij}\rangle$ propres à chaque bras, $\log M_\star$, $z$, luminosité du quartet et $\log\sigma_4$ (23 tirages séparés pour la coupe binaire). (ii) : $\log\langle R_{ij}\rangle$, $\log N_{\rm elig}$ et $\log M_{180}$ sur $\langle R_{ij}\rangle\le450$ kpc, $N_{\rm elig}\ge5$. (iii) : formes Tractor libres avec $R_e\ge1{,}85$ kpc, pentes séparées pour satellites âgés et jeunes sur $\log\langle R_{ij}\rangle$, $\log M_\star$, $\log N_{\rm elig}$, $\log M_{180}$, $\log R_{\rm BGG}$, $z$ et $\log(\theta_{\rm nn}/\theta_G)$ (aucun tirage singulier). À pentes partagées entre âgés et jeunes, l'interaction (iii) vaut −0,025 ± 0,081 sur les mêmes satellites. La coupe binaire écarte 80 % des satellites de la fenêtre et 53 % des cœurs du domaine d'isolement, et élargit les intervalles de (i) et (ii) d'un facteur 5,1 et 3,2. Population et réponse changent toutes deux entre binaire et continu : la largeur des intervalles ne suffit pas à établir un gain de puissance pour un même effet.
+
 ## 3. Hypothèses et effets minimaux d'intérêt (EMI)
 
 | Test | Hypothèse alternative (unilatérale) | EMI | Justification de l'EMI |
@@ -189,3 +202,4 @@ A1 sert donc surtout à la futilité et à la calibration. Le test (iii) reste s
 |---|---|---|---|
 | v0 | 4 décembre 2026 | Claude | Premier brouillon |
 | v0.1 | 7 décembre 2026 | Codex | Références SDSS, choix de la réponse morphologique et de ses unités, validation séquentielle proposée et historique des accès. |
+| v0.2 | 10 décembre 2026 | Claude | Reprise de la Table 6 de l'article III (références SDSS transportables), retirée du manuscrit. |

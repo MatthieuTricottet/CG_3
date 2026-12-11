@@ -11,11 +11,11 @@ diffuse intragroup gas \citep{Borthakur+10}. Because single-dish beams ($\sim3\f
 $\sim2\farcm9$ for FAST/FASHI) are comparable to the angular size of low-redshift cores, we
 analyse the complete public ALFALFA~$\alpha.100$ (\val{hic_alf_catalog_n} sources;
 \citealt{Haynes+18}) and FASHI~DR2 (\val{hic_fas_catalog_n} sources over $\sim19\,500\,\mathrm{deg}^2$;
-\citealt{Zhang+26}) catalogues \emph{strictly separately} on all \val{census_cores} frozen
+\citealt{Zhang+26}) catalogues \emph{strictly separately} on all \val{census_cores}
 parent cores, without mixing FASHI~DR1 \citep{Zhang+24} and DR2.
 
 To avoid velocity-frame mismatches of $\sim200\kms$, we match exclusively against the
-\emph{heliocentric} optical velocities $c z_{\rm obs}$ of all four frozen members (BGG plus
+\emph{heliocentric} optical velocities $c z_{\rm obs}$ of all four members (BGG plus
 three satellites) within $90''$ and $|\Delta v|\le300\kms$ (using \texttt{Vhelio} in ALFALFA
 and \texttt{v\_opt} in FASHI~DR2). Distinct radio source identifiers are deduplicated per core
 and their integrated fluxes summed to give the catalogue-based quartet \HI{} mass $M_{\rm HI,obs}$ at
@@ -60,10 +60,9 @@ the identical cross-match.
 \subsection{Censored gas content, detection rates, and confusion}
 \label{sec:hi_results}
 
-Table~\ref{tab:hi} and Fig.~\ref{fig:hi} summarise the registered \HI{} results across both
-surveys. Whereas ALFALFA covers \val{hic_alf_fp_all} parent cores (\val{hic_alf_det_all}
+Table~\ref{tab:hi} and Fig.~\ref{fig:hi} summarise the \HI{} results in both surveys. Whereas ALFALFA covers \val{hic_alf_fp_all} parent cores (\val{hic_alf_det_all}
 detections, \val{hic_alf_det_rate_all}), FASHI~DR2 covers \val{hic_fas_fp_all} of the
-\val{census_cores} frozen parent cores (\val{hic_fas_det_all} detections,
+\val{census_cores} parent cores (\val{hic_fas_det_all} detections,
 \val{hic_fas_det_rate_all}), including nearly the entire common compactness window
 (\val{hic_fas_win_cg_n} of \val{census_window_cg_cores} exact \cgfour{} cores and
 \val{hic_fas_win_ctrl_n} of \val{census_window_control_cores} \controlfour{} cores).
@@ -75,7 +74,7 @@ confusion measured from the geometry-preserving offset positions remains very sm
 \val{hic_fas_conf_all} across FASHI~DR2 (\val{hic_fas_conf_win} in the common window).
 
 \begin{table*}[t]
-\caption{Registered \HI{} analysis of the frozen SDSS parent cores in ALFALFA~$\alpha.100$ and
+\caption{\HI{} analysis of the SDSS parent cores in ALFALFA~$\alpha.100$ and
 FASHI~DR2 (treated strictly separately, heliocentric velocities).}
 \label{tab:hi}
 \centering\small
@@ -150,25 +149,20 @@ both surveys are consistent with zero. With FASHI~DR2's near-complete coverage
 ALFALFA (\val{hic_alf_win_cg_det}/\val{hic_alf_win_cg_n} vs
 \val{hic_alf_win_ctrl_det}/\val{hic_alf_win_ctrl_n}) gives a mass contrast of
 \val{hic_alf_tobit_cg_delta_pm}\,dex and a detection contrast
-of \val{hic_alf_det_cg_delta_pm} points. The reverse Kaplan--Meier medians of
-$\Delta\log M_{\rm HI}$ are \val{hic_alf_km_med_cg}\,dex for \cgfour{} and
-\val{hic_alf_km_med_ctrl}\,dex for \controlfour{} in ALFALFA, and \val{hic_fas_km_med_cg}
-and \val{hic_fas_km_med_ctrl}\,dex in FASHI~DR2. These medians are unadjusted, and about half
-or more of the cores in each arm are undetected, so each median falls among the lowest
-detections of its arm and depends on a few of them. In FASHI~DR2 the \controlfour{} median is
-lower because many \controlfour{} detections lie below the lowest \cgfour{} detection. This
-difference would mean more gas in \cgfour{}, not less, and neither the detection rates nor the
-adjusted Tobit contrast reproduce it. The lower endpoints of the separate 95\% mass intervals are
+of \val{hic_alf_det_cg_delta_pm} points. The unadjusted reverse Kaplan--Meier medians of
+$\Delta\log M_{\rm HI}$ (\cgfour{} and \controlfour{}: \val{hic_alf_km_med_cg} and
+\val{hic_alf_km_med_ctrl}\,dex in ALFALFA, \val{hic_fas_km_med_cg} and
+\val{hic_fas_km_med_ctrl}\,dex in FASHI~DR2) add little: about half or more of the cores in
+each arm are undetected, so each median falls among the lowest detections of its arm. The
+FASHI~DR2 difference would mean more gas in \cgfour{}, and neither the detection rates nor
+the adjusted contrast reproduce it. The lower endpoints of the 95\% mass intervals,
 \val{hic_fas_tobit_cg_delta_lo}\,dex for FASHI~DR2 and \val{hic_alf_tobit_cg_delta_lo}\,dex
-for ALFALFA. Both endpoints are conditional on the catalogue censoring model. To test
-coverage for the true total mass, one could inject quartets of known mass and flux
-partition at the angular and velocity separations of each sample, then repeat source
-detection and association separately for each survey.
+for ALFALFA, are conditional on the single-source censoring model (Sect.~\ref{sec:hi_method}).
 
 \subsection{Cross-survey validation and sensitivity audit}
 \label{sec:hi_validation}
 
-Because \val{hiv_ov_cores} frozen parent cores lie inside the operational footprint of
+Because \val{hiv_ov_cores} parent cores lie inside the operational footprint of
 \emph{both} ALFALFA~$\alpha.100$ and the deeper FASHI~DR2 survey, we can validate our
 galaxy-anchored flux sums and catalogue-based censoring limits directly across two independent
 telescopes. Across the \val{hiv_ov_both_det} mutually detected cores
@@ -278,7 +272,7 @@ unadjusted and adjusted slope intervals overlap widely.
 \node[anchor=south west,font=\scriptsize\bfseries] at (axis cs:-0.60,0.4) {(b)};
 \end{axis}
 \end{tikzpicture}
-\caption{Registered \HI{} analysis of the frozen parent cores in ALFALFA~$\alpha.100$ (blue)
+\caption{\HI{} analysis of the parent cores in ALFALFA~$\alpha.100$ (blue)
 and FASHI~DR2 (orange), treated separately in heliocentric velocity. \emph{(a)} Raw quartet
 \HI{} detection rate versus median projected pair separation $\Rij$ for \controlfour{} cores
 (connected markers) with exact-match \cgfour{} cores in the common window (shaded,
