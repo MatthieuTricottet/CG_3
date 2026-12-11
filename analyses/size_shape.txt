@@ -1,0 +1,37 @@
+R-2026-24 - b/a versus log R_e of CG4 and Control4C satellites (exploratory)
+==============================================================================
+Host bootstrap: 3999 draws over 764 Lim hosts, seed 20261211; 95% percentile intervals.
+
+Sample (window 94-219 kpc, exact cores, satellites, free Tractor shape, valid sSFR)
+  CG4      :  101 satellites in  38 cores (57 quenched); REX/PSF excluded 7/114 (6.1%); median R_e = 3.63 kpc, median b/a = 0.573
+  Control4C:  545 satellites in 202 cores (336 quenched); REX/PSF excluded 25/614 (4.1%); median R_e = 3.55 kpc, median b/a = 0.558
+  Centre of log R_e: median of the window sample, +0.551 (R_e = 3.55 kpc)
+
+(iii) Convention check, 2189 parent satellites: median shape_r / petroR50_r by b/a quintile
+      b/a in (0.114, 0.353]: 1.614
+      b/a in (0.353, 0.502]: 1.466
+      b/a in (0.502, 0.639]: 1.409
+      b/a in (0.639, 0.77]: 1.337
+      b/a in (0.77, 0.994]: 1.267
+      Spearman rho(b/a, ratio) = -0.394  (expected < 0 if shape_r is a major-axis radius)
+
+(i) Positive control, 2066 parent satellites in 759 cores:
+    d(b/a)/dlog R_e at fixed covariates     = -0.152 [-0.191, -0.115]  -> PASSED (expected < 0)
+    same with the quenched indicator          = -0.135 [-0.177, -0.095]  (descriptive)
+
+Descriptive, by arm (no covariates)
+  CG4      : raw slope d(b/a)/dlog R_e = +0.008, Spearman rho = +0.013
+  Control4C: raw slope d(b/a)/dlog R_e = -0.130, Spearman rho = -0.141
+
+Contrast: b/a = b0 + b1 CG + b2 x + b3 CG x [+ g Q] + covariates, x = log R_e - centre
+model                               N CG/Ctrl        b3 = slope CG - Ctrl                slope Ctrl                  slope CG      b1 (level at centre)
+Primary (Tractor, all, + Q)         101/545       +0.162 [-0.063, +0.375]   -0.175 [-0.257, -0.096]   -0.014 [-0.226, +0.192]   +0.028 [-0.021, +0.076]   singular=0
+Quenched only (Tractor)              57/336       +0.217 [-0.016, +0.503]   -0.187 [-0.303, -0.078]   +0.030 [-0.182, +0.300]   +0.088 [+0.030, +0.148]   singular=0
+Star-forming only (Tractor)          44/209       +0.185 [-0.252, +0.545]   -0.245 [-0.377, -0.113]   -0.060 [-0.482, +0.286]   -0.053 [-0.136, +0.029]   singular=0
+fracflux_r < 0.05 (Tractor, + Q)     92/500       +0.094 [-0.123, +0.311]   -0.224 [-0.312, -0.136]   -0.130 [-0.332, +0.086]   +0.022 [-0.024, +0.071]   singular=0
+SDSS b/a and Petrosian R50 (+ Q)    101/545       +0.127 [-0.119, +0.336]   +0.100 [-0.001, +0.197]   +0.227 [-0.002, +0.424]   +0.019 [-0.026, +0.065]   singular=0
+  SDSS centre: R50 = 2.49 kpc
+
+(ii) Minimum detectable slope difference (80% power, 5% two-sided): 0.313 per dex of R_e
+
+Decision rule (registered): primary interval includes zero -> no slope difference larger than ~0.31 per dex is detectable.

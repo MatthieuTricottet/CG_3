@@ -26,6 +26,34 @@ def effective_radius_kpc(shape_r_arcsec: np.ndarray | float, z: np.ndarray | flo
     return np.asarray(shape_r_arcsec, dtype=float) * (np.pi / (180.0 * 3600.0)) * da_kpc
 
 
+def tractor_axis_ratio(e: np.ndarray | float) -> np.ndarray:
+    """Axis ratio b/a from the Tractor ellipticity modulus e = (a - b) / (a + b)."""
+    e_arr = np.asarray(e, dtype=float)
+    return (1.0 - e_arr) / (1.0 + e_arr)
+
+
+def sdss_axis_ratio(
+    dev_ab: np.ndarray | float,
+    exp_ab: np.ndarray | float,
+    frac_dev: np.ndarray | float,
+) -> np.ndarray:
+    """SDSS axis ratio: de Vaucouleurs and exponential b/a weighted by fracDeV.
+
+    Returns NaN where an input is missing, an axis ratio lies outside (0, 1],
+    or fracDeV lies outside [0, 1].
+    """
+    dev = np.asarray(dev_ab, dtype=float)
+    exp = np.asarray(exp_ab, dtype=float)
+    frac = np.asarray(frac_dev, dtype=float)
+    valid = (
+        np.isfinite(dev) & np.isfinite(exp) & np.isfinite(frac)
+        & (dev > 0) & (dev <= 1) & (exp > 0) & (exp <= 1)
+        & (frac >= 0) & (frac <= 1)
+    )
+    q = frac * dev + (1.0 - frac) * exp
+    return np.where(valid, q, np.nan)
+
+
 def extract_tractor_shapes(tractor: pd.DataFrame) -> pd.DataFrame:
     """Compute free-shape flag, deblended ellipticity, and effective Sérsic index.
 
@@ -106,3 +134,51 @@ def host_bootstrap_ols(
         else:
             singular += 1
     return beta0, boots, singular
+
+
+def slope_contrast(
+    frame: pd.DataFrame,
+    y_col: str,
+    x_col: str,
+    x0: float,
+    controls: list[str],
+    hosts: pd.Index,
+    weights: np.ndarray,
+) -> dict[str, tuple[float, float, float] | float | int]:
+    """Two-arm slope contrast: y = b0 + b1 CG + b2 (x - x0) + b3 CG (x - x0) + controls.
+
+    *frame* needs an ``is_cg`` column (1 for the CG4 arm, 0 for the control
+    arm) and a ``Group`` column for the host bootstrap. Returns
+    (estimate, low, high) 95 % percentile intervals for the slope difference
+    b3 (``diff``), the control slope b2, the CG slope b2 + b3 and the level
+    difference b1 at x0, the bootstrap SD of b3, the number of singular draws
+    and the two arm sizes.
+    """
+    f = frame.copy()
+    f["xc"] = f[x_col] - x0
+    f["cg_x"] = f["is_cg"] * f["xc"]
+    beta, boots, singular = host_bootstrap_ols(f, y_col, ["is_cg", "xc", "cg_x", *controls], hosts, weights)
+
+    def interval(est: float, draws: np.ndarray) -> tuple[float, float, float]:
+        lo, hi = np.nanquantile(draws, [0.025, 0.975])
+        return float(est), float(lo), float(hi)
+
+    return {
+        "diff": interval(beta[3], boots[:, 3]),
+        "slope_ctrl": interval(beta[2], boots[:, 2]),
+        "slope_cg": interval(beta[2] + beta[3], boots[:, 2] + boots[:, 3]),
+        "level": interval(beta[1], boots[:, 1]),
+        "diff_sd": float(np.nanstd(boots[:, 3], ddof=1)),
+        "singular": int(singular),
+        "n_cg": int(f["is_cg"].sum()),
+        "n_ctrl": int((1 - f["is_cg"]).sum()),
+    }
+
+
+def unit_mean_radec(ra_deg: np.ndarray, dec_deg: np.ndarray) -> tuple[float, float]:
+    """Unweighted isobarycentre (RA, Dec in degrees) of points on the sphere."""
+    ra = np.deg2rad(np.asarray(ra_deg, dtype=float))
+    dec = np.deg2rad(np.asarray(dec_deg, dtype=float))
+    v = np.column_stack([np.cos(dec) * np.cos(ra), np.cos(dec) * np.sin(ra), np.sin(dec)]).sum(axis=0)
+    v /= np.linalg.norm(v)
+    return float(np.rad2deg(np.arctan2(v[1], v[0])) % 360.0), float(np.rad2deg(np.arcsin(v[2])))

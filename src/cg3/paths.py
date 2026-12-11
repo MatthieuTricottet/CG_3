@@ -136,4 +136,7 @@ P30_ARCHIVE = REDSHIFT_COMPLETION / "p30_followup"
 HI_ROSTER = OUTPUT_DIR / "hi" / "parent_cores_hi.csv"
 HI_VALIDATION_ROSTER = OUTPUT_DIR / "hi" / "cross_survey_overlap.csv"
 STRUCTURE_ROSTER = OUTPUT_DIR / "structure" / "satellites_structure.csv"
+SIZE_SHAPE_ROSTER = OUTPUT_DIR / "structure" / "satellites_size_shape.csv"  # R-2026-24
+SHAPE_DISTANCE_ROSTER = OUTPUT_DIR / "structure" / "satellites_shape_distance.csv"  # R-2026-25
+SSFR_RELATIONS_ROSTER = OUTPUT_DIR / "structure" / "satellites_ssfr_relations.csv"  # R-2026-26
 ZC_CORE_CHANGES = OUTPUT_DIR / "zcompletion" / "core_changes.csv"

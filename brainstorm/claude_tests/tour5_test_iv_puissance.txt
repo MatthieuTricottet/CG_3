@@ -1,0 +1,38 @@
+================================================================================================
+1. Ouverture physique des fibres (diamètre, kpc)
+================================================================================================
+SDSS 3″, satellites de la fenêtre 94–219 kpc, z aux quantiles 10/50/90 % = 0.025 / 0.036 / 0.044 : 1.57 / 2.21 / 2.66 kpc
+DESI 1,5″, z = 0.0452 / 0.0711 / 0.0969 : 1.38 / 2.10 / 2.78 kpc
+
+================================================================================================
+2. Hypothèses de puissance
+================================================================================================
+(iv) : SE SDSS = 0.0899 D_n4000/dex pour 38 CG4 ; σ par CG4 = 0.554 ; |gradient commun vers la BGG| = 0.147 ; EMI = 0.0736 D_n4000/dex ; |contraste SDSS| = 0.092 ; inflation si R_BGG ajusté ≈ ×1.32
+  SE attendue de (iv) à dr1 (80 CG4) : 0.0620 ; ×1.32 avec R_BGG : 0.0816
+  SE attendue de (iv) à dr2 (200 CG4) : 0.0392 ; ×1.32 avec R_BGG : 0.0516
+  SE attendue de (iv) à final (440 CG4) : 0.0264 ; ×1.32 avec R_BGG : 0.0348
+  CG4 pour 80 % à l'EMI, analyse unique à α × 0,1 : 755
+
+================================================================================================
+3. Puissance finale cumulée à l'EMI selon les poids initiaux (i)/(ii)/(iii)/(iv), avant recyclage
+================================================================================================
+poids 0.33/0.33/0.33/0.00 : (i) 74% | (ii) 84% | (iii) 56% | (iv) recyclage seul
+poids 0.30/0.30/0.30/0.10 : (i) 72% | (ii) 83% | (iii) 55% | (iv) 47%
+poids 0.25/0.25/0.25/0.25 : (i) 70% | (ii) 81% | (iii) 52% | (iv) 59%
+poids 0.25/0.25/0.40/0.10 : (i) 70% | (ii) 81% | (iii) 59% | (iv) 47%
+
+================================================================================================
+4. Test (iv) : puissance cumulée DR1 / DR2 / final selon l'effet vrai (poids 0,1 et 0,25)
+================================================================================================
+poids 0.10, effet 0.074 (EMI), marginal      : 1% / 8% / 47%   (z > 3.58 / 3.33 / 2.87)
+poids 0.10, effet 0.074 (EMI), à R_BGG fixé  : 0% / 3% / 23%   (z > 3.58 / 3.33 / 2.87)
+poids 0.10, effet 0.046 (moitié de l'estimation SDSS), marginal      : 0% / 2% / 14%   (z > 3.58 / 3.33 / 2.87)
+poids 0.10, effet 0.046 (moitié de l'estimation SDSS), à R_BGG fixé  : 0% / 1% / 6%   (z > 3.58 / 3.33 / 2.87)
+poids 0.10, effet 0.092 (estimation SDSS naïve), marginal      : 2% / 17% / 74%   (z > 3.58 / 3.33 / 2.87)
+poids 0.10, effet 0.092 (estimation SDSS naïve), à R_BGG fixé  : 1% / 6% / 42%   (z > 3.58 / 3.33 / 2.87)
+poids 0.25, effet 0.074 (EMI), marginal      : 2% / 12% / 59%   (z > 3.33 / 3.06 / 2.56)
+poids 0.25, effet 0.074 (EMI), à R_BGG fixé  : 1% / 5% / 33%   (z > 3.33 / 3.06 / 2.56)
+poids 0.25, effet 0.046 (moitié de l'estimation SDSS), marginal      : 0% / 3% / 21%   (z > 3.33 / 3.06 / 2.56)
+poids 0.25, effet 0.046 (moitié de l'estimation SDSS), à R_BGG fixé  : 0% / 2% / 11%   (z > 3.33 / 3.06 / 2.56)
+poids 0.25, effet 0.092 (estimation SDSS naïve), marginal      : 3% / 25% / 83%   (z > 3.33 / 3.06 / 2.56)
+poids 0.25, effet 0.092 (estimation SDSS naïve), à R_BGG fixé  : 1% / 11% / 54%   (z > 3.33 / 3.06 / 2.56)

@@ -1,0 +1,45 @@
+R-2026-26 - b/a versus sSFR, and sSFR versus distance, CG4 and Control4C satellites (exploratory)
+================================================================================================
+Host bootstrap: 3999 draws over 764 Lim hosts, seed 20261211; 95% percentile intervals.
+
+  CG4      : question 1  101 satellites; question 2  108 satellites in  38 cores, 55.6% quenched, median log sSFR of star-forming -10.05
+  Control4C: question 1  545 satellites; question 2  566 satellites in 203 cores, 61.3% quenched, median log sSFR of star-forming -10.18
+
+(i)  Positive control 1, 2066 parent satellites: d(b/a)/dlog sSFR = -0.031 [-0.043, -0.019]  -> PASSED (expected < 0)
+(ii) Positive control 2, 2148 parent satellites: quenched fraction per dex of R_BGG = -21.4 [-27.1, -15.3] points  -> PASSED (expected < 0); per halving of R_BGG +6.4 points
+
+Question 1: b/a = b0 + b1 CG + b2 s + b3 CG s + R-2026-09 covariates, s = log sSFR - centre
+model                               N CG/Ctrl        b3 = slope CG - Ctrl                slope Ctrl                  slope CG      b1 (level at centre)
+(1a) all satellites                 101/545       -0.036 [-0.081, +0.010]   -0.031 [-0.053, -0.009]   -0.067 [-0.113, -0.021]   +0.038 [-0.012, +0.087]   singular=0
+(1b) star-forming only               44/209       +0.028 [-0.173, +0.234]   +0.034 [-0.034, +0.109]   +0.062 [-0.131, +0.266]   -0.081 [-0.391, +0.233]   singular=0
+  centre: median log sSFR = -11.49
+  CG4      : Spearman rho(b/a, sSFR) = -0.344
+  Control4C: Spearman rho(b/a, sSFR) = -0.198
+
+Question 2: y = b0 + b1 CG + b2 x + b3 CG x + R-2026-25 controls, x = log max(R, 1 kpc) - centre
+            (2a) y = log sSFR, (2b) y = quenched indicator in points, (2c) y = log sSFR of star-forming
+model                               N CG/Ctrl        b3 = slope CG - Ctrl                slope Ctrl                  slope CG      b1 (level at centre)
+(2a) R_BGG: log sSFR                108/566       +0.168 [-0.231, +0.658]   +0.513 [+0.317, +0.723]   +0.681 [+0.336, +1.145]   -0.025 [-0.194, +0.151]   singular=0
+(2b) R_BGG: quenched (points)       108/566           -3.2 [-29.0, +21.0]      -25.2 [-38.3, -13.1]       -28.4 [-51.2, -8.1]        -2.0 [-11.9, +6.9]   singular=0
+                                   per halving of R_BGG: Control4C +7.6, CG4 +8.6 points
+(2c) R_BGG: log sSFR, SF only        48/219       +0.214 [-0.299, +0.771]   +0.188 [-0.011, +0.405]   +0.402 [-0.060, +0.970]   -0.048 [-0.181, +0.086]   singular=0
+  centre: median R_BGG = 136.3 kpc
+  CG4      : Spearman rho(sSFR, R_BGG) = +0.284
+  Control4C: Spearman rho(sSFR, R_BGG) = +0.154
+(2a) R_cen: log sSFR                108/566       +0.514 [-0.104, +1.081]   +0.147 [-0.077, +0.384]   +0.661 [+0.104, +1.185]   +0.016 [-0.153, +0.182]   singular=0
+(2b) R_cen: quenched (points)       108/566          -16.1 [-48.5, +17.9]        -7.1 [-21.6, +6.9]       -23.2 [-53.5, +7.9]        -3.7 [-13.1, +5.1]   singular=0
+                                   per halving of R_cen: Control4C +2.1, CG4 +7.0 points
+(2c) R_cen: log sSFR, SF only        48/219       -0.050 [-0.502, +0.405]   -0.075 [-0.305, +0.155]   -0.125 [-0.524, +0.294]   -0.033 [-0.171, +0.097]   singular=0
+  centre: median R_cen = 102.6 kpc
+  CG4      : Spearman rho(sSFR, R_cen) = +0.279
+  Control4C: Spearman rho(sSFR, R_cen) = +0.064
+
+(iii) (1a) b/a vs sSFR: minimum detectable slope difference = 0.066 per dex of sSFR
+(iii) (2a) sSFR vs R_BGG: minimum detectable slope difference = 0.644 dex per dex
+(iii) (2a) sSFR vs R_cen: minimum detectable slope difference = 0.842 dex per dex
+
+Decision rule (registered), primary contrasts (1a) and (2a):
+  (1a) b/a vs sSFR: interval includes zero -> minimum detectable difference 0.066
+  (2a) sSFR vs R_BGG: interval includes zero -> minimum detectable difference 0.644
+  (2a) sSFR vs R_cen: interval includes zero -> minimum detectable difference 0.842
+
